@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="⚾ 구장별 먹거리 지도">
+<meta property="og:description" content="KBO 야구장 직관 먹거리 지도 · 좌석별 구역과 인기 급상승 메뉴를 한눈에">
+<meta property="og:type" content="website">
+<title>구장별 먹거리 지도</title>
+<style>
+:root{--bg:#f4f6fa;--tx:#1b2330;--cd:#fff;--ln:#e3e7ee;--mu:#7a8494;--bl:#1428A0;--bl2:#1428A0;--ofb:#eceef1;--oft:#9aa1ac;--ofl:#e3e6ea;--otb:#d9dde3;--ott:#6b7380;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--bl2:#7aa2ff;--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3}}
+:root[data-theme="dark"]{--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--bl2:#7aa2ff;--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:14px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.hide{display:none!important}
+h1{font-size:20px;margin:8px 0 4px}.sub{color:var(--mu);margin:0 0 16px}
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:var(--cd);border:2px solid var(--ln);border-radius:14px;padding:14px 6px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--tx)}
+.st.off{background:#eceef1;color:#9aa1ac;border-color:#e3e6ea;filter:grayscale(1);opacity:.75}
+.st.on{border-color:var(--bl);box-shadow:0 4px 14px rgba(20,40,160,.22)}
+.st.on .nm0{color:var(--bl)}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#d9dde3;color:#6b7380}
+.st.on .tag{background:var(--bl);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,25,35,.92);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:99;max-width:90%;text-align:center}
+
+/* 다크 보정 */
+.st.on .nm0{color:var(--bl2)}.st.on{border-color:var(--bl2)}
+.st.off{background:var(--ofb);color:var(--oft);border-color:var(--ofl)}.st.off .tag{background:var(--otb);color:var(--ott)}
+</style></head><body><div class="wrap">
+
+<section id="s1">
+<h1>⚾ 구장별 먹거리 지도</h1><p class="sub">직관 가는 구장을 골라 주세요.</p>
+<div class="g9" id="g9"></div>
+</section>
+
+</div>
+<div id="toast" class="toast hide"></div>
+
+<script>
+const $=i=>document.getElementById(i);
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),1800)}
+const PARKS=['잠실야구장','고척스카이돔','인천 SSG랜더스필드','수원 KT위즈파크','대전 한화생명 볼파크','대구 삼성라이온즈파크','광주 KIA챔피언스필드','창원 NC파크','부산 사직야구장'];
+function renderG9(){$('g9').innerHTML=PARKS.map(p=>{const on=p.startsWith('대구');return `<button class="st ${on?'on':'off'}" data-p="${on?1:0}"><span class="nm0">${p}</span><span class="tag">${on?'2026 매장 등록됨':'준비 중'}</span></button>`}).join('')}
+renderG9();
+$('g9').onclick=e=>{const b=e.target.closest('.st');if(!b)return;if(b.dataset.p==='1'){location.href=(location.protocol==='file:'?'./daegu/index.html':'./daegu/');}else toast('아직 준비 중인 구장입니다')};
+</script></body></html>
