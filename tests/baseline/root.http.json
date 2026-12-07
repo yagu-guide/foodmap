@@ -1,0 +1,193 @@
+{
+ "title": "구장별 먹거리 지도",
+ "meta": [
+  "<meta charset=\"utf-8\">",
+  "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">",
+  "<meta property=\"og:title\" content=\"⚾ 구장별 먹거리 지도\">",
+  "<meta property=\"og:description\" content=\"KBO 야구장 직관 먹거리 지도 · 좌석별 구역과 인기 급상승 메뉴를 한눈에\">",
+  "<meta property=\"og:type\" content=\"website\">"
+ ],
+ "heading": "<h1>⚾ 구장별 먹거리 지도</h1><p class=\"sub\">직관 가는 구장을 골라 주세요.</p>",
+ "parks": [
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "잠실야구장"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "고척스카이돔"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "인천 SSG랜더스필드"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "수원 KT위즈파크"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "대전 한화생명 볼파크"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st on",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "대구 삼성라이온즈파크"
+    },
+    {
+     "cls": "tag",
+     "text": "2026 매장 등록됨"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "광주 KIA챔피언스필드"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "창원 NC파크"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "부산 사직야구장"
+    },
+    {
+     "cls": "tag",
+     "text": "준비 중"
+    }
+   ]
+  }
+ ],
+ "clicks": [
+  {
+   "name": "잠실야구장",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "고척스카이돔",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "인천 SSG랜더스필드",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "수원 KT위즈파크",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "대전 한화생명 볼파크",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "대구 삼성라이온즈파크",
+   "nav": [
+    "{ROOT}/daegu/"
+   ],
+   "toast": ""
+  },
+  {
+   "name": "광주 KIA챔피언스필드",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "창원 NC파크",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  },
+  {
+   "name": "부산 사직야구장",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
+  }
+ ],
+ "gridGapClick": {
+  "nav": [],
+  "toast": ""
+ },
+ "navApi": true
+}

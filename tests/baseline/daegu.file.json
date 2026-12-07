@@ -1,0 +1,1154 @@
+{
+ "initial": {
+  "zp": "<div class=\"zinfo\" style=\"border-left-color:var(--ln);color:var(--mu)\">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>",
+  "all": "<h4>1F 외부(외야) (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div></div></div><h4>1F 외부(3루) (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div><h4>2F 외부(중앙) (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div></div></div><h4>2F 푸드스트리트 (5)</h4><div class=\"cg\"><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div></div><h4>2F 외야 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div></div></div><h4>3F 잔디·캠핑 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>3F 1루 (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div><h4>3F 3루 (11)</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div><h4>4F 스윗박스 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div></div></div><h4>5F SKY 1루 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>5F SKY 중앙 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div></div></div><h4>5F SKY 3루 (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>",
+  "tp": "<h4>🔥 라팍 인기 급상승 TOP 10</h4><div class=\"card trow\" data-n=\"STATION\"><i class=\"rn\">1</i><div class=\"em\">🍤</div><div class=\"tm\"><b>STATION</b><span>크림새우 · 5F SKY 3루</span></div><span class=\"dl\">🔥 +48%</span></div><div class=\"card trow\" data-n=\"하우스 오브 라이온즈\"><i class=\"rn\">2</i><div class=\"em\">🦁</div><div class=\"tm\"><b>하우스 오브 라이온즈</b><span>왕조재건 V9 플래터 · 입장 전 · 1F 외부(외야)</span></div><span class=\"dl\">🔥 +41%</span></div><div class=\"card trow\" data-n=\"연막창\"><i class=\"rn\">3</i><div class=\"em\">🥩</div><div class=\"tm\"><b>연막창</b><span>구운 막창 컵 · 2F 외야</span></div><span class=\"dl\">🔥 +36%</span></div><div class=\"card trow\" data-n=\"해피치즈스마일\"><i class=\"rn\">4</i><div class=\"em\">🧀</div><div class=\"tm\"><b>해피치즈스마일</b><span>당면 떡볶이 · 2F 푸드 외 1곳</span></div><span class=\"dl\">🔥 +27%</span></div><div class=\"card trow\" data-n=\"버터우드\"><i class=\"rn\">5</i><div class=\"em\">☕</div><div class=\"tm\"><b>버터우드</b><span>라이온즈 블루 소다 · 3F 3루 외 1곳</span></div><span class=\"dl\">🔥 +22%</span></div><div class=\"card trow\" data-n=\"대신땅콩빵\"><i class=\"rn\">6</i><div class=\"em\">🥜</div><div class=\"tm\"><b>대신땅콩빵</b><span>땅콩빵 · 3F 3루</span></div><span class=\"dl\">🔥 +31%</span></div><div class=\"card trow\" data-n=\"샤오마라\"><i class=\"rn\">7</i><div class=\"em\">🌶️</div><div class=\"tm\"><b>샤오마라</b><span>컵마라탕 · 입장 전 · 2F 외부(중앙)</span></div><span class=\"dl\">🔥 +25%</span></div><div class=\"card trow\" data-n=\"호남원조식당 무침회\"><i class=\"rn\">8</i><div class=\"em\">🐙</div><div class=\"tm\"><b>호남원조식당 무침회</b><span>호남식 해산물 무침회 · 3F 1루</span></div><span class=\"dl\">+18%</span></div><div class=\"card trow\" data-n=\"만재네\"><i class=\"rn\">9</i><div class=\"em\">🥓</div><div class=\"tm\"><b>만재네</b><span>구운 삼겹살 &amp; 미나리 · 2F 외야</span></div><span class=\"dl\">+19%</span></div><div class=\"card trow\" data-n=\"서문시장 몬나니떡볶이\"><i class=\"rn\">10</i><div class=\"em\">🍢</div><div class=\"tm\"><b>서문시장 몬나니떡볶이</b><span>매콤달콤 떡볶이 · 5F SKY 1루</span></div><span class=\"dl\">+15%</span></div><p class=\"tnote\">최근 30일 블로그 언급 기준 (샘플) · 2026-12-07 기준<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.</p>",
+  "chips": "<button data-z=\"o\">2F 외야</button><button data-z=\"g\">3F 잔디·캠핑</button><button data-z=\"b1\">3F 1루</button><button data-z=\"c\">3F 중앙</button><button data-z=\"b3\">3F 3루</button><button data-z=\"f\">2F 푸드스트리트</button><button data-z=\"sw\">4F 스윗박스</button><button data-z=\"s1\">5F SKY 1루</button><button data-z=\"sc\">5F SKY 중앙</button><button data-z=\"s3\">5F SKY 3루</button><button data-z=\"e1\">1F 외부(외야)</button><button data-z=\"e3\">1F 외부(3루)</button><button data-z=\"e2\">2F 외부(중앙)</button>",
+  "sorts": "<button data-k=\"fl\" class=\"a\">층수순</button><button data-k=\"hot\">🔥 급상승순</button><button data-k=\"ko\">가나다순</button><button data-k=\"kd\">음식 종류별</button>",
+  "seg": "<button role=\"tab\" data-t=\"1\" class=\"on\" aria-selected=\"true\">🗺️ 구역별 매장</button><button role=\"tab\" data-t=\"2\" aria-selected=\"false\">🔥 인기 급상승</button>",
+  "map": "<defs><clipPath id=\"gc\"><polygon points=\"190,110 380,110 440,170 440,320 380,380 190,380 150,340 150,150\"></polygon></clipPath></defs>\n<polygon points=\"190,110 380,110 440,170 440,320 380,380 190,380 150,340 150,150\" fill=\"#9ccb9a\"></polygon>\n<g clip-path=\"url(#gc)\"><circle cx=\"336\" cy=\"281\" r=\"82\" fill=\"#b9835a\"></circle>\n<path d=\"M377.5 322.5V90M377.5 322.5H130\" stroke=\"#fff\" stroke-width=\"2.5\" fill=\"none\"></path>\n<rect x=\"306\" y=\"251\" width=\"58\" height=\"58\" fill=\"#bfe3b8\"></rect><polygon points=\"377.5,322.5 377.5,237.5 292.5,237.5 292.5,322.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"></polygon>\n<circle cx=\"335\" cy=\"280\" r=\"9\" fill=\"#c99a70\"></circle><rect x=\"331\" y=\"278.5\" width=\"8\" height=\"3\" fill=\"#fff\"></rect>\n<g fill=\"#fff\"><polygon points=\"373.5,319 381.5,319 381.5,324 377.5,328 373.5,324\"></polygon><rect x=\"373\" y=\"233\" width=\"9\" height=\"9\"></rect><rect x=\"288\" y=\"233\" width=\"9\" height=\"9\"></rect><rect x=\"288\" y=\"318\" width=\"9\" height=\"9\"></rect></g></g><g class=\"z \" data-z=\"o\"><polygon class=\"sh\" points=\"150,70 380,70 380,110 190,110 150,150 150,300 110,300 110,110\"></polygon><text x=\"245\" y=\"95\">2F 외야</text></g><g class=\"z \" data-z=\"g\"><polygon class=\"sh\" points=\"380,70 446,70 496,120 496,170 440,170 380,110\"></polygon><text x=\"426\" y=\"100\">3F 잔디·캠핑</text></g><g class=\"z \" data-z=\"b1\"><polygon class=\"sh\" points=\"440,170 496,170 496,320 440,320\"></polygon><text x=\"468\" y=\"249\">3F 1루</text></g><g class=\"z \" data-z=\"b3\"><polygon class=\"sh\" points=\"190,380 380,380 380,420 190,420\"></polygon><text x=\"285\" y=\"404\">3F 3루</text></g><g class=\"z m\" data-z=\"f\"><polygon class=\"sh\" points=\"110,300 150,300 150,340 190,380 190,420 150,420 110,380\"></polygon><text x=\"160\" y=\"394\">2F 푸드</text><text x=\"163\" y=\"408\">스트리트</text></g><g class=\"z w\" data-z=\"sw\"><polygon class=\"sh\" points=\"496,200 518,200 518,353 429,442 141,442 100,401 116,386 150,420 420,420 496,344\"></polygon><text x=\"285\" y=\"435\">4F 스윗박스</text></g><g class=\"z \" data-z=\"s1\"><polygon class=\"sh\" points=\"518,200 570,200 570,353 518,353\"></polygon><text x=\"544\" y=\"270\">5F SKY</text><text x=\"544\" y=\"284\">1루</text></g><g class=\"z \" data-z=\"c\"><polygon class=\"sh\" points=\"380,380 440,320 496,320 496,344 420,420 380,420\"></polygon><text transform=\"translate(435 365) rotate(-45)\" x=\"0\" y=\"4\">3F 중앙</text></g><g class=\"z \" data-z=\"sc\"><polygon class=\"sh\" points=\"518,353 570,353 570,363 447,486 429,486 429,442\"></polygon><text transform=\"translate(505 397) rotate(-45)\" x=\"0\" y=\"4\">5F SKY 중앙</text></g><g class=\"z \" data-z=\"s3\"><polygon class=\"sh\" points=\"141,442 429,442 429,486 128,486 48,406 76,377\"></polygon><text x=\"285\" y=\"468\">5F SKY 3루</text></g><g class=\"z p\" data-z=\"e1\"><rect class=\"sh\" x=\"14\" y=\"70\" width=\"66\" height=\"200\" rx=\"14\"></rect><text x=\"47\" y=\"166\">1F 외부</text><text x=\"47\" y=\"182\">(외야)</text></g>\n<g class=\"z p\" data-z=\"e3\"><rect class=\"sh\" x=\"112\" y=\"516\" width=\"86\" height=\"34\" rx=\"12\"></rect><text x=\"155\" y=\"537\">1F 외부(3루)</text></g>\n<g class=\"z gr\" data-z=\"e2\" transform=\"translate(560 440) rotate(-45)\"><rect class=\"sh\" x=\"-52\" y=\"-16\" width=\"104\" height=\"32\" rx=\"12\"></rect><text x=\"0\" y=\"4\">2F 외부(중앙)</text></g>\n<polygon class=\"dash\" points=\"113,303 147,303 147,341 187,381 187,417 151,417 113,379\" fill=\"none\" stroke=\"#1428A0\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" pointer-events=\"none\"></polygon>\n<text class=\"gt\" x=\"24\" y=\"50\">Gate 2 외야</text><text class=\"gt\" x=\"578\" y=\"282\">◀ Gate 1 1루</text><text class=\"gt\" x=\"275\" y=\"538\" style=\"text-anchor:middle\">▲ Gate 21 3루</text>",
+  "header": "<div class=\"hd\"><button class=\"back\" id=\"back\" aria-label=\"다른 구장 고르기\">← 구장</button><b class=\"pk\">삼성라이온즈파크</b><button class=\"my\" id=\"my\" aria-haspopup=\"dialog\">🎫 좌석 찾기</button></div>",
+  "search": "<div class=\"sr\"><input id=\"q\" placeholder=\"매장·메뉴 검색 (예: 막창타코)\" autocomplete=\"off\"><button id=\"clr\" aria-label=\"지우기\">✕</button></div>",
+  "title": "구장별 먹거리 지도",
+  "meta": [
+   "<meta charset=\"utf-8\">",
+   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">",
+   "<meta property=\"og:title\" content=\"구장별 먹거리 지도 · 삼성라이온즈파크\">",
+   "<meta property=\"og:description\" content=\"티켓 좌석으로 구역 찾고, 메뉴판과 인기 급상승 먹거리까지 한눈에\">",
+   "<meta property=\"og:type\" content=\"website\">"
+  ]
+ },
+ "sorts": {
+  "fl": {
+   "label": "층수순",
+   "active": [
+    "fl"
+   ],
+   "all": "<h4>1F 외부(외야) (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div></div></div><h4>1F 외부(3루) (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div><h4>2F 외부(중앙) (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div></div></div><h4>2F 푸드스트리트 (5)</h4><div class=\"cg\"><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div></div><h4>2F 외야 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div></div></div><h4>3F 잔디·캠핑 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>3F 1루 (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div><h4>3F 3루 (11)</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div><h4>4F 스윗박스 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div></div></div><h4>5F SKY 1루 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>5F SKY 중앙 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div></div></div><h4>5F SKY 3루 (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>"
+  },
+  "hot": {
+   "label": "🔥 급상승순",
+   "active": [
+    "hot"
+   ],
+   "all": "<div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">3F 3루 외 1곳</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루 외 1곳</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div><div class=\"ft\">2F 푸드</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div><div class=\"ft\">3F 잔디·캠핑</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">5F SKY 3루</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div></div>"
+  },
+  "ko": {
+   "label": "가나다순",
+   "active": [
+    "ko"
+   ],
+   "all": "<div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루 외 1곳</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">3F 3루 외 1곳</div></div><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">5F SKY 3루</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div><div class=\"ft\">2F 푸드</div></div><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div><div class=\"ft\">3F 잔디·캠핑</div></div><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div></div>"
+  },
+  "kd": {
+   "label": "음식 종류별",
+   "active": [
+    "kd"
+   ],
+   "all": "<h4>간식 (4)</h4><div class=\"cg\"><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div></div><h4>고기 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div></div><h4>꼬치 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div><div class=\"ft\">3F 3루</div></div></div><h4>닭강정 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div><div class=\"ft\">3F 3루</div></div></div><h4>디저트 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div></div><h4>만두 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div></div><h4>멕시칸 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div><div class=\"ft\">3F 잔디·캠핑</div></div></div><h4>면 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div><div class=\"ft\">2F 푸드 외 1곳</div></div></div><h4>버거 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div></div><h4>분식 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">5F SKY 1루</div></div></div><h4>주류 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div></div><h4>중식 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div></div><h4>치킨 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루 외 1곳</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">5F SKY 3루</div></div></div><h4>카페 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">3F 3루 외 1곳</div></div></div><h4>튀김 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div></div><h4>팬펍 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div></div><h4>편의점 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div></div><h4>피자 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div><div class=\"ft\">2F 푸드</div></div></div><h4>한식 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div></div>"
+  }
+ },
+ "zones": {
+  "o": {
+   "zp": "<h4>2F 외야</h4><div class=\"zinfo\"><b>외야 지정석·외야 테이블석·루프탑 인근</b><div class=\"zs2\">나열 순서: Gate 2(외야 출입구) → 좌측 코너 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div></div></div>",
+   "sel": [
+    "o"
+   ],
+   "chipOn": [
+    "o"
+   ]
+  },
+  "g": {
+   "zp": "<h4>3F 잔디·캠핑</h4><div class=\"zinfo\"><b>잔디 그린존·캠핑존 (우측 외야 코너)</b></div><h4>3F 잔디·캠핑 매장 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>가까운 인근 매장 · 3F 1루 / 2F 외야</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div></div>",
+   "sel": [
+    "g"
+   ],
+   "chipOn": [
+    "g"
+   ]
+  },
+  "b1": {
+   "zp": "<h4>3F 1루</h4><div class=\"zinfo\"><b>원정 응원석·1루 내야지정석·1루 익사이팅석·1루 테이블석 인근</b><div class=\"zs2\">나열 순서: 잔디·캠핑 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div>",
+   "sel": [
+    "b1"
+   ],
+   "chipOn": [
+    "b1"
+   ]
+  },
+  "c": {
+   "zp": "<h4>3F 중앙</h4><div class=\"zinfo\"><b>VIP석·중앙 테이블석 인근 (홈플레이트 뒤쪽)</b></div><div class=\"zinfo\" style=\"border-left-color:#ff7a00\">3층 중앙 구역 내부에는 직접 입점한 매장이 없습니다. 가장 가까운 인근 매장을 이용해 보세요.</div><h4>가까운 3F 내야 복도 (입장 후)</h4><div class=\"cg\"><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div></div><h4>바로 위 5F / 입장 전 2F 외부</h4><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div><div class=\"ft\">2F 외부(중앙)</div></div></div>",
+   "sel": [
+    "c"
+   ],
+   "chipOn": [
+    "c"
+   ]
+  },
+  "b3": {
+   "zp": "<h4>3F 3루</h4><div class=\"zinfo\"><b>블루존·3루 내야지정석·3루 익사이팅석·3루 테이블석 인근</b><div class=\"zs2\">나열 순서: 2F 푸드스트리트 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div>",
+   "sel": [
+    "b3"
+   ],
+   "chipOn": [
+    "b3"
+   ]
+  },
+  "f": {
+   "zp": "<h4>2F 푸드스트리트</h4><div class=\"zinfo\"><b>3루 내야 ↔ 외야 연결 통로 (입장 후 좌측 코너 실내 복도)</b><div class=\"zs2\">나열 순서: 3루 쪽 → 외야 쪽 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div></div>",
+   "sel": [
+    "f"
+   ],
+   "chipOn": [
+    "f"
+   ]
+  },
+  "sw": {
+   "zp": "<h4>4F 스윗박스</h4><div class=\"zinfo\"><b>4층 스윗박스·파티플로어 전용 구역</b></div><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div></div></div>",
+   "sel": [
+    "sw"
+   ],
+   "chipOn": [
+    "sw"
+   ]
+  },
+  "s1": {
+   "zp": "<h4>5F SKY 1루</h4><div class=\"zinfo\"><b>1루 SKY 상단(01~05구역)·하단 지정석</b><div class=\"zs2\">나열 순서: 잔디·외야 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div>",
+   "sel": [
+    "s1"
+   ],
+   "chipOn": [
+    "s1"
+   ]
+  },
+  "sc": {
+   "zp": "<h4>5F SKY 중앙</h4><div class=\"zinfo\"><b>중앙 SKY 상·하단 지정석 (홈플레이트 뒤쪽 상층)</b><div class=\"zs2\">나열 순서: 1루 쪽 → 3루 쪽 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div></div></div>",
+   "sel": [
+    "sc"
+   ],
+   "chipOn": [
+    "sc"
+   ]
+  },
+  "s3": {
+   "zp": "<h4>5F SKY 3루</h4><div class=\"zinfo\"><b>3루 SKY 상단(08~16구역)·하단 지정석·SKY 블루존(U20~U24)·패밀리존</b><div class=\"zs2\">나열 순서: 중앙(홈) 쪽 → 좌측 외야 날개 방향 (CU는 날개 끝)</div></div><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>",
+   "sel": [
+    "s3"
+   ],
+   "chipOn": [
+    "s3"
+   ]
+  },
+  "e1": {
+   "zp": "<h4>1F 외부(외야)</h4><div class=\"zinfo\"><b>입장 전 · 외야(좌측) 바깥 광장 (팀스토어 인근)</b></div><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div></div></div>",
+   "sel": [
+    "e1"
+   ],
+   "chipOn": [
+    "e1"
+   ]
+  },
+  "e3": {
+   "zp": "<h4>1F 외부(3루)</h4><div class=\"zinfo\"><b>입장 전 · Gate 21(3루 출입구) 앞 광장</b></div><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>",
+   "sel": [
+    "e3"
+   ],
+   "chipOn": [
+    "e3"
+   ]
+  },
+  "e2": {
+   "zp": "<h4>2F 외부(중앙)</h4><div class=\"zinfo\"><b>입장 전 · 1루~3루 사이 중앙 바깥 통로</b><div class=\"zs2\">나열 순서: 3루 쪽 → 1루 쪽 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div></div></div>",
+   "sel": [
+    "e2"
+   ],
+   "chipOn": [
+    "e2"
+   ]
+  }
+ },
+ "zoneToggleOff": {
+  "sel": [],
+  "zp": "<div class=\"zinfo\" style=\"border-left-color:var(--ln);color:var(--mu)\">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>"
+ },
+ "mapClick": {
+  "o": [
+   "o"
+  ],
+  "g": [
+   "g"
+  ],
+  "b1": [
+   "b1"
+  ],
+  "b3": [
+   "b3"
+  ],
+  "f": [
+   "f"
+  ],
+  "sw": [
+   "sw"
+  ],
+  "s1": [
+   "s1"
+  ],
+  "c": [
+   "c"
+  ],
+  "sc": [
+   "sc"
+  ],
+  "s3": [
+   "s3"
+  ],
+  "e1": [
+   "e1"
+  ],
+  "e3": [
+   "e3"
+  ],
+  "e2": [
+   "e2"
+  ]
+ },
+ "trend": {
+  "tp": "<h4>🔥 라팍 인기 급상승 TOP 10</h4><div class=\"card trow\" data-n=\"STATION\"><i class=\"rn\">1</i><div class=\"em\">🍤</div><div class=\"tm\"><b>STATION</b><span>크림새우 · 5F SKY 3루</span></div><span class=\"dl\">🔥 +48%</span></div><div class=\"card trow\" data-n=\"하우스 오브 라이온즈\"><i class=\"rn\">2</i><div class=\"em\">🦁</div><div class=\"tm\"><b>하우스 오브 라이온즈</b><span>왕조재건 V9 플래터 · 입장 전 · 1F 외부(외야)</span></div><span class=\"dl\">🔥 +41%</span></div><div class=\"card trow\" data-n=\"연막창\"><i class=\"rn\">3</i><div class=\"em\">🥩</div><div class=\"tm\"><b>연막창</b><span>구운 막창 컵 · 2F 외야</span></div><span class=\"dl\">🔥 +36%</span></div><div class=\"card trow\" data-n=\"해피치즈스마일\"><i class=\"rn\">4</i><div class=\"em\">🧀</div><div class=\"tm\"><b>해피치즈스마일</b><span>당면 떡볶이 · 2F 푸드 외 1곳</span></div><span class=\"dl\">🔥 +27%</span></div><div class=\"card trow\" data-n=\"버터우드\"><i class=\"rn\">5</i><div class=\"em\">☕</div><div class=\"tm\"><b>버터우드</b><span>라이온즈 블루 소다 · 3F 3루 외 1곳</span></div><span class=\"dl\">🔥 +22%</span></div><div class=\"card trow\" data-n=\"대신땅콩빵\"><i class=\"rn\">6</i><div class=\"em\">🥜</div><div class=\"tm\"><b>대신땅콩빵</b><span>땅콩빵 · 3F 3루</span></div><span class=\"dl\">🔥 +31%</span></div><div class=\"card trow\" data-n=\"샤오마라\"><i class=\"rn\">7</i><div class=\"em\">🌶️</div><div class=\"tm\"><b>샤오마라</b><span>컵마라탕 · 입장 전 · 2F 외부(중앙)</span></div><span class=\"dl\">🔥 +25%</span></div><div class=\"card trow\" data-n=\"호남원조식당 무침회\"><i class=\"rn\">8</i><div class=\"em\">🐙</div><div class=\"tm\"><b>호남원조식당 무침회</b><span>호남식 해산물 무침회 · 3F 1루</span></div><span class=\"dl\">+18%</span></div><div class=\"card trow\" data-n=\"만재네\"><i class=\"rn\">9</i><div class=\"em\">🥓</div><div class=\"tm\"><b>만재네</b><span>구운 삼겹살 &amp; 미나리 · 2F 외야</span></div><span class=\"dl\">+19%</span></div><div class=\"card trow\" data-n=\"서문시장 몬나니떡볶이\"><i class=\"rn\">10</i><div class=\"em\">🍢</div><div class=\"tm\"><b>서문시장 몬나니떡볶이</b><span>매콤달콤 떡볶이 · 5F SKY 1루</span></div><span class=\"dl\">+15%</span></div><p class=\"tnote\">최근 30일 블로그 언급 기준 (샘플) · 2026-12-07 기준<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.</p>",
+  "zpVisible": false,
+  "tpVisible": true,
+  "seg": "<button role=\"tab\" data-t=\"1\" class=\"\" aria-selected=\"false\">🗺️ 구역별 매장</button><button role=\"tab\" data-t=\"2\" aria-selected=\"true\" class=\"on\">🔥 인기 급상승</button>",
+  "rows": [
+   "STATION",
+   "하우스 오브 라이온즈",
+   "연막창",
+   "해피치즈스마일",
+   "버터우드",
+   "대신땅콩빵",
+   "샤오마라",
+   "호남원조식당 무침회",
+   "만재네",
+   "서문시장 몬나니떡볶이"
+  ]
+ },
+ "trendToZone": {
+  "zpVisible": true,
+  "tpVisible": false,
+  "sel": [
+   "b3"
+  ]
+ },
+ "search": {
+  "\"막창\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div></div>",
+   "hit": [
+    "e1",
+    "o"
+   ]
+  },
+  "\"막창타코\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div></div>",
+   "hit": [
+    "e1"
+   ]
+  },
+  "\"치킨\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루 외 1곳</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">5F SKY 3루</div></div></div>",
+   "hit": [
+    "b1",
+    "b3",
+    "e2",
+    "s3"
+   ]
+  },
+  "\"떡볶이\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">5F SKY 1루</div></div></div>",
+   "hit": [
+    "b3",
+    "f",
+    "s1"
+   ]
+  },
+  "\" 떡볶이 \"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">5F SKY 1루</div></div></div>",
+   "hit": [
+    "b3",
+    "f",
+    "s1"
+   ]
+  },
+  "\"빙수\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div></div>",
+   "hit": [
+    "b3",
+    "sc"
+   ]
+  },
+  "\"피자\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"파파존스피자\"><div class=\"em\">🍕</div><div class=\"nm\">파파존스피자</div><div class=\"kd\">피자</div><div class=\"ft\">2F 푸드</div></div></div>",
+   "hit": [
+    "f"
+   ]
+  },
+  "\"맥주\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div></div>",
+   "hit": [
+    "g",
+    "o",
+    "s1",
+    "s3",
+    "sw"
+   ]
+  },
+  "\"CU\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div></div>",
+   "hit": [
+    "b1",
+    "e1",
+    "e3",
+    "f",
+    "s3"
+   ]
+  },
+  "\"cu\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div></div>",
+   "hit": [
+    "b1",
+    "e1",
+    "e3",
+    "f",
+    "s3"
+   ]
+  },
+  "\"STATION\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div></div>",
+   "hit": [
+    "s3"
+   ]
+  },
+  "\"station\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div></div>",
+   "hit": [
+    "s3"
+   ]
+  },
+  "\"라온's\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div></div>",
+   "hit": [
+    "b3"
+   ]
+  },
+  "\"라온’s\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div></div>",
+   "hit": [
+    "b3"
+   ]
+  },
+  "\"스윗\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
+  },
+  "\"만두\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div></div>",
+   "hit": [
+    "b1",
+    "b3",
+    "f"
+   ]
+  },
+  "\"핫도그\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div></div>",
+   "hit": [
+    "b1",
+    "b3",
+    "e1",
+    "e3",
+    "f",
+    "s3"
+   ]
+  },
+  "\"커피\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">3F 3루 외 1곳</div></div></div>",
+   "hit": [
+    "b3",
+    "e2"
+   ]
+  },
+  "\"디저트\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (5)</h4><div class=\"cg\"><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div></div>",
+   "hit": [
+    "b1",
+    "b3",
+    "s1",
+    "sc"
+   ]
+  },
+  "\"블루\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하우스 오브 라이온즈\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">3F 3루 외 1곳</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div></div>",
+   "hit": [
+    "b3",
+    "e1",
+    "e2",
+    "sw"
+   ]
+  },
+  "\"zzz없는검색어\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
+  },
+  "\"\"": {
+   "sres": "",
+   "hit": []
+  }
+ },
+ "searchClear": {
+  "q": "",
+  "sres": "",
+  "hit": []
+ },
+ "popups": {
+  "CU": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🏪 CU</h3><div class=\"t\">편의점</div><div class=\"chips\"><button data-z=\"e1\">1F 외부(외야) ↗</button><button data-z=\"e3\">1F 외부(3루) ↗</button><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b1\">3F 1루 ↗</button><button data-z=\"s3\">5F SKY 3루 (외야 측) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>라팍 전용 챔피언스 닭강정 플래터</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>핫도그팩</b></div><div class=\"me\">🌭</div></div><div class=\"mr\"><div class=\"ml\"><b>음료·과자·간편식</b></div><div class=\"me\">🥤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "e1",
+     "sel": [
+      "e1"
+     ],
+     "toast": "🗺️ 1F 외부(외야) 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "e3",
+     "sel": [
+      "e3"
+     ],
+     "toast": "🗺️ 1F 외부(3루) 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "f",
+     "sel": [
+      "f"
+     ],
+     "toast": "🗺️ 2F 푸드스트리트 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "b1",
+     "sel": [
+      "b1"
+     ],
+     "toast": "🗺️ 3F 1루 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "s3",
+     "sel": [
+      "s3"
+     ],
+     "toast": "🗺️ 5F SKY 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "하우스 오브 라이온즈": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🦁 하우스 오브 라이온즈</h3><div class=\"t\">팬펍</div><div class=\"chips\"><button data-z=\"e1\">1F 외부(외야) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"cat\">시그니처 푸드</div><div class=\"mr\"><div class=\"ml\"><b>왕조재건 V9 플래터</b><i class=\"rep\">대표</i><p>스모크 연출 퍼포먼스</p></div><div class=\"me\">🍽️</div></div><div class=\"mr\"><div class=\"ml\"><b>라이온즈 핫 블루치즈버거</b><i class=\"rep\">대표</i></div><div class=\"me\">🍔</div></div><div class=\"mr\"><div class=\"ml\"><b>강민호 ‘Nice catch’ 미트 샌드위치</b><p>부라타 치즈 야구공 비주얼</p></div><div class=\"me\">🥪</div></div><div class=\"mr\"><div class=\"ml\"><b>원태인 PICK! 막창타코</b><p>대구 막창·타코 조합</p></div><div class=\"me\">🌮</div></div><div class=\"cat\">음료·주류</div><div class=\"mr\"><div class=\"ml\"><b>Blue Wave Mocktail</b></div><div class=\"me\">🍹</div></div><div class=\"mr\"><div class=\"ml\"><b>버터스카치 크림 ‘자욱’ 스타우트</b></div><div class=\"me\">🍺</div></div><div class=\"mr\"><div class=\"ml\"><b>하.오.라 칵테일</b></div><div class=\"me\">🍸</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "e1",
+     "sel": [
+      "e1"
+     ],
+     "toast": "🗺️ 1F 외부(외야) 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "맘스터치": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍔 맘스터치</h3><div class=\"t\">버거·치킨</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>햄버거</b><i class=\"rep\">대표</i></div><div class=\"me\">🍔</div></div><div class=\"mr\"><div class=\"ml\"><b>치킨</b></div><div class=\"me\">🍗</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "e2",
+     "sel": [
+      "e2"
+     ],
+     "toast": "🗺️ 2F 외부(중앙) 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "버터우드": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>☕ 버터우드</h3><div class=\"t\">카페·베이커리</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"cat\">음료</div><div class=\"mr\"><div class=\"ml\"><b>라이온즈 블루 소다</b><i class=\"rep\">대표</i><p>라팍 시그니처 블루 음료</p></div><div class=\"me\">🥤</div></div><div class=\"mr\"><div class=\"ml\"><b>커피·음료</b></div><div class=\"me\">☕</div></div><div class=\"cat\">베이커리</div><div class=\"mr\"><div class=\"ml\"><b>베이커리(빵)</b></div><div class=\"me\">🥐</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "e2",
+     "sel": [
+      "e2"
+     ],
+     "toast": "🗺️ 2F 외부(중앙) 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "샤오마라": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🌶️ 샤오마라</h3><div class=\"t\">중식·마라</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>컵마라탕</b><i class=\"rep\">대표</i><p>이동하며 먹기 편한 컵 형태</p></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>마라꼬치</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>마라탕·마라꼬치 간편 세트</b></div><div class=\"me\">🥘</div></div><div class=\"mr\"><div class=\"ml\"><b>빙홍차 슬러시</b><p>여름 시즌 음료</p></div><div class=\"me\">🧊</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "e2",
+     "sel": [
+      "e2"
+     ],
+     "toast": "🗺️ 2F 외부(중앙) 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "브뤼셀프라이": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍟 브뤼셀프라이</h3><div class=\"t\">간식·튀김</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>벨기에식 감자튀김</b><i class=\"rep\">대표</i><p>다양한 소스·토핑</p></div><div class=\"me\">🍟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "e2",
+     "sel": [
+      "e2"
+     ],
+     "toast": "🗺️ 2F 외부(중앙) 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "파파존스피자": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍕 파파존스피자</h3><div class=\"t\">피자</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>존스 페이버릿 피자</b><i class=\"rep\">대표</i></div><div class=\"me\">🍕</div></div><div class=\"mr\"><div class=\"ml\"><b>피자</b></div><div class=\"me\">🍕</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "f",
+     "sel": [
+      "f"
+     ],
+     "toast": "🗺️ 2F 푸드스트리트 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "역전우동": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍜 역전우동</h3><div class=\"t\">면·식사</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>우동</b><i class=\"rep\">대표</i></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>덮밥</b></div><div class=\"me\">🍚</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "f",
+     "sel": [
+      "f"
+     ],
+     "toast": "🗺️ 2F 푸드스트리트 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "북촌손만두": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🥟 북촌손만두</h3><div class=\"t\">만두·분식</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>만두</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "f",
+     "sel": [
+      "f"
+     ],
+     "toast": "🗺️ 2F 푸드스트리트 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "해피치즈스마일": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🧀 해피치즈스마일</h3><div class=\"t\">분식</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>당면 떡볶이</b><i class=\"rep\">대표</i><p>바삭한 당면 튀김 토핑</p></div><div class=\"me\">🌶️</div></div><div class=\"mr\"><div class=\"ml\"><b>돈가스 플레이트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍱</div></div><div class=\"mr\"><div class=\"ml\"><b>기본 떡볶이·모둠 튀김 세트</b></div><div class=\"me\">🍤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "f",
+     "sel": [
+      "f"
+     ],
+     "toast": "🗺️ 2F 푸드스트리트 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "연막창": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🥩 연막창</h3><div class=\"t\">고기·안주</div><div class=\"chips\"><button data-z=\"o\">2F 외야 (출입구 인근) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>구운 막창 컵</b><i class=\"rep\">대표</i><p>들고 먹기 편한 컵 형태</p></div><div class=\"me\">🥩</div></div><div class=\"mr\"><div class=\"ml\"><b>막창 &amp; 짜장밥 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍛</div></div><div class=\"mr\"><div class=\"ml\"><b>여름세트</b></div><div class=\"me\">🍱</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "o",
+     "sel": [
+      "o"
+     ],
+     "toast": "🗺️ 2F 외야 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "맥주부스": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍺 맥주부스</h3><div class=\"t\">주류</div><div class=\"chips\"><button data-z=\"o\">2F 외야 ↗</button><button data-z=\"g\">3F 잔디·캠핑 ↗</button><button data-z=\"sw\">4F 스윗박스 (스윗박스 전용) ↗</button><button data-z=\"s1\">5F SKY 1루 ↗</button><button data-z=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>생맥주</b><i class=\"rep\">대표</i></div><div class=\"me\">🍺</div></div><div class=\"mr\"><div class=\"ml\"><b>음료</b></div><div class=\"me\">🥤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "o",
+     "sel": [
+      "o"
+     ],
+     "toast": "🗺️ 2F 외야 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "g",
+     "sel": [
+      "g"
+     ],
+     "toast": "🗺️ 3F 잔디·캠핑 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "sw",
+     "sel": [
+      "sw"
+     ],
+     "toast": "🗺️ 4F 스윗박스 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "s1",
+     "sel": [
+      "s1"
+     ],
+     "toast": "🗺️ 5F SKY 1루 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "s3",
+     "sel": [
+      "s3"
+     ],
+     "toast": "🗺️ 5F SKY 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "만재네": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🥓 만재네</h3><div class=\"t\">고기·식사</div><div class=\"chips\"><button data-z=\"o\">2F 외야 (좌측 코너) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>구운 삼겹살 &amp; 미나리</b><i class=\"rep\">대표</i></div><div class=\"me\">🥓</div></div><div class=\"mr\"><div class=\"ml\"><b>미나리 삼겹살 살코기 비빔밥</b><i class=\"rep\">대표</i></div><div class=\"me\">🍚</div></div><div class=\"mr\"><div class=\"ml\"><b>김치말이국수</b></div><div class=\"me\">🍜</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "o",
+     "sel": [
+      "o"
+     ],
+     "toast": "🗺️ 2F 외야 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "하바네로": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🌮 하바네로</h3><div class=\"t\">멕시칸</div><div class=\"chips\"><button data-z=\"g\">3F 잔디·캠핑 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>나초</b><i class=\"rep\">대표</i></div><div class=\"me\">🧀</div></div><div class=\"mr\"><div class=\"ml\"><b>타코</b></div><div class=\"me\">🌮</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "g",
+     "sel": [
+      "g"
+     ],
+     "toast": "🗺️ 3F 잔디·캠핑 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "노랑통닭": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍗 노랑통닭</h3><div class=\"t\">치킨</div><div class=\"chips\"><button data-z=\"b1\">3F 1루 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>후라이드·양념 치킨</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b1",
+     "sel": [
+      "b1"
+     ],
+     "toast": "🗺️ 3F 1루 위치로 이동했어요",
+     "closed": true
+    },
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "호남원조식당 무침회": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🐙 호남원조식당 무침회</h3><div class=\"t\">한식·안주</div><div class=\"chips\"><button data-z=\"b1\">3F 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>호남식 해산물 무침회</b><i class=\"rep\">대표</i></div><div class=\"me\">🥗</div></div><div class=\"mr\"><div class=\"ml\"><b>무침회 &amp; 납작만두 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b1",
+     "sel": [
+      "b1"
+     ],
+     "toast": "🗺️ 3F 1루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "소프텔리에": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍦 소프텔리에</h3><div class=\"t\">디저트·카페</div><div class=\"chips\"><button data-z=\"b1\">3F 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>디저트·음료</b><p>세부 메뉴 현장 확인 필요</p></div><div class=\"me\">🍰</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b1",
+     "sel": [
+      "b1"
+     ],
+     "toast": "🗺️ 3F 1루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "전설꼬치": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍢 전설꼬치</h3><div class=\"t\">꼬치·간식</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>닭꼬치</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>어묵꼬치</b></div><div class=\"me\">🍢</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "알통떡강정": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍗 알통떡강정</h3><div class=\"t\">닭강정</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>알통 삼총사 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>떡강정·닭강정</b></div><div class=\"me\">🍡</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "장여사나뭇잎만두·서문빙수": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🥟 장여사나뭇잎만두·서문빙수</h3><div class=\"t\">만두·디저트</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>나뭇잎만두</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"mr\"><div class=\"ml\"><b>매콤 양념어묵</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>빙수</b></div><div class=\"me\">🍧</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "대신땅콩빵": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🥜 대신땅콩빵</h3><div class=\"t\">간식</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>땅콩빵</b><i class=\"rep\">대표</i></div><div class=\"me\">🥜</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "이쁜여우 핫도그": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🌭 이쁜여우 핫도그</h3><div class=\"t\">간식</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>폭탄 치즈 핫도그</b><i class=\"rep\">대표</i></div><div class=\"me\">🧀</div></div><div class=\"mr\"><div class=\"ml\"><b>핫도그</b></div><div class=\"me\">🌭</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "라온’s 스위트파크": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍭 라온’s 스위트파크</h3><div class=\"t\">간식·디저트</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>간식·디저트</b><p>세부 메뉴 현장 확인 필요</p></div><div class=\"me\">🍭</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "b3",
+     "sel": [
+      "b3"
+     ],
+     "toast": "🗺️ 3F 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "블루문": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍻 블루문</h3><div class=\"t\">주류</div><div class=\"chips\"><button data-z=\"sw\">4F 스윗박스 (스윗박스 전용) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>블루문 생맥주</b><i class=\"rep\">대표</i></div><div class=\"me\">🍺</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "sw",
+     "sel": [
+      "sw"
+     ],
+     "toast": "🗺️ 4F 스윗박스 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "서문시장 몬나니떡볶이": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍢 서문시장 몬나니떡볶이</h3><div class=\"t\">분식</div><div class=\"chips\"><button data-z=\"s1\">5F SKY 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>매콤달콤 떡볶이</b><i class=\"rep\">대표</i></div><div class=\"me\">🌶️</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "s1",
+     "sel": [
+      "s1"
+     ],
+     "toast": "🗺️ 5F SKY 1루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "요아정": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍨 요아정</h3><div class=\"t\">디저트</div><div class=\"chips\"><button data-z=\"s1\">5F SKY 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>요거트 아이스크림</b><i class=\"rep\">대표</i></div><div class=\"me\">🍦</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "s1",
+     "sel": [
+      "s1"
+     ],
+     "toast": "🗺️ 5F SKY 1루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "보배반점": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🥢 보배반점</h3><div class=\"t\">중식</div><div class=\"chips\"><button data-z=\"sc\">5F SKY 중앙 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>차돌짬뽕</b><i class=\"rep\">대표</i></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>탕수육</b></div><div class=\"me\">🍤</div></div><div class=\"mr\"><div class=\"ml\"><b>짜장면</b></div><div class=\"me\">🍝</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "sc",
+     "sel": [
+      "sc"
+     ],
+     "toast": "🗺️ 5F SKY 중앙 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "설빙": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍧 설빙</h3><div class=\"t\">디저트</div><div class=\"chips\"><button data-z=\"sc\">5F SKY 중앙 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>빙수</b><i class=\"rep\">대표</i></div><div class=\"me\">🍧</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "sc",
+     "sel": [
+      "sc"
+     ],
+     "toast": "🗺️ 5F SKY 중앙 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "STATION": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍤 STATION</h3><div class=\"t\">튀김·안주</div><div class=\"chips\"><button data-z=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>크림새우</b><i class=\"rep\">대표</i></div><div class=\"me\">🍤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "s3",
+     "sel": [
+      "s3"
+     ],
+     "toast": "🗺️ 5F SKY 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  },
+  "잭슨후라이드치킨": {
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3>🍗 잭슨후라이드치킨</h3><div class=\"t\">치킨</div><div class=\"chips\"><button data-z=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>치킨</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>감자튀김</b></div><div class=\"me\">🍟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "bodyLock": "hidden",
+   "chips": [
+    {
+     "z": "s3",
+     "sel": [
+      "s3"
+     ],
+     "toast": "🗺️ 5F SKY 3루 위치로 이동했어요",
+     "closed": true
+    }
+   ],
+   "closedByX": true
+  }
+ },
+ "popCloseOverlay": true,
+ "popCloseEsc": true,
+ "trendRowPop": true,
+ "sheet": {
+  "html": "<div class=\"sov\" id=\"sov\"><div class=\"sheet\" role=\"dialog\" aria-label=\"좌석 찾기\"><div class=\"sht\"><b>🎫 좌석 찾기</b><button id=\"sx\" aria-label=\"닫기\">✕</button></div><div class=\"sbd\"><p class=\"sg\">티켓에 적힌 좌석명을 눌러 주세요.</p><div class=\"sgl\">1루 쪽</div><div class=\"sgrid\"><button class=\"sbtn\" data-s=\"원정 응원석\"><span>원정 응원석</span><small>3F 1루</small></button><button class=\"sbtn\" data-s=\"1루 내야지정석\"><span>1루 내야지정석</span><small>3F 1루</small></button><button class=\"sbtn\" data-s=\"1루 익사이팅석\"><span>1루 익사이팅석</span><small>3F 1루</small></button><button class=\"sbtn\" data-s=\"1루 테이블석\"><span>1루 테이블석</span><small>3F 1루</small></button></div><div class=\"sgl\">3루 쪽</div><div class=\"sgrid\"><button class=\"sbtn\" data-s=\"블루존\"><span>블루존</span><small>3F 3루</small></button><button class=\"sbtn\" data-s=\"3루 내야지정석\"><span>3루 내야지정석</span><small>3F 3루</small></button><button class=\"sbtn\" data-s=\"3루 익사이팅석\"><span>3루 익사이팅석</span><small>3F 3루</small></button><button class=\"sbtn\" data-s=\"3루 테이블석\"><span>3루 테이블석</span><small>3F 3루</small></button></div><div class=\"sgl\">중앙</div><div class=\"sgrid\"><button class=\"sbtn\" data-s=\"VIP석\"><span>VIP석</span><small>3F 중앙</small></button><button class=\"sbtn\" data-s=\"중앙 테이블석\"><span>중앙 테이블석</span><small>3F 중앙</small></button></div><div class=\"sgl\">외야·잔디</div><div class=\"sgrid\"><button class=\"sbtn\" data-s=\"외야 지정석\"><span>외야 지정석</span><small>2F 외야</small></button><button class=\"sbtn\" data-s=\"외야 테이블석\"><span>외야 테이블석</span><small>2F 외야</small></button><button class=\"sbtn\" data-s=\"루프탑 테이블석\"><span>루프탑 테이블석</span><small>2F 외야</small></button><button class=\"sbtn\" data-s=\"잔디 그린존\"><span>잔디 그린존</span><small>3F 잔디·캠핑</small></button><button class=\"sbtn\" data-s=\"캠핑존\"><span>캠핑존</span><small>3F 잔디·캠핑</small></button></div><div class=\"sgl\">4층</div><div class=\"sgrid\"><button class=\"sbtn\" data-s=\"스윗박스\"><span>스윗박스</span><small>4F 스윗박스</small></button><button class=\"sbtn\" data-s=\"파티플로어\"><span>파티플로어</span><small>4F 스윗박스</small></button></div><div class=\"sgl\">SKY 5층</div><div class=\"sgrid\"><button class=\"sbtn\" data-s=\"SKY 1루 (상·하단)\"><span>SKY 1루 (상·하단)</span><small>5F SKY 1루</small></button><button class=\"sbtn\" data-s=\"SKY 중앙 (상·하단)\"><span>SKY 중앙 (상·하단)</span><small>5F SKY 중앙</small></button><button class=\"sbtn\" data-s=\"SKY 3루 (상·하단)\"><span>SKY 3루 (상·하단)</span><small>5F SKY 3루</small></button><button class=\"sbtn\" data-s=\"SKY 블루존\"><span>SKY 블루존</span><small>5F SKY 3루</small></button><button class=\"sbtn\" data-s=\"SKY 패밀리존\"><span>SKY 패밀리존</span><small>5F SKY 3루</small></button></div></div></div></div>",
+  "bodyLock": "hidden",
+  "closedByX": true
+ },
+ "seats": {
+  "원정 응원석": {
+   "sel": [
+    "b1"
+   ],
+   "toast": "🎫 원정 응원석 → 3F 1루 구역이에요",
+   "zp": "<h4>3F 1루</h4><div class=\"zinfo\"><b>원정 응원석·1루 내야지정석·1루 익사이팅석·1루 테이블석 인근</b><div class=\"zs2\">나열 순서: 잔디·캠핑 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div>",
+   "closed": true
+  },
+  "1루 내야지정석": {
+   "sel": [
+    "b1"
+   ],
+   "toast": "🎫 1루 내야지정석 → 3F 1루 구역이에요",
+   "zp": "<h4>3F 1루</h4><div class=\"zinfo\"><b>원정 응원석·1루 내야지정석·1루 익사이팅석·1루 테이블석 인근</b><div class=\"zs2\">나열 순서: 잔디·캠핑 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div>",
+   "closed": true
+  },
+  "1루 익사이팅석": {
+   "sel": [
+    "b1"
+   ],
+   "toast": "🎫 1루 익사이팅석 → 3F 1루 구역이에요",
+   "zp": "<h4>3F 1루</h4><div class=\"zinfo\"><b>원정 응원석·1루 내야지정석·1루 익사이팅석·1루 테이블석 인근</b><div class=\"zs2\">나열 순서: 잔디·캠핑 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div>",
+   "closed": true
+  },
+  "1루 테이블석": {
+   "sel": [
+    "b1"
+   ],
+   "toast": "🎫 1루 테이블석 → 3F 1루 구역이에요",
+   "zp": "<h4>3F 1루</h4><div class=\"zinfo\"><b>원정 응원석·1루 내야지정석·1루 익사이팅석·1루 테이블석 인근</b><div class=\"zs2\">나열 순서: 잔디·캠핑 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div></div></div>",
+   "closed": true
+  },
+  "블루존": {
+   "sel": [
+    "b3"
+   ],
+   "toast": "🎫 블루존 → 3F 3루 구역이에요",
+   "zp": "<h4>3F 3루</h4><div class=\"zinfo\"><b>블루존·3루 내야지정석·3루 익사이팅석·3루 테이블석 인근</b><div class=\"zs2\">나열 순서: 2F 푸드스트리트 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div>",
+   "closed": true
+  },
+  "3루 내야지정석": {
+   "sel": [
+    "b3"
+   ],
+   "toast": "🎫 3루 내야지정석 → 3F 3루 구역이에요",
+   "zp": "<h4>3F 3루</h4><div class=\"zinfo\"><b>블루존·3루 내야지정석·3루 익사이팅석·3루 테이블석 인근</b><div class=\"zs2\">나열 순서: 2F 푸드스트리트 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div>",
+   "closed": true
+  },
+  "3루 익사이팅석": {
+   "sel": [
+    "b3"
+   ],
+   "toast": "🎫 3루 익사이팅석 → 3F 3루 구역이에요",
+   "zp": "<h4>3F 3루</h4><div class=\"zinfo\"><b>블루존·3루 내야지정석·3루 익사이팅석·3루 테이블석 인근</b><div class=\"zs2\">나열 순서: 2F 푸드스트리트 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div>",
+   "closed": true
+  },
+  "3루 테이블석": {
+   "sel": [
+    "b3"
+   ],
+   "toast": "🎫 3루 테이블석 → 3F 3루 구역이에요",
+   "zp": "<h4>3F 3루</h4><div class=\"zinfo\"><b>블루존·3루 내야지정석·3루 익사이팅석·3루 테이블석 인근</b><div class=\"zs2\">나열 순서: 2F 푸드스트리트 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"해피치즈스마일\"><div class=\"em\">🧀</div><div class=\"nm\">해피치즈스마일</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div></div><div class=\"card\" data-n=\"전설꼬치\"><div class=\"em\">🍢</div><div class=\"nm\">전설꼬치</div><div class=\"kd\">꼬치</div></div><div class=\"card\" data-n=\"역전우동\"><div class=\"em\">🍜</div><div class=\"nm\">역전우동</div><div class=\"kd\">면</div></div><div class=\"card\" data-n=\"알통떡강정\"><div class=\"em\">🍗</div><div class=\"nm\">알통떡강정</div><div class=\"kd\">닭강정</div></div><div class=\"card\" data-n=\"장여사나뭇잎만두·서문빙수\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"이쁜여우 핫도그\"><div class=\"em\">🌭</div><div class=\"nm\">이쁜여우 핫도그</div><div class=\"kd\">간식</div></div><div class=\"card\" data-n=\"라온’s 스위트파크\"><div class=\"em\">🍭</div><div class=\"nm\">라온’s 스위트파크</div><div class=\"kd\">간식</div></div></div>",
+   "closed": true
+  },
+  "VIP석": {
+   "sel": [
+    "c"
+   ],
+   "toast": "🎫 VIP석 → 3F 중앙 구역이에요",
+   "zp": "<h4>3F 중앙</h4><div class=\"zinfo\"><b>VIP석·중앙 테이블석 인근 (홈플레이트 뒤쪽)</b></div><div class=\"zinfo\" style=\"border-left-color:#ff7a00\">3층 중앙 구역 내부에는 직접 입점한 매장이 없습니다. 가장 가까운 인근 매장을 이용해 보세요.</div><h4>가까운 3F 내야 복도 (입장 후)</h4><div class=\"cg\"><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div></div><h4>바로 위 5F / 입장 전 2F 외부</h4><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div><div class=\"ft\">2F 외부(중앙)</div></div></div>",
+   "closed": true
+  },
+  "중앙 테이블석": {
+   "sel": [
+    "c"
+   ],
+   "toast": "🎫 중앙 테이블석 → 3F 중앙 구역이에요",
+   "zp": "<h4>3F 중앙</h4><div class=\"zinfo\"><b>VIP석·중앙 테이블석 인근 (홈플레이트 뒤쪽)</b></div><div class=\"zinfo\" style=\"border-left-color:#ff7a00\">3층 중앙 구역 내부에는 직접 입점한 매장이 없습니다. 가장 가까운 인근 매장을 이용해 보세요.</div><h4>가까운 3F 내야 복도 (입장 후)</h4><div class=\"cg\"><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"대신땅콩빵\"><div class=\"em\">🥜</div><div class=\"nm\">대신땅콩빵</div><div class=\"kd\">간식</div><div class=\"ft\">3F 3루</div></div><div class=\"card\" data-n=\"북촌손만두\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div></div><h4>바로 위 5F / 입장 전 2F 외부</h4><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-n=\"맘스터치\"><div class=\"em\">🍔</div><div class=\"nm\">맘스터치</div><div class=\"kd\">버거</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"버터우드\"><div class=\"em\">☕</div><div class=\"nm\">버터우드</div><div class=\"kd\">카페</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"샤오마라\"><div class=\"em\">🌶️</div><div class=\"nm\">샤오마라</div><div class=\"kd\">중식</div><div class=\"ft\">2F 외부(중앙)</div></div><div class=\"card\" data-n=\"브뤼셀프라이\"><div class=\"em\">🍟</div><div class=\"nm\">브뤼셀프라이</div><div class=\"kd\">간식</div><div class=\"ft\">2F 외부(중앙)</div></div></div>",
+   "closed": true
+  },
+  "외야 지정석": {
+   "sel": [
+    "o"
+   ],
+   "toast": "🎫 외야 지정석 → 2F 외야 구역이에요",
+   "zp": "<h4>2F 외야</h4><div class=\"zinfo\"><b>외야 지정석·외야 테이블석·루프탑 인근</b><div class=\"zs2\">나열 순서: Gate 2(외야 출입구) → 좌측 코너 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div></div></div>",
+   "closed": true
+  },
+  "외야 테이블석": {
+   "sel": [
+    "o"
+   ],
+   "toast": "🎫 외야 테이블석 → 2F 외야 구역이에요",
+   "zp": "<h4>2F 외야</h4><div class=\"zinfo\"><b>외야 지정석·외야 테이블석·루프탑 인근</b><div class=\"zs2\">나열 순서: Gate 2(외야 출입구) → 좌측 코너 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div></div></div>",
+   "closed": true
+  },
+  "루프탑 테이블석": {
+   "sel": [
+    "o"
+   ],
+   "toast": "🎫 루프탑 테이블석 → 2F 외야 구역이에요",
+   "zp": "<h4>2F 외야</h4><div class=\"zinfo\"><b>외야 지정석·외야 테이블석·루프탑 인근</b><div class=\"zs2\">나열 순서: Gate 2(외야 출입구) → 좌측 코너 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div></div></div>",
+   "closed": true
+  },
+  "잔디 그린존": {
+   "sel": [
+    "g"
+   ],
+   "toast": "🎫 잔디 그린존 → 3F 잔디·캠핑 구역이에요",
+   "zp": "<h4>3F 잔디·캠핑</h4><div class=\"zinfo\"><b>잔디 그린존·캠핑존 (우측 외야 코너)</b></div><h4>3F 잔디·캠핑 매장 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>가까운 인근 매장 · 3F 1루 / 2F 외야</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div></div>",
+   "closed": true
+  },
+  "캠핑존": {
+   "sel": [
+    "g"
+   ],
+   "toast": "🎫 캠핑존 → 3F 잔디·캠핑 구역이에요",
+   "zp": "<h4>3F 잔디·캠핑</h4><div class=\"zinfo\"><b>잔디 그린존·캠핑존 (우측 외야 코너)</b></div><h4>3F 잔디·캠핑 매장 (2)</h4><div class=\"cg\"><div class=\"card\" data-n=\"하바네로\"><div class=\"em\">🌮</div><div class=\"nm\">하바네로</div><div class=\"kd\">멕시칸</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div><h4>가까운 인근 매장 · 3F 1루 / 2F 외야</h4><div class=\"cg\"><div class=\"card\" data-n=\"노랑통닭\"><div class=\"em\">🍗</div><div class=\"nm\">노랑통닭</div><div class=\"kd\">치킨</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"호남원조식당 무침회\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"소프텔리에\"><div class=\"em\">🍦</div><div class=\"nm\">소프텔리에</div><div class=\"kd\">디저트</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-n=\"연막창\"><div class=\"em\">🥩</div><div class=\"nm\">연막창</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">2F 외야</div></div><div class=\"card\" data-n=\"만재네\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div></div>",
+   "closed": true
+  },
+  "스윗박스": {
+   "sel": [
+    "sw"
+   ],
+   "toast": "🎫 스윗박스 → 4F 스윗박스 구역이에요",
+   "zp": "<h4>4F 스윗박스</h4><div class=\"zinfo\"><b>4층 스윗박스·파티플로어 전용 구역</b></div><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div></div></div>",
+   "closed": true
+  },
+  "파티플로어": {
+   "sel": [
+    "sw"
+   ],
+   "toast": "🎫 파티플로어 → 4F 스윗박스 구역이에요",
+   "zp": "<h4>4F 스윗박스</h4><div class=\"zinfo\"><b>4층 스윗박스·파티플로어 전용 구역</b></div><div class=\"cg\"><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"블루문\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div></div></div>",
+   "closed": true
+  },
+  "SKY 1루 (상·하단)": {
+   "sel": [
+    "s1"
+   ],
+   "toast": "🎫 SKY 1루 (상·하단) → 5F SKY 1루 구역이에요",
+   "zp": "<h4>5F SKY 1루</h4><div class=\"zinfo\"><b>1루 SKY 상단(01~05구역)·하단 지정석</b><div class=\"zs2\">나열 순서: 잔디·외야 쪽 → 중앙(홈) 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"서문시장 몬나니떡볶이\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div></div><div class=\"card\" data-n=\"요아정\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div></div>",
+   "closed": true
+  },
+  "SKY 중앙 (상·하단)": {
+   "sel": [
+    "sc"
+   ],
+   "toast": "🎫 SKY 중앙 (상·하단) → 5F SKY 중앙 구역이에요",
+   "zp": "<h4>5F SKY 중앙</h4><div class=\"zinfo\"><b>중앙 SKY 상·하단 지정석 (홈플레이트 뒤쪽 상층)</b><div class=\"zs2\">나열 순서: 1루 쪽 → 3루 쪽 방향</div></div><div class=\"cg\"><div class=\"card\" data-n=\"보배반점\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div></div><div class=\"card\" data-n=\"설빙\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div></div></div>",
+   "closed": true
+  },
+  "SKY 3루 (상·하단)": {
+   "sel": [
+    "s3"
+   ],
+   "toast": "🎫 SKY 3루 (상·하단) → 5F SKY 3루 구역이에요",
+   "zp": "<h4>5F SKY 3루</h4><div class=\"zinfo\"><b>3루 SKY 상단(08~16구역)·하단 지정석·SKY 블루존(U20~U24)·패밀리존</b><div class=\"zs2\">나열 순서: 중앙(홈) 쪽 → 좌측 외야 날개 방향 (CU는 날개 끝)</div></div><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>",
+   "closed": true
+  },
+  "SKY 블루존": {
+   "sel": [
+    "s3"
+   ],
+   "toast": "🎫 SKY 블루존 → 5F SKY 3루 구역이에요",
+   "zp": "<h4>5F SKY 3루</h4><div class=\"zinfo\"><b>3루 SKY 상단(08~16구역)·하단 지정석·SKY 블루존(U20~U24)·패밀리존</b><div class=\"zs2\">나열 순서: 중앙(홈) 쪽 → 좌측 외야 날개 방향 (CU는 날개 끝)</div></div><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>",
+   "closed": true
+  },
+  "SKY 패밀리존": {
+   "sel": [
+    "s3"
+   ],
+   "toast": "🎫 SKY 패밀리존 → 5F SKY 3루 구역이에요",
+   "zp": "<h4>5F SKY 3루</h4><div class=\"zinfo\"><b>3루 SKY 상단(08~16구역)·하단 지정석·SKY 블루존(U20~U24)·패밀리존</b><div class=\"zs2\">나열 순서: 중앙(홈) 쪽 → 좌측 외야 날개 방향 (CU는 날개 끝)</div></div><div class=\"cg\"><div class=\"card\" data-n=\"STATION\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div></div><div class=\"card\" data-n=\"잭슨후라이드치킨\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div></div><div class=\"card\" data-n=\"맥주부스\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div></div><div class=\"card\" data-n=\"CU\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div></div></div>",
+   "closed": true
+  }
+ },
+ "nav": [
+  "{ROOT}/index.html"
+ ],
+ "navApi": true
+}
