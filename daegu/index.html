@@ -130,60 +130,71 @@ hr{border:0;border-top:1px solid var(--ln);margin:24px 0 8px}
 const ZN={e1:'1F 외부(외야)',e3:'1F 외부(3루)',e2:'2F 외부(중앙)',f:'2F 푸드스트리트',o:'2F 외야',g:'3F 잔디·캠핑',b1:'3F 1루',b3:'3F 3루',c:'3F 중앙',sw:'4F 스윗박스',s1:'5F SKY 1루',sc:'5F SKY 중앙',s3:'5F SKY 3루'};
 const FL=['e1','e3','e2','f','o','g','b1','b3','sw','s1','sc','s3'];
 const RAW=[
-['CU','편의점','🏪',0,'e1,e3,f,b1,s3:외야 측',['!라팍 전용 챔피언스 닭강정 플래터||🍗','핫도그팩||🌭','음료·과자·간편식||🥤']],
-['하우스 오브 라이온즈','팬펍','🦁',1,'e1',['#시그니처 푸드','!왕조재건 V9 플래터|스모크 연출 퍼포먼스|🍽️','!라이온즈 핫 블루치즈버거||🍔','강민호 ‘Nice catch’ 미트 샌드위치|부라타 치즈 야구공 비주얼|🥪','원태인 PICK! 막창타코|대구 막창·타코 조합|🌮','#음료·주류','Blue Wave Mocktail||🍹','버터스카치 크림 ‘자욱’ 스타우트||🍺','하.오.라 칵테일||🍸']],
-['샤오마라','중식·마라','🌶️',1,'e2',['!컵마라탕|이동하며 먹기 편한 컵 형태|🍜','!마라꼬치||🍢','마라탕·마라꼬치 간편 세트||🥘','빙홍차 슬러시|여름 시즌 음료|🧊']],
-['브뤼셀프라이','간식·튀김','🍟',0,'e2',['!벨기에식 감자튀김|다양한 소스·토핑|🍟']],
-['버터우드','카페·베이커리','☕',1,'e2,b3',['#음료','!라이온즈 블루 소다|라팍 시그니처 블루 음료|🥤','커피·음료||☕','#베이커리','베이커리(빵)||🥐']],
-['맘스터치','버거·치킨','🍔',0,'e2',['!햄버거||🍔','치킨||🍗']],
-['파파존스피자','피자','🍕',0,'f',['!존스 페이버릿 피자||🍕','피자||🍕']],
-['역전우동','면·식사','🍜',0,'f,b3',['!우동||🍜','덮밥||🍚']],
-['북촌손만두','만두·분식','🥟',0,'f,b3',['!만두||🥟']],
-['해피치즈스마일','분식','🧀',1,'f,b3',['!당면 떡볶이|바삭한 당면 튀김 토핑|🌶️','!돈가스 플레이트||🍱','기본 떡볶이·모둠 튀김 세트||🍤']],
-['연막창','고기·안주','🥩',1,'o:출입구 인근',['!구운 막창 컵|들고 먹기 편한 컵 형태|🥩','!막창 & 짜장밥 세트||🍛','여름세트||🍱']],
-['만재네','고기·식사','🥓',1,'o:좌측 코너',['!구운 삼겹살 & 미나리||🥓','!미나리 삼겹살 살코기 비빔밥||🍚','김치말이국수||🍜']],
-['맥주부스','주류','🍺',0,'o,g,sw:스윗박스 전용,s1,s3',['!생맥주||🍺','음료||🥤']],
-['노랑통닭','치킨','🍗',0,'b1,b3',['!후라이드·양념 치킨||🍗']],
-['호남원조식당 무침회','한식·안주','🐙',1,'b1',['!호남식 해산물 무침회||🥗','!무침회 & 납작만두 세트||🥟']],
-['소프텔리에','디저트·카페','🍦',0,'b1',['디저트·음료|세부 메뉴 현장 확인 필요|🍰']],
-['하바네로','멕시칸','🌮',0,'g',['!나초||🧀','타코||🌮']],
-['전설꼬치','꼬치·간식','🍢',0,'b3',['!닭꼬치||🍢','어묵꼬치||🍢']],
-['알통떡강정','닭강정','🍗',0,'b3',['!알통 삼총사 세트||🍗','떡강정·닭강정||🍡']],
-['장여사나뭇잎만두·서문빙수','만두·디저트','🥟',1,'b3',['!나뭇잎만두||🥟','!매콤 양념어묵||🍢','빙수||🍧']],
-['대신땅콩빵','간식','🥜',1,'b3',['!땅콩빵||🥜']],
-['이쁜여우 핫도그','간식','🌭',0,'b3',['!폭탄 치즈 핫도그||🧀','핫도그||🌭']],
-['라온’s 스위트파크','간식·디저트','🍭',0,'b3',['간식·디저트|세부 메뉴 현장 확인 필요|🍭']],
-['블루문','주류','🍻',0,'sw:스윗박스 전용',['!블루문 생맥주||🍺']],
-['서문시장 몬나니떡볶이','분식','🍢',1,'s1',['!매콤달콤 떡볶이||🌶️']],
-['요아정','디저트','🍨',1,'s1',['!요거트 아이스크림||🍦']],
-['보배반점','중식','🥢',0,'sc',['!차돌짬뽕||🍜','탕수육||🍤','짜장면||🍝']],
-['설빙','디저트','🍧',0,'sc',['!빙수||🍧']],
-['STATION','튀김·안주','🍤',1,'s3',['!크림새우||🍤']],
-['잭슨후라이드치킨','치킨','🍗',0,'s3',['!치킨||🍗','감자튀김||🍟']]];
-const S=RAW.map(([n,t,e,p,l,m])=>({n,t,e,p,l:l.split(','),m,k:t.split('·')[0]}));
-const THIN=['STATION','서문시장 몬나니떡볶이','대신땅콩빵','요아정','소프텔리에','라온’s 스위트파크'];
-const ORD={b1:['노랑통닭','CU','호남원조식당 무침회','소프텔리에'],
-b3:['노랑통닭','해피치즈스마일','버터우드','전설꼬치','역전우동','알통떡강정','장여사나뭇잎만두·서문빙수','북촌손만두','대신땅콩빵','이쁜여우 핫도그','라온’s 스위트파크'],
-e2:['맘스터치','버터우드','샤오마라','브뤼셀프라이'],f:['파파존스피자','CU','역전우동','북촌손만두','해피치즈스마일'],o:['연막창','맥주부스','만재네'],g:['하바네로','맥주부스'],s1:['서문시장 몬나니떡볶이','요아정','맥주부스'],sc:['보배반점','설빙'],s3:['STATION','잭슨후라이드치킨','맥주부스','CU']};
+['cu','CU','편의점','🏪',0,'e1,e3,f,b1,s3:외야 측',['!라팍 전용 챔피언스 닭강정 플래터||🍗','핫도그팩||🌭','음료·과자·간편식||🥤'],{noTrend:1}],
+['house-of-lions','하우스 오브 라이온즈','팬펍','🦁',1,'e1',['#시그니처 푸드','!왕조재건 V9 플래터|스모크 연출 퍼포먼스|🍽️','!라이온즈 핫 블루치즈버거||🍔','강민호 ‘Nice catch’ 미트 샌드위치|부라타 치즈 야구공 비주얼|🥪','원태인 PICK! 막창타코|대구 막창·타코 조합|🌮','#음료·주류','Blue Wave Mocktail||🍹','버터스카치 크림 ‘자욱’ 스타우트||🍺','하.오.라 칵테일||🍸']],
+['xiaomala','샤오마라','중식·마라','🌶️',1,'e2',['!컵마라탕|이동하며 먹기 편한 컵 형태|🍜','!마라꼬치||🍢','마라탕·마라꼬치 간편 세트||🥘','빙홍차 슬러시|여름 시즌 음료|🧊']],
+['brussels-fry','브뤼셀프라이','간식·튀김','🍟',0,'e2',['!벨기에식 감자튀김|다양한 소스·토핑|🍟']],
+['butterwood','버터우드','카페·베이커리','☕',1,'e2,b3',['#음료','!라이온즈 블루 소다|라팍 시그니처 블루 음료|🥤','커피·음료||☕','#베이커리','베이커리(빵)||🥐']],
+['momstouch','맘스터치','버거·치킨','🍔',0,'e2',['!햄버거||🍔','치킨||🍗']],
+['papajohns','파파존스피자','피자','🍕',0,'f',['!존스 페이버릿 피자||🍕','피자||🍕']],
+['yeokjeon-udon','역전우동','면·식사','🍜',0,'f,b3',['!우동||🍜','덮밥||🍚']],
+['bukchon-mandu','북촌손만두','만두·분식','🥟',0,'f,b3',['!만두||🥟']],
+['happy-cheese-smile','해피치즈스마일','분식','🧀',1,'f,b3',['!당면 떡볶이|바삭한 당면 튀김 토핑|🌶️','!돈가스 플레이트||🍱','기본 떡볶이·모둠 튀김 세트||🍤']],
+['yeon-makchang','연막창','고기·안주','🥩',1,'o:출입구 인근',['!구운 막창 컵|들고 먹기 편한 컵 형태|🥩','!막창 & 짜장밥 세트||🍛','여름세트||🍱']],
+['manjaene','만재네','고기·식사','🥓',1,'o:좌측 코너',['!구운 삼겹살 & 미나리||🥓','!미나리 삼겹살 살코기 비빔밥||🍚','김치말이국수||🍜']],
+['beer-booth','맥주부스','주류','🍺',0,'o,g,sw:스윗박스 전용,s1,s3',['!생맥주||🍺','음료||🥤'],{noTrend:1}],
+['norang-chicken','노랑통닭','치킨','🍗',0,'b1,b3',['!후라이드·양념 치킨||🍗']],
+['honam-muchimhoe','호남원조식당 무침회','한식·안주','🐙',1,'b1',['!호남식 해산물 무침회||🥗','!무침회 & 납작만두 세트||🥟']],
+['softellier','소프텔리에','디저트·카페','🍦',0,'b1',['디저트·음료|세부 메뉴 현장 확인 필요|🍰'],{thin:1}],
+['habanero','하바네로','멕시칸','🌮',0,'g',['!나초||🧀','타코||🌮']],
+['jeonseol-kkochi','전설꼬치','꼬치·간식','🍢',0,'b3',['!닭꼬치||🍢','어묵꼬치||🍢']],
+['altong-tteokgangjeong','알통떡강정','닭강정','🍗',0,'b3',['!알통 삼총사 세트||🍗','떡강정·닭강정||🍡']],
+['jang-leaf-mandu','장여사나뭇잎만두·서문빙수','만두·디저트','🥟',1,'b3',['!나뭇잎만두||🥟','!매콤 양념어묵||🍢','빙수||🍧']],
+['daesin-peanut-bread','대신땅콩빵','간식','🥜',1,'b3',['!땅콩빵||🥜'],{thin:1}],
+['pretty-fox-hotdog','이쁜여우 핫도그','간식','🌭',0,'b3',['!폭탄 치즈 핫도그||🧀','핫도그||🌭']],
+['raon-sweetpark','라온’s 스위트파크','간식·디저트','🍭',0,'b3',['간식·디저트|세부 메뉴 현장 확인 필요|🍭'],{thin:1}],
+['blue-moon','블루문','주류','🍻',0,'sw:스윗박스 전용',['!블루문 생맥주||🍺'],{noTrend:1}],
+['monnani-tteokbokki','서문시장 몬나니떡볶이','분식','🍢',1,'s1',['!매콤달콤 떡볶이||🌶️'],{thin:1}],
+['yoajung','요아정','디저트','🍨',1,'s1',['!요거트 아이스크림||🍦'],{thin:1}],
+['bobae-banjeom','보배반점','중식','🥢',0,'sc',['!차돌짬뽕||🍜','탕수육||🍤','짜장면||🍝']],
+['sulbing','설빙','디저트','🍧',0,'sc',['!빙수||🍧']],
+['station','STATION','튀김·안주','🍤',1,'s3',['!크림새우||🍤'],{thin:1}],
+['jackson-fried-chicken','잭슨후라이드치킨','치킨','🍗',0,'s3',['!치킨||🍗','감자튀김||🍟']]];
+/* 매장: [id, 이름, 종류, 이모지, p, '구역[:메모],…', [메뉴…], {thin:1 메뉴정보 적음 · noTrend:1 급상승 제외}]
+   id는 다른 데이터(ORD·CN1·CN2·트렌드)가 참조하는 고정 키. 이름은 화면 표시·검색·네이버 검색어에만 쓴다. */
+const S=RAW.map(([id,n,t,e,p,l,m,f={}])=>({id,n,t,e,p,l:l.split(','),m,k:t.split('·')[0],thin:!!f.thin,noTrend:!!f.noTrend}));
+const SID=new Map(S.map(s=>[s.id,s]));
+const ORD={b1:['norang-chicken','cu','honam-muchimhoe','softellier'],
+b3:['norang-chicken','happy-cheese-smile','butterwood','jeonseol-kkochi','yeokjeon-udon','altong-tteokgangjeong','jang-leaf-mandu','bukchon-mandu','daesin-peanut-bread','pretty-fox-hotdog','raon-sweetpark'],
+e2:['momstouch','butterwood','xiaomala','brussels-fry'],f:['papajohns','cu','yeokjeon-udon','bukchon-mandu','happy-cheese-smile'],o:['yeon-makchang','beer-booth','manjaene'],g:['habanero','beer-booth'],s1:['monnani-tteokbokki','yoajung','beer-booth'],sc:['bobae-banjeom','sulbing'],s3:['station','jackson-fried-chicken','beer-booth','cu']};
 const ZS={o:['외야 지정석·외야 테이블석·루프탑 인근','나열 순서: Gate 2(외야 출입구) → 좌측 코너 방향'],g:['잔디 그린존·캠핑존 (우측 외야 코너)'],b1:['원정 응원석·1루 내야지정석·1루 익사이팅석·1루 테이블석 인근','나열 순서: 잔디·캠핑 쪽 → 중앙(홈) 방향'],c:['VIP석·중앙 테이블석 인근 (홈플레이트 뒤쪽)'],b3:['블루존·3루 내야지정석·3루 익사이팅석·3루 테이블석 인근','나열 순서: 2F 푸드스트리트 쪽 → 중앙(홈) 방향'],f:['3루 내야 ↔ 외야 연결 통로 (입장 후 좌측 코너 실내 복도)','나열 순서: 3루 쪽 → 외야 쪽 방향'],sw:['4층 스윗박스·파티플로어 전용 구역'],s1:['1루 SKY 상단(01~05구역)·하단 지정석','나열 순서: 잔디·외야 쪽 → 중앙(홈) 방향'],sc:['중앙 SKY 상·하단 지정석 (홈플레이트 뒤쪽 상층)','나열 순서: 1루 쪽 → 3루 쪽 방향'],s3:['3루 SKY 상단(08~16구역)·하단 지정석·SKY 블루존(U20~U24)·패밀리존','나열 순서: 중앙(홈) 쪽 → 좌측 외야 날개 방향 (CU는 날개 끝)'],e1:['입장 전 · 외야(좌측) 바깥 광장 (팀스토어 인근)'],e3:['입장 전 · Gate 21(3루 출입구) 앞 광장'],e2:['입장 전 · 1루~3루 사이 중앙 바깥 통로','나열 순서: 3루 쪽 → 1루 쪽 방향']};
-const CN1=[['호남원조식당 무침회','b1'],['소프텔리에','b1'],['대신땅콩빵','b3'],['북촌손만두','b3']],CN2=[['보배반점','sc'],['설빙','sc'],['맘스터치','e2'],['버터우드','e2'],['샤오마라','e2'],['브뤼셀프라이','e2']];
-const byN=n=>S.find(s=>s.n===n);
+const CN1=[['honam-muchimhoe','b1'],['softellier','b1'],['daesin-peanut-bread','b3'],['bukchon-mandu','b3']],CN2=[['bobae-banjeom','sc'],['sulbing','sc'],['momstouch','e2'],['butterwood','e2'],['xiaomala','e2'],['brussels-fry','e2']];
+const byId=id=>SID.get(id);
 const has=(s,z)=>s.l.some(l=>l.split(':')[0]===z);
-const zst=z=>ORD[z]?ORD[z].map(byN):S.filter(s=>has(s,z));
+const zst=z=>ORD[z]?ORD[z].map(byId).filter(Boolean):S.filter(s=>has(s,z));
 const locTxt=l=>{const[i,x]=l.split(':');return ZN[i]+(x?` (${x})`:'')};
 const sh=l=>{const i=l.split(':')[0];return i==='f'?'2F 푸드':ZN[i]};const isOutL=l=>/^e[123]$/.test(l.split(':')[0]);
 const sumTxt=s=>{const n=s.l.length;const ins=s.l.filter(l=>!isOutL(l)),f0=ins.length?ins[0]:s.l[0];return n==1?sh(s.l[0]):n==2?sh(f0)+' 외 1곳':`총 ${n}곳`};
-const card=(s,f)=>`<div class="card" data-n="${s.n}"><div class="em">${s.e}</div><div class="nm">${s.n.replace('·','·<wbr>')}</div><div class="kd">${s.k}</div>${f?`<div class="ft">${f}</div>`:''}</div>`;
+const card=(s,f)=>`<div class="card" data-id="${s.id}"><div class="em">${s.e}</div><div class="nm">${s.n.replace('·','·<wbr>')}</div><div class="kd">${s.k}</div>${f?`<div class="ft">${f}</div>`:''}</div>`;
 const grid=a=>`<div class="cg">${a.join('')}</div>`;
 const $=i=>document.getElementById(i);
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),1800)}
 
 /* ===== v2.0 트렌드 (trend.json 자동 연동 · 실패 시 SAMPLE_TREND 폴백) ===== */
-const TREND_EXCLUDE=['CU','맥주부스','블루문'];
-const SAMPLE_TREND=(()=>{const r={'STATION':[96,'+48%',1],'하우스 오브 라이온즈':[94,'+41%',1],'연막창':[91,'+36%',1],'해피치즈스마일':[88,'+27%',1],'버터우드':[86,'+22%',1],'대신땅콩빵':[84,'+31%',1],'샤오마라':[82,'+25%',1],'호남원조식당 무침회':[80,'+18%',0],'만재네':[78,'+19%',0],'서문시장 몬나니떡볶이':[77,'+15%',0],'요아정':[75,'+12%',0],'노랑통닭':[73,'+8%',0],'장여사나뭇잎만두·서문빙수':[71,'+14%',0],'맘스터치':[69,'+4%',0],'설빙':[68,'+6%',0],'보배반점':[66,'+3%',0],'알통떡강정':[64,'+9%',0],'전설꼬치':[62,'+5%',0],'파파존스피자':[60,'+2%',0],'역전우동':[58,'+1%',0],'북촌손만두':[57,'+4%',0],'이쁜여우 핫도그':[55,'+3%',0],'브뤼셀프라이':[54,'+7%',0],'하바네로':[52,'0%',0],'소프텔리에':[50,'+2%',0],'라온’s 스위트파크':[48,'-1%',0],'잭슨후라이드치킨':[47,'-2%',0]},sc0={};Object.keys(r).forEach(k=>sc0[k]={score:r[k][0],delta:r[k][1],hot:!!r[k][2]});return{updatedAt:'2026-12-07',periodLabel:'최근 30일 블로그 언급 기준 (샘플)',isSample:true,scores:sc0}})();
-let TR=SAMPLE_TREND,tab=1;
-const isEx=s=>TREND_EXCLUDE.includes(s.n);
-const tinfo=s=>(TR&&TR.scores&&TR.scores[s.n])||{};
+const SAMPLE_TREND=(()=>{const r={'station':[96,'+48%',1],'house-of-lions':[94,'+41%',1],'yeon-makchang':[91,'+36%',1],'happy-cheese-smile':[88,'+27%',1],'butterwood':[86,'+22%',1],'daesin-peanut-bread':[84,'+31%',1],'xiaomala':[82,'+25%',1],'honam-muchimhoe':[80,'+18%',0],'manjaene':[78,'+19%',0],'monnani-tteokbokki':[77,'+15%',0],'yoajung':[75,'+12%',0],'norang-chicken':[73,'+8%',0],'jang-leaf-mandu':[71,'+14%',0],'momstouch':[69,'+4%',0],'sulbing':[68,'+6%',0],'bobae-banjeom':[66,'+3%',0],'altong-tteokgangjeong':[64,'+9%',0],'jeonseol-kkochi':[62,'+5%',0],'papajohns':[60,'+2%',0],'yeokjeon-udon':[58,'+1%',0],'bukchon-mandu':[57,'+4%',0],'pretty-fox-hotdog':[55,'+3%',0],'brussels-fry':[54,'+7%',0],'habanero':[52,'0%',0],'softellier':[50,'+2%',0],'raon-sweetpark':[48,'-1%',0],'jackson-fried-chicken':[47,'-2%',0]},sc0={};Object.keys(r).forEach(k=>sc0[k]={score:r[k][0],delta:r[k][1],hot:!!r[k][2]});return{updatedAt:'2026-12-07',periodLabel:'최근 30일 블로그 언급 기준 (샘플)',isSample:true,scores:sc0}})();
+/* 데이터 참조 점검: 잘못된 id는 화면을 바꾸지 않고 콘솔 경고만 남긴다 */
+(function validate(){const w=m=>console.warn('[data] '+m);if(SID.size!==S.length)w('중복된 매장 id가 있습니다');
+const chk=(where,id)=>{if(!SID.has(id))w(`${where}: 알 수 없는 매장 id '${id}'`)};
+Object.keys(ORD).forEach(z=>ORD[z].forEach(id=>chk('ORD.'+z,id)));CN1.concat(CN2).forEach(([id])=>chk('CN',id));Object.keys(SAMPLE_TREND.scores).forEach(id=>chk('SAMPLE_TREND',id))})();
+/* 트렌드 키 호환: 매장 id 또는 매장 이름 (따옴표 ' ’·공백·대소문자 차이 허용). 우선순위 id > 이름 > 정규화 일치 */
+const nk=v=>String(v).normalize('NFC').replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
+let TR=SAMPLE_TREND,TRI={},tab=1;
+function setTrend(d){TR=d;TRI={};const sc=d.scores||{},nm=new Map();Object.keys(sc).forEach(k=>{if(!nm.has(nk(k)))nm.set(nk(k),sc[k])});
+S.forEach(s=>{const v=sc[s.id]||sc[s.n]||nm.get(nk(s.id))||nm.get(nk(s.n));if(v)TRI[s.id]=v});
+const known=new Set(S.flatMap(s=>[nk(s.id),nk(s.n)])),miss=Object.keys(sc).filter(k=>!known.has(nk(k)));if(miss.length)console.warn('[trend] 매장과 연결되지 않은 키:',miss)}
+setTrend(SAMPLE_TREND);
+const isEx=s=>s.noTrend;
+const tinfo=s=>TRI[s.id]||{};
 const tsc=s=>{const v=tinfo(s).score;return typeof v==='number'?v:0};
 const tdl=s=>tinfo(s).delta||'';const thot=s=>!!tinfo(s).hot;
 const byT=(a,b)=>(tsc(b)-tsc(a))||((b.p||0)-(a.p||0))||a.n.localeCompare(b.n,'ko');
@@ -191,12 +202,12 @@ function repMenu(s){const x=s.m.find(v=>v[0]==='!')||s.m.find(v=>v[0]!=='#');ret
 const TOP_N=10;/* 인기 급상승 리스트 개수 (5 또는 10) */
 const outOnly=s=>s.l.every(l=>/^e[123]$/.test(l.split(':')[0]));
 function renderTrend(){const topN=S.filter(s=>!isEx(s)).sort(byT).slice(0,TOP_N);
-const row=(s,i)=>{const d=tdl(s);return `<div class="card trow" data-n="${s.n}"><i class="rn">${i+1}</i><div class="em">${s.e}</div><div class="tm"><b>${s.n}</b><span>${repMenu(s)} · ${outOnly(s)?'입장 전 · ':''}${sumTxt(s)}</span></div>${d?`<span class="dl${d[0]==='-'?' n':''}">${thot(s)?'🔥 ':''}${d}</span>`:''}</div>`};
+const row=(s,i)=>{const d=tdl(s);return `<div class="card trow" data-id="${s.id}"><i class="rn">${i+1}</i><div class="em">${s.e}</div><div class="tm"><b>${s.n}</b><span>${repMenu(s)} · ${outOnly(s)?'입장 전 · ':''}${sumTxt(s)}</span></div>${d?`<span class="dl${d[0]==='-'?' n':''}">${thot(s)?'🔥 ':''}${d}</span>`:''}</div>`};
 $('tp').innerHTML=`<h4>🔥 라팍 인기 급상승 TOP ${TOP_N}</h4>${topN.map(row).join('')}<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}${TR.isSample?'<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.':''}</p>`}
 function setTab(n){tab=n;$('zp').classList.toggle('hide',n!==1);$('tp').classList.toggle('hide',n!==2);$('seg').querySelectorAll('button').forEach(b=>{const on=+b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(n===2)renderTrend()}
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.t)};
 function refreshTrend(){zonePanel();renderTrend();renderAll()}
-function loadTrend(){try{fetch('./trend.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.scores&&typeof d.scores==='object'){TR=d;refreshTrend()}}).catch(()=>{})}catch(_){}}
+function loadTrend(){try{fetch('./trend.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.scores&&typeof d.scores==='object'){setTrend(d);refreshTrend()}}).catch(()=>{})}catch(_){}}
 
 /* 좌석 찾기 (v1.2: 저장·핀 없음, 1회성 구역 이동) */
 const SG=[['1루 쪽',[['원정 응원석','b1','원정석'],['1루 내야지정석','b1','1루 내야'],['1루 익사이팅석','b1','1루 익사이팅'],['1루 테이블석','b1','1루 테이블']]],
@@ -272,9 +283,9 @@ function paintMap(){$('map').querySelectorAll('.z').forEach(g=>{g.classList.togg
 
 function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>';return}
 const zz=ZS[sel];let h=`<h4>${ZN[sel]}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
-if(sel==='c'){h+=`<div class="zinfo" style="border-left-color:#ff7a00">3층 중앙 구역 내부에는 직접 입점한 매장이 없습니다. 가장 가까운 인근 매장을 이용해 보세요.</div><h4>가까운 3F 내야 복도 (입장 후)</h4>`+grid(CN1.map(([n,z])=>card(byN(n),ZN[z])))+`<h4>바로 위 5F / 입장 전 2F 외부</h4>`+grid(CN2.map(([n,z])=>card(byN(n),ZN[z])));el.innerHTML=h;return}
+if(sel==='c'){h+=`<div class="zinfo" style="border-left-color:#ff7a00">3층 중앙 구역 내부에는 직접 입점한 매장이 없습니다. 가장 가까운 인근 매장을 이용해 보세요.</div><h4>가까운 3F 내야 복도 (입장 후)</h4>`+grid(CN1.filter(([id])=>byId(id)).map(([id,z])=>card(byId(id),ZN[z])))+`<h4>바로 위 5F / 입장 전 2F 외부</h4>`+grid(CN2.filter(([id])=>byId(id)).map(([id,z])=>card(byId(id),ZN[z])));el.innerHTML=h;return}
 if(sel==='g'){const top=zst('g');h+=`<h4>3F 잔디·캠핑 매장 (${top.length})</h4>`+grid(top.map(s=>card(s)));
-const near=[...ORD.b1.map(n=>[byN(n),'b1']),...ORD.o.map(n=>[byN(n),'o'])];
+const near=[...ORD.b1.map(id=>[byId(id),'b1']),...ORD.o.map(id=>[byId(id),'o'])].filter(([s])=>s);
 h+=`<h4>가까운 인근 매장 · 3F 1루 / 2F 외야</h4>`+grid(near.map(([s,z])=>card(s,ZN[z])))}
 else h+=grid(zst(sel).map(s=>card(s)));
 el.innerHTML=h}
@@ -301,12 +312,12 @@ else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));
 $('all').innerHTML=h}
 
 /* 상세 팝업 */
-document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPop(c.dataset.n)});
-function openPop(n){const s=byN(n);let body='';
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPop(c.dataset.id)});
+function openPop(id){const s=byId(id);if(!s)return;let body='';
 s.m.forEach(x=>{if(x[0]==='#'){body+=`<div class="cat">${x.slice(1)}</div>`;return}
 const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
 body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
-const thin=THIN.includes(s.n);
+const thin=s.thin;
 document.body.style.overflow='hidden';
 $('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3>${s.e} ${s.n}</h3><div class="t">${s.t}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
 <div class="pb">${body}<div class="note">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.${thin?'<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.':''}</div></div>
