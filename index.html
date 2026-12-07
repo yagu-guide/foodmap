@@ -39,8 +39,22 @@ h1{font-size:20px;margin:8px 0 4px}.sub{color:var(--mu);margin:0 0 16px}
 <script>
 const $=i=>document.getElementById(i);
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),1800)}
-const PARKS=['잠실야구장','고척스카이돔','인천 SSG랜더스필드','수원 KT위즈파크','대전 한화생명 볼파크','대구 삼성라이온즈파크','광주 KIA챔피언스필드','창원 NC파크','부산 사직야구장'];
-function renderG9(){$('g9').innerHTML=PARKS.map(p=>{const on=p.startsWith('대구');return `<button class="st ${on?'on':'off'}" data-p="${on?1:0}"><span class="nm0">${p}</span><span class="tag">${on?'2026 매장 등록됨':'준비 중'}</span></button>`}).join('')}
+/* 구장 목록 — id는 폴더 이름이자 경로 규칙(./{id}/)의 기준.
+   status: 'live'(매장 등록·이동 가능) | 'soon'(준비 중). badge: live 구장의 태그 문구. */
+const PARKS=[
+ {id:'jamsil',  name:'잠실야구장',            status:'soon'},
+ {id:'gocheok', name:'고척스카이돔',          status:'soon'},
+ {id:'incheon', name:'인천 SSG랜더스필드',    status:'soon'},
+ {id:'suwon',   name:'수원 KT위즈파크',       status:'soon'},
+ {id:'daejeon', name:'대전 한화생명 볼파크',  status:'soon'},
+ {id:'daegu',   name:'대구 삼성라이온즈파크', status:'live', badge:'2026 매장 등록됨'},
+ {id:'gwangju', name:'광주 KIA챔피언스필드',  status:'soon'},
+ {id:'changwon',name:'창원 NC파크',           status:'soon'},
+ {id:'sajik',   name:'부산 사직야구장',       status:'soon'}];
+const SOON_BADGE='준비 중';
+const isLive=p=>p.status==='live';
+const parkHref=p=>location.protocol==='file:'?`./${p.id}/index.html`:`./${p.id}/`;
+function renderG9(){$('g9').innerHTML=PARKS.map(p=>{const on=isLive(p);return `<button class="st ${on?'on':'off'}" data-id="${p.id}"><span class="nm0">${p.name}</span><span class="tag">${on?(p.badge||''):SOON_BADGE}</span></button>`}).join('')}
 renderG9();
-$('g9').onclick=e=>{const b=e.target.closest('.st');if(!b)return;if(b.dataset.p==='1'){location.href=(location.protocol==='file:'?'./daegu/index.html':'./daegu/');}else toast('아직 준비 중인 구장입니다')};
+$('g9').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const p=PARKS.find(x=>x.id===b.dataset.id);if(p&&isLive(p))location.href=parkHref(p);else toast('아직 준비 중인 구장입니다')};
 </script></body></html>
