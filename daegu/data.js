@@ -8,6 +8,8 @@
    map.zones/badges: [구역, 클래스, 모양, 글자[[x,y,글]], 회전글자[x,y,글] | 옵션] · fs 글자 크기(px) */
 const PARK={
 id:'daegu',name:'삼성라이온즈파크',short:'라팍',
+/* 테마: base.css 색 토큰을 덮어쓴다. accent 포인트 색 · accentDark 다크 모드 글자·테두리 · chipBg/chipBgDark 칩 배경 · mapSel/mapDash 지도 선택·점선(없으면 accent) */
+theme:{accent:'#1428A0',accentDark:'#7aa2ff',chipBg:'#e8ecfa',chipBgDark:'rgba(122,162,255,.16)'},
 meta:{title:'구장별 먹거리 지도',description:'티켓 좌석으로 구역 찾고, 메뉴판과 인기 급상승 먹거리까지 한눈에'},/* og:title = title · name. head의 meta는 공유 미리보기(크롤러)용 사본이라 같은 값을 유지할 것 */
 text:{search:'매장·메뉴 검색 (예: 막창타코)',foot:'2026 시즌 입점 정보 기준 · 현장 상황에 따라 일부 메뉴·위치가 달라질 수 있어요.',naverPrefix:'대구 라이온즈파크'},
 zones:{

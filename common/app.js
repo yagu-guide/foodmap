@@ -1,6 +1,7 @@
 /* 구장 먹거리 지도 공통 로직 — 구장 데이터 파일(PARK · RAW · SAMPLE_TREND)을 먼저 불러온 뒤 실행한다.
    구장마다 다른 값은 모두 데이터 파일에서 읽고, 여기에는 구장 이름·구역 id를 직접 쓰지 않는다. */
 if(typeof PARK==='undefined'||typeof RAW==='undefined'||typeof SAMPLE_TREND==='undefined')throw new Error('[app] 구장 데이터(data.js)가 로드되지 않았습니다. <script src> 순서를 확인하세요.');
+if(typeof toast!=='function')throw new Error('[app] common/base.js가 로드되지 않았습니다. data.js·app.js보다 먼저 불러오세요.');
 /* 구장 문구·메타·지도 전용 스타일을 문서에 적용 (마크업에는 빈 자리만 둔다) */
 (function applyPark(){const P=PARK,M=P.map,q=s=>document.querySelector(s);
 document.title=P.meta.title;q('meta[property="og:title"]').content=`${P.meta.title} · ${P.name}`;q('meta[property="og:description"]').content=P.meta.description;
@@ -8,6 +9,13 @@ q('.pk').textContent=P.name;document.getElementById('q').placeholder=P.text.sear
 const svg=document.getElementById('map');svg.setAttribute('viewBox',M.viewBox);svg.setAttribute('aria-label',M.label);
 const css=[...M.zones,...M.badges].filter(z=>z[5]&&z[5].fs).map(z=>`.z[data-z=${z[0]}] text{font-size:${z[5].fs}px}`).join('');
 if(css){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}})();
+/* 구장 테마: PARK.theme 값으로 base.css 색 토큰만 덮어쓴다. 빠진 값은 base.css 기본값(앱 브랜드 색)을 그대로 쓴다.
+   accent 포인트 색 · accentDark 다크 모드 글자·테두리 색(없으면 accent) · chipBg/chipBgDark 칩 배경 · mapSel 선택 구역 · mapDash 점선 */
+(function applyTheme(){const T=PARK.theme||{},v=(k,x)=>x?`${k}:${x};`:'';
+const light=v('--accent',T.accent)+v('--accent-tx',T.accent)+v('--chip-bg',T.chipBg)+v('--map-sel',T.mapSel||T.accent)+v('--map-dash',T.mapDash||T.accent);
+const dark=v('--accent-tx',T.accentDark||T.accent)+v('--chip-bg',T.chipBgDark);
+let css=light?`:root{${light}}`:'';if(dark)css+=`@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){${dark}}}:root[data-theme="dark"]{${dark}}`;
+if(css){const st=document.createElement('style');st.id='park-theme';st.textContent=css;document.head.appendChild(st)}})();
 const ZN=Object.fromEntries(Object.entries(PARK.zones).map(([z,o])=>[z,o.name]));
 const zid=l=>l.split(':')[0];
 const zoneOf=l=>PARK.zones[zid(l)]||{};
@@ -21,8 +29,6 @@ const sh=l=>{const o=zoneOf(l);return o.short||o.name};const isOutL=l=>!!zoneOf(
 const sumTxt=s=>{const n=s.l.length;const ins=s.l.filter(l=>!isOutL(l)),f0=ins.length?ins[0]:s.l[0];return n==1?sh(s.l[0]):n==2?sh(f0)+' 외 1곳':`총 ${n}곳`};
 const card=(s,f)=>`<div class="card" data-id="${s.id}"><div class="em">${s.e}</div><div class="nm">${s.n.replace('·','·<wbr>')}</div><div class="kd">${s.k}</div>${f?`<div class="ft">${f}</div>`:''}</div>`;
 const grid=a=>`<div class="cg">${a.join('')}</div>`;
-const $=i=>document.getElementById(i);
-let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),1800)}
 
 /* ===== v2.0 트렌드 (trend.json 자동 연동 · 실패 시 SAMPLE_TREND 폴백) ===== */
 /* 샘플 순위 배열 형식 [점수, 증감, hot] → {score, delta, hot} */
@@ -85,6 +91,7 @@ const tx=a=>a.map(([x,y,t])=>`<text x="${x}" y="${y}">${t}</text>`).join('');
 function zoneSvg([id,c,shape,t,r,o={}]){
 const shp=typeof shape==='string'?`<polygon class="sh" points="${shape}"/>`:`<rect class="sh" x="${shape[0]}" y="${shape[1]}" width="${shape[2]}" height="${shape[3]}" rx="${shape[4]}"/>`;
 return `<g class="z ${c}" data-z="${id}"${o.transform?` transform="${o.transform}"`:''}>${shp}${r?`<text transform="translate(${r[0]} ${r[1]}) rotate(-45)" x="0" y="4">${r[2]}</text>`:tx(t)}</g>`}
+/* 점선의 stroke 속성은 CSS가 없을 때의 기본값일 뿐, 실제 색은 app.css의 .dash{stroke:var(--map-dash)}가 정한다 */
 function mapSvg(M){
 return `<defs><clipPath id="gc"><polygon points="${M.field}"/></clipPath></defs>
 <polygon points="${M.field}" fill="#9ccb9a"/>

@@ -5,26 +5,19 @@
 <meta property="og:description" content="KBO 야구장 직관 먹거리 지도 · 좌석별 구역과 인기 급상승 메뉴를 한눈에">
 <meta property="og:type" content="website">
 <title>구장별 먹거리 지도</title>
+<link rel="stylesheet" href="./common/base.css?v=20261208-6">
 <style>
-:root{--bg:#f4f6fa;--tx:#1b2330;--cd:#fff;--ln:#e3e7ee;--mu:#7a8494;--bl:#1428A0;--bl2:#1428A0;--ofb:#eceef1;--oft:#9aa1ac;--ofl:#e3e6ea;--otb:#d9dde3;--ott:#6b7380;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--bl2:#7aa2ff;--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3}}
-:root[data-theme="dark"]{--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--bl2:#7aa2ff;--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:14px}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
-.hide{display:none!important}
-h1{font-size:20px;margin:8px 0 4px}.sub{color:var(--mu);margin:0 0 16px}
+/* 구장 선택 화면 전용 (공통 토큰·기본 요소는 common/base.css) */
 .g9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .st{background:var(--cd);border:2px solid var(--ln);border-radius:14px;padding:14px 6px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--tx)}
 .st.off{background:#eceef1;color:#9aa1ac;border-color:#e3e6ea;filter:grayscale(1);opacity:.75}
-.st.on{border-color:var(--bl);box-shadow:0 4px 14px rgba(20,40,160,.22)}
-.st.on .nm0{color:var(--bl)}
+.st.on{border-color:var(--accent);box-shadow:0 4px 14px rgba(20,40,160,.22);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 22%,transparent)}
+.st.on .nm0{color:var(--accent)}
 .tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#d9dde3;color:#6b7380}
-.st.on .tag{background:var(--bl);color:#fff}
-.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,25,35,.92);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:99;max-width:90%;text-align:center}
+.st.on .tag{background:var(--accent);color:#fff}
 
 /* 다크 보정 */
-.st.on .nm0{color:var(--bl2)}.st.on{border-color:var(--bl2)}
+.st.on .nm0{color:var(--accent-tx)}.st.on{border-color:var(--accent-tx)}
 .st.off{background:var(--ofb);color:var(--oft);border-color:var(--ofl)}.st.off .tag{background:var(--otb);color:var(--ott)}
 </style></head><body><div class="wrap">
 
@@ -36,9 +29,8 @@ h1{font-size:20px;margin:8px 0 4px}.sub{color:var(--mu);margin:0 0 16px}
 </div>
 <div id="toast" class="toast hide"></div>
 
+<script src="./common/base.js?v=20261208-6"></script>
 <script>
-const $=i=>document.getElementById(i);
-let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),1800)}
 /* 구장 목록 — id는 폴더 이름이자 경로 규칙(./{id}/)의 기준.
    status: 'live'(매장 등록·이동 가능) | 'soon'(준비 중). badge: live 구장의 태그 문구. */
 const PARKS=[
