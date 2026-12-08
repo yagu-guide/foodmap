@@ -1,0 +1,173 @@
+/* 구장 먹거리 지도 공통 로직 — 구장 데이터 파일(PARK · RAW · SAMPLE_TREND)을 먼저 불러온 뒤 실행한다.
+   구장마다 다른 값은 모두 데이터 파일에서 읽고, 여기에는 구장 이름·구역 id를 직접 쓰지 않는다. */
+if(typeof PARK==='undefined'||typeof RAW==='undefined'||typeof SAMPLE_TREND==='undefined')throw new Error('[app] 구장 데이터(data.js)가 로드되지 않았습니다. <script src> 순서를 확인하세요.');
+/* 구장 문구·메타·지도 전용 스타일을 문서에 적용 (마크업에는 빈 자리만 둔다) */
+(function applyPark(){const P=PARK,M=P.map,q=s=>document.querySelector(s);
+document.title=P.meta.title;q('meta[property="og:title"]').content=`${P.meta.title} · ${P.name}`;q('meta[property="og:description"]').content=P.meta.description;
+q('.pk').textContent=P.name;document.getElementById('q').placeholder=P.text.search;document.getElementById('foot').textContent=P.text.foot;
+const svg=document.getElementById('map');svg.setAttribute('viewBox',M.viewBox);svg.setAttribute('aria-label',M.label);
+const css=[...M.zones,...M.badges].filter(z=>z[5]&&z[5].fs).map(z=>`.z[data-z=${z[0]}] text{font-size:${z[5].fs}px}`).join('');
+if(css){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}})();
+const ZN=Object.fromEntries(Object.entries(PARK.zones).map(([z,o])=>[z,o.name]));
+const zid=l=>l.split(':')[0];
+const zoneOf=l=>PARK.zones[zid(l)]||{};
+const S=RAW.map(([id,n,t,e,p,l,m,f={}])=>({id,n,t,e,p,l:l.split(','),m,k:t.split('·')[0],thin:!!f.thin,noTrend:!!f.noTrend}));
+const SID=new Map(S.map(s=>[s.id,s]));
+const byId=id=>SID.get(id);
+const has=(s,z)=>s.l.some(l=>zid(l)===z);
+const zst=z=>{const o=(PARK.zones[z]||{}).order;return o?o.map(byId).filter(Boolean):S.filter(s=>has(s,z))};
+const locTxt=l=>{const[i,x]=l.split(':');return ZN[i]+(x?` (${x})`:'')};
+const sh=l=>{const o=zoneOf(l);return o.short||o.name};const isOutL=l=>!!zoneOf(l).outside;
+const sumTxt=s=>{const n=s.l.length;const ins=s.l.filter(l=>!isOutL(l)),f0=ins.length?ins[0]:s.l[0];return n==1?sh(s.l[0]):n==2?sh(f0)+' 외 1곳':`총 ${n}곳`};
+const card=(s,f)=>`<div class="card" data-id="${s.id}"><div class="em">${s.e}</div><div class="nm">${s.n.replace('·','·<wbr>')}</div><div class="kd">${s.k}</div>${f?`<div class="ft">${f}</div>`:''}</div>`;
+const grid=a=>`<div class="cg">${a.join('')}</div>`;
+const $=i=>document.getElementById(i);
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),1800)}
+
+/* ===== v2.0 트렌드 (trend.json 자동 연동 · 실패 시 SAMPLE_TREND 폴백) ===== */
+/* 샘플 순위 배열 형식 [점수, 증감, hot] → {score, delta, hot} */
+Object.keys(SAMPLE_TREND.scores).forEach(k=>{const v=SAMPLE_TREND.scores[k];if(Array.isArray(v))SAMPLE_TREND.scores[k]={score:v[0],delta:v[1],hot:!!v[2]}});
+/* 데이터 참조 점검: 잘못된 id는 화면을 바꾸지 않고 콘솔 경고만 남긴다 */
+(function validate(){const w=m=>console.warn('[data] '+m);if(SID.size!==S.length)w('중복된 매장 id가 있습니다');
+const chk=(where,id)=>{if(!SID.has(id))w(`${where}: 알 수 없는 매장 id '${id}'`)};
+const zchk=(where,z)=>{if(!PARK.zones[z])w(`${where}: 알 수 없는 구역 '${z}'`)};
+Object.entries(PARK.zones).forEach(([z,o])=>{(o.order||[]).forEach(id=>chk(`zones.${z}.order`,id));
+ (o.near||[]).forEach(g=>{(g.zones||[]).forEach(x=>zchk(`zones.${z}.near`,x));(g.stores||[]).forEach(([id,x])=>{chk(`zones.${z}.near`,id);zchk(`zones.${z}.near`,x)})})});
+S.forEach(s=>s.l.forEach(l=>zchk('매장 '+s.id,zid(l))));
+PARK.floorOrder.forEach(z=>zchk('floorOrder',z));PARK.chipOrder.forEach(z=>zchk('chipOrder',z));
+PARK.seats.forEach(([,a])=>a.forEach(([n,z])=>zchk('seats '+n,z)));[...PARK.map.zones,...PARK.map.badges].forEach(([z])=>zchk('map',z));
+Object.keys(SAMPLE_TREND.scores).forEach(id=>chk('SAMPLE_TREND',id))})();
+/* 트렌드 키 호환: 매장 id 또는 매장 이름 (따옴표 ' ’·공백·대소문자 차이 허용). 우선순위 id > 이름 > 정규화 일치 */
+const nk=v=>String(v).normalize('NFC').replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
+let TR=SAMPLE_TREND,TRI={},tab=1;
+function setTrend(d){TR=d;TRI={};const sc=d.scores||{},nm=new Map();Object.keys(sc).forEach(k=>{if(!nm.has(nk(k)))nm.set(nk(k),sc[k])});
+S.forEach(s=>{const v=sc[s.id]||sc[s.n]||nm.get(nk(s.id))||nm.get(nk(s.n));if(v)TRI[s.id]=v});
+const known=new Set(S.flatMap(s=>[nk(s.id),nk(s.n)])),miss=Object.keys(sc).filter(k=>!known.has(nk(k)));if(miss.length)console.warn('[trend] 매장과 연결되지 않은 키:',miss)}
+setTrend(SAMPLE_TREND);
+const isEx=s=>s.noTrend;
+const tinfo=s=>TRI[s.id]||{};
+const tsc=s=>{const v=tinfo(s).score;return typeof v==='number'?v:0};
+const tdl=s=>tinfo(s).delta||'';const thot=s=>!!tinfo(s).hot;
+const byT=(a,b)=>(tsc(b)-tsc(a))||((b.p||0)-(a.p||0))||a.n.localeCompare(b.n,'ko');
+function repMenu(s){const x=s.m.find(v=>v[0]==='!')||s.m.find(v=>v[0]!=='#');return x?x.replace(/^!/,'').split('|')[0]:''}
+const TOP_N=10;/* 인기 급상승 리스트 개수 (5 또는 10) */
+const outOnly=s=>s.l.every(isOutL);
+function renderTrend(){const topN=S.filter(s=>!isEx(s)).sort(byT).slice(0,TOP_N);
+const row=(s,i)=>{const d=tdl(s);return `<div class="card trow" data-id="${s.id}"><i class="rn">${i+1}</i><div class="em">${s.e}</div><div class="tm"><b>${s.n}</b><span>${repMenu(s)} · ${outOnly(s)?'입장 전 · ':''}${sumTxt(s)}</span></div>${d?`<span class="dl${d[0]==='-'?' n':''}">${thot(s)?'🔥 ':''}${d}</span>`:''}</div>`};
+$('tp').innerHTML=`<h4>🔥 ${PARK.short} 인기 급상승 TOP ${TOP_N}</h4>${topN.map(row).join('')}<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}${TR.isSample?'<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.':''}</p>`}
+function setTab(n){tab=n;$('zp').classList.toggle('hide',n!==1);$('tp').classList.toggle('hide',n!==2);$('seg').querySelectorAll('button').forEach(b=>{const on=+b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(n===2)renderTrend()}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.t)};
+function refreshTrend(){zonePanel();renderTrend();renderAll()}
+function loadTrend(){try{fetch('./trend.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.scores&&typeof d.scores==='object'){setTrend(d);refreshTrend()}}).catch(()=>{})}catch(_){}}
+
+/* 좌석 찾기 (v1.2: 저장·핀 없음, 1회성 구역 이동) */
+const SEATS=new Map();PARK.seats.forEach(([,a])=>a.forEach(([n,z,s])=>SEATS.set(n,{z,s:s||n})));
+function pickZone(z){setTab(1);sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
+function toMap(){const m=document.querySelector('.mapbox');if(m&&typeof m.scrollIntoView==='function')m.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'})}
+function goMap(z){pickZone(z);toMap();toast(`🗺️ ${ZN[z]} 위치로 이동했어요`)}
+function goSeat(n){const o=SEATS.get(n);if(!o)return;pickZone(o.z);toast(`🎫 ${n} → ${ZN[o.z]} 구역이에요`)}
+function syncLock(){document.body.style.overflow=($('pop').innerHTML||$('sheet').innerHTML)?'hidden':''}
+function closePop(){$('pop').innerHTML='';syncLock()}
+function closeSheet(){$('sheet').innerHTML='';syncLock()}
+function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-label="좌석 찾기"><div class="sht"><b>🎫 좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;
+PARK.seats.forEach(([g,a])=>{h+=`<div class="sgl">${g}</div><div class="sgrid">${a.map(([n,z])=>`<button class="sbtn" data-s="${n}"><span>${n}</span><small>${ZN[z]}</small></button>`).join('')}</div>`});
+h+=`</div></div></div>`;
+$('sheet').innerHTML=h;document.body.style.overflow='hidden';
+$('sov').onclick=e=>{if(e.target.id==='sov'){closeSheet();return}const b=e.target.closest('.sbtn');if(b){closeSheet();goSeat(b.dataset.s)}};
+$('sx').onclick=closeSheet}
+$('my').onclick=openSheet;
+
+/* 1번 화면 */
+$('back').onclick=()=>{location.href=(location.protocol==='file:'?'../index.html':'../');};
+
+/* 지도 */
+const tx=a=>a.map(([x,y,t])=>`<text x="${x}" y="${y}">${t}</text>`).join('');
+function zoneSvg([id,c,shape,t,r,o={}]){
+const shp=typeof shape==='string'?`<polygon class="sh" points="${shape}"/>`:`<rect class="sh" x="${shape[0]}" y="${shape[1]}" width="${shape[2]}" height="${shape[3]}" rx="${shape[4]}"/>`;
+return `<g class="z ${c}" data-z="${id}"${o.transform?` transform="${o.transform}"`:''}>${shp}${r?`<text transform="translate(${r[0]} ${r[1]}) rotate(-45)" x="0" y="4">${r[2]}</text>`:tx(t)}</g>`}
+function mapSvg(M){
+return `<defs><clipPath id="gc"><polygon points="${M.field}"/></clipPath></defs>
+<polygon points="${M.field}" fill="#9ccb9a"/>
+<g clip-path="url(#gc)">${M.fieldDeco}</g>`+M.zones.map(zoneSvg).join('')+M.badges.map(zoneSvg).join('\n')
++(M.dash?`
+<polygon class="dash" points="${M.dash.points}" fill="none" stroke="#1428A0" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/>`:'')
++'\n'+M.gates.map(([x,y,t,st])=>`<text class="gt" x="${x}" y="${y}"${st?` style="${st}"`:''}>${t}</text>`).join('')}
+$('map').innerHTML=mapSvg(PARK.map);
+let sel=null,hitSet=new Set(),mode='fl';
+const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
+function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
+function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
+function selectZone(id){const wasTab1=(tab===1);setTab(1);sel=(wasTab1&&sel===id)?null:id;paintMap();zonePanel();paintChips()}
+function paintChips(){$('chips').querySelectorAll('button').forEach(b=>{const on=b.dataset.z===sel;b.textContent=ZN[b.dataset.z];b.classList.toggle('on',on);if(on)$('chips').scrollLeft=b.offsetLeft-70})}
+$('map').onclick=e=>{if(mv)return;const g=e.target.closest('.z');if(g)selectZone(g.dataset.z)};
+document.querySelectorAll('.zc button').forEach(b=>{b.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.k;if(k==='+')setS(sc+.5);else if(k==='-')setS(sc-.5);else{sc=1;zx=0;zy=0;applyZ()}})});
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+mb.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=dist(e.touches);ps=sc;t1=null}else if(e.touches.length===1)t1={x:e.touches[0].clientX,y:e.touches[0].clientY,zx,zy}},{passive:false});
+mb.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();mv=true;if(pd)setS(ps*dist(e.touches)/pd)}else if(e.touches.length===1&&sc>1&&t1){e.preventDefault();const dx=e.touches[0].clientX-t1.x,dy=e.touches[0].clientY-t1.y;if(Math.hypot(dx,dy)>6)mv=true;zx=t1.zx+dx;zy=t1.zy+dy;applyZ()}},{passive:false});
+const tend=e=>{if(e.touches.length===1){t1={x:e.touches[0].clientX,y:e.touches[0].clientY,zx,zy};pd=0}else if(!e.touches.length){t1=null;pd=0}setTimeout(()=>{mv=false},80)};
+mb.addEventListener('touchend',tend,{passive:false});mb.addEventListener('touchcancel',tend,{passive:false});
+mb.addEventListener('mousedown',e=>{if(sc>1)m0={x:e.clientX,y:e.clientY,zx,zy}});
+addEventListener('mousemove',e=>{if(!m0)return;const dx=e.clientX-m0.x,dy=e.clientY-m0.y;if(Math.hypot(dx,dy)>5)mv=true;zx=m0.zx+dx;zy=m0.zy+dy;applyZ()});
+addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
+addEventListener('resize',applyZ);
+function paintMap(){$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
+
+function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>';return}
+const Z=PARK.zones[sel],zz=Z.info||[];let h=`<h4>${Z.name}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
+/* 예외 구역: empty = 입점 매장 없음 안내 / near = 자기 매장 아래에 인근 매장 묶음 */
+if(Z.empty)h+=`<div class="zinfo" style="border-left-color:#ff7a00">${Z.empty}</div>`;
+else if(Z.near){const top=zst(sel);h+=`<h4>${Z.name} 매장 (${top.length})</h4>`+grid(top.map(s=>card(s)))}
+else h+=grid(zst(sel).map(s=>card(s)));
+(Z.near||[]).forEach(g=>{const it=g.stores?g.stores.map(([id,z])=>[byId(id),z]).filter(([s])=>s):g.zones.flatMap(z=>zst(z).map(s=>[s,z]));
+h+=`<h4>${g.title}</h4>`+grid(it.map(([s,z])=>card(s,ZN[z])))});
+el.innerHTML=h}
+
+/* 검색 */
+const norm=v=>v.trim().toLowerCase().replace(/'/g,'’');
+const hay=s=>norm([s.n,s.t,...s.m.filter(x=>x[0]!=='#').map(x=>x.replace(/^!/,'').replace(/\|/g,' '))].join(' '));
+function search(){const q=norm($('q').value);hitSet=new Set();
+if(!q){$('sres').innerHTML='';paintMap();return}
+const r=S.filter(s=>hay(s).includes(q));r.forEach(s=>s.l.forEach(l=>hitSet.add(l.split(':')[0])));
+$('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):'<div class="empty">일치하는 매장이 없어요.</div>');paintMap()}
+$('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focus()};
+
+/* 전체 매장 */
+const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별']];
+$('sorts').innerHTML=SORTS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+$('sorts').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.k;renderAll()}};
+function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classList.toggle('a',b.dataset.k===mode));
+const c=s=>card(s,sumTxt(s));const SL=S;let h='';
+if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${grid(a.map(s=>card(s)))}`});
+else if(mode==='ko')h=grid([...SL].sort((x,y)=>x.n.localeCompare(y.n,'ko')).map(c));
+else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=grid([...a,...b].map(c))}
+else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));ks.forEach(k=>{const a=SL.filter(s=>s.k===k);h+=`<h4>${k} (${a.length})</h4>${grid(a.map(c))}`})}
+$('all').innerHTML=h}
+
+/* 상세 팝업 */
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPop(c.dataset.id)});
+function openPop(id){const s=byId(id);if(!s)return;let body='';
+s.m.forEach(x=>{if(x[0]==='#'){body+=`<div class="cat">${x.slice(1)}</div>`;return}
+const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
+body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
+const thin=s.thin;
+document.body.style.overflow='hidden';
+$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3>${s.e} ${s.n}</h3><div class="t">${s.t}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
+<div class="pb">${body}<div class="note">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.${thin?'<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.':''}</div></div>
+<div class="pf"><button id="nv">네이버 블로그 후기 검색</button></div></div></div>`;
+const close=closePop;
+$('ov').onclick=e=>{if(e.target.id==='ov')close()};$('px').onclick=close;
+$('pop').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{close();goMap(b.dataset.z)});
+$('nv').onclick=()=>{const q=PARK.text.naverPrefix+' '+s.n;let w=null;
+try{w=window.open('https://search.naver.com/search.naver?ssc=tab.blog.all&query='+encodeURIComponent(q),'_blank')}catch(_){}
+if(w){try{w.opener=null}catch(_){}}
+else{try{navigator.clipboard.writeText(q)}catch(_){}toast('새 창이 막혀 검색어를 복사했어요. 네이버에 붙여넣어 보세요: '+q)}}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();closeSheet()}});
+$('chips').innerHTML=PARK.chipOrder.map(z=>`<button data-z="${z}">${ZN[z]}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)selectZone(b.dataset.z)};
+zonePanel();renderAll();paintMap();renderTrend();loadTrend();
+/* ↑ 지도 버튼: 2번 화면에서 지도가 화면 위로 벗어났을 때만 표시 */
+let ttq=0;
+function updTop(){ttq=0;const s2=$('s2'),m=document.querySelector('.mapbox');let on=false;if(s2&&!s2.classList.contains('hide')&&m){const r=m.getBoundingClientRect();on=r.height>0&&r.bottom<0}$('totop').classList.toggle('show',on)}
+const reqTop=()=>{if(!ttq)ttq=requestAnimationFrame(updTop)};
+addEventListener('scroll',reqTop,{passive:true});addEventListener('resize',reqTop);document.addEventListener('click',reqTop);
+$('totop').onclick=toMap;
