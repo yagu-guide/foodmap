@@ -49,7 +49,7 @@ fieldDeco:`<polygon points="190,110 380,110 440,170 440,320 380,380 190,380 150,
 <g fill="#d4a373" clip-path="url(#infc)"><circle cx="41.5" cy="-49.5" r="10"/><circle cx="0" cy="-99" r="9"/><circle cx="-41.5" cy="-49.5" r="10"/></g>
 <circle cx="0" cy="-47" r="7" fill="#d4a373"/><circle cx="0" cy="-1" r="13" fill="#d4a373"/>
 <path d="M0 0L240 -240M0 0L-240 -240" stroke="#fff" stroke-width="2" fill="none"/>
-<g fill="none" stroke="#fff" stroke-width="1.1"><polyline points="-2.5,-6 2.5,-6 2.5,6 -2.5,6" transform="translate(55.9 -37.5) rotate(45)"/><polyline points="2.5,-6 -2.5,-6 -2.5,6 2.5,6" transform="translate(-55.9 -37.5) rotate(-45)"/><rect x="-9.5" y="-5" width="5" height="9"/><rect x="4.5" y="-5" width="5" height="9"/></g>
+<g fill="none" stroke="#fff" stroke-width="1.1"><polyline points="2.5,-6 -2.5,-6 -2.5,6 2.5,6" transform="translate(55.9 -37.5) rotate(45)"/><polyline points="-2.5,-6 2.5,-6 2.5,6 -2.5,6" transform="translate(-55.9 -37.5) rotate(-45)"/><rect x="-9.5" y="-5" width="5" height="9"/><rect x="4.5" y="-5" width="5" height="9"/></g>
 <rect x="-3" y="-48.1" width="6" height="2.2" fill="#fff"/>
 <g fill="#fff"><rect x="38.3" y="-52.7" width="6.4" height="6.4" transform="rotate(45 41.5 -49.5)"/><rect x="-3.2" y="-102.2" width="6.4" height="6.4" transform="rotate(45 0 -99)"/><rect x="-44.7" y="-52.7" width="6.4" height="6.4" transform="rotate(45 -41.5 -49.5)"/><polygon points="-3.5,-3.5 3.5,-3.5 3.5,0 0,3.5 -3.5,0"/></g>
 </g>`,
