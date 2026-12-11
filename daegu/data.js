@@ -39,11 +39,20 @@ seats:[['1루 쪽',[['원정 응원석','b1','원정석'],['1루 내야지정석
 ['SKY 5층',[['SKY 1루 (상·하단)','s1','SKY 1루'],['SKY 중앙 (상·하단)','sc','SKY 중앙'],['SKY 3루 (상·하단)','s3','SKY 3루'],['SKY 블루존','s3'],['SKY 패밀리존','s3']]]],
 map:{viewBox:'0 0 700 580',label:'대구 삼성라이온즈파크 13구역 지도',
 field:'190,110 380,110 440,170 440,320 380,380 190,380 150,340 150,150',
-fieldDeco:`<circle cx="336" cy="281" r="82" fill="#b9835a"/>
-<path d="M377.5 322.5V90M377.5 322.5H130" stroke="#fff" stroke-width="2.5" fill="none"/>
-<rect x="306" y="251" width="58" height="58" fill="#bfe3b8"/><polygon points="377.5,322.5 377.5,237.5 292.5,237.5 292.5,322.5" fill="none" stroke="#fff" stroke-width="2"/>
-<circle cx="335" cy="280" r="9" fill="#c99a70"/><rect x="331" y="278.5" width="8" height="3" fill="#fff"/>
-<g fill="#fff"><polygon points="373.5,319 381.5,319 381.5,324 377.5,328 373.5,324"/><rect x="373" y="233" width="9" height="9"/><rect x="288" y="233" width="9" height="9"/><rect x="288" y="318" width="9" height="9"/></g>`,
+/* 경기장 그림: 실제 구장처럼 팔각형 경기장 테두리를 따라 워닝 트랙, 홈은 오른쪽 아래(400,340)·중견수 방향 왼쪽 위.
+   내야는 홈을 원점·중견수를 -y로 그린 뒤 -45° 돌린다. 베이스 간 70 */
+fieldDeco:`<polygon points="190,110 380,110 440,170 440,320 380,380 190,380 150,340 150,150" fill="none" stroke="#d4a373" stroke-width="14"/>
+<g transform="translate(400 340) rotate(-45)">
+<clipPath id="infc"><path d="M0 0L78.5 -78.5A111 111 0 0 0 -78.5 -78.5Z"/></clipPath>
+<path d="M0 0L78.5 -78.5A111 111 0 0 0 -78.5 -78.5Z" fill="#d4a373"/>
+<polygon points="0,0 49.5,-49.5 0,-99 -49.5,-49.5" fill="#9ccb9a" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+<g fill="#d4a373" clip-path="url(#infc)"><circle cx="41.5" cy="-49.5" r="10"/><circle cx="0" cy="-99" r="9"/><circle cx="-41.5" cy="-49.5" r="10"/></g>
+<circle cx="0" cy="-47" r="7" fill="#d4a373"/><circle cx="0" cy="-1" r="13" fill="#d4a373"/>
+<path d="M0 0L240 -240M0 0L-240 -240" stroke="#fff" stroke-width="2" fill="none"/>
+<g fill="none" stroke="#fff" stroke-width="1.1"><polyline points="-2.5,-6 2.5,-6 2.5,6 -2.5,6" transform="translate(55.9 -37.5) rotate(45)"/><polyline points="2.5,-6 -2.5,-6 -2.5,6 2.5,6" transform="translate(-55.9 -37.5) rotate(-45)"/><rect x="-9.5" y="-5" width="5" height="9"/><rect x="4.5" y="-5" width="5" height="9"/></g>
+<rect x="-3" y="-48.1" width="6" height="2.2" fill="#fff"/>
+<g fill="#fff"><rect x="38.3" y="-52.7" width="6.4" height="6.4" transform="rotate(45 41.5 -49.5)"/><rect x="-3.2" y="-102.2" width="6.4" height="6.4" transform="rotate(45 0 -99)"/><rect x="-44.7" y="-52.7" width="6.4" height="6.4" transform="rotate(45 -41.5 -49.5)"/><polygon points="-3.5,-3.5 3.5,-3.5 3.5,0 0,3.5 -3.5,0"/></g>
+</g>`,
 /* 경기장 구역: 다각형 */
 zones:[['o','','150,70 380,70 380,110 190,110 150,150 150,300 110,300 110,110',[[245,95,'2F 외야']]],
 ['g','','380,70 446,70 496,120 496,170 440,170 380,110',[[426,100,'3F 잔디·캠핑']]],

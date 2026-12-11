@@ -105,7 +105,9 @@ const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=fals
 function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
 function selectZone(id){const wasTab1=(tab===1);setTab(1);sel=(wasTab1&&sel===id)?null:id;paintMap();zonePanel();paintChips()}
-function paintChips(){$('chips').querySelectorAll('button').forEach(b=>{const on=b.dataset.z===sel;b.textContent=ZN[b.dataset.z];b.classList.toggle('on',on);if(on)$('chips').scrollLeft=b.offsetLeft-70})}
+/* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
+let chipTap=false;
+function paintChips(){const c=$('chips'),pad=14;c.querySelectorAll('button').forEach(b=>{const on=b.dataset.z===sel;b.textContent=ZN[b.dataset.z];b.classList.toggle('on',on);if(on&&!chipTap){const l=b.offsetLeft,r=l+b.offsetWidth;if(l<c.scrollLeft+pad)c.scrollLeft=l-pad;else if(r>c.scrollLeft+c.clientWidth-pad)c.scrollLeft=r-c.clientWidth+pad}})}
 $('map').onclick=e=>{if(mv)return;const g=e.target.closest('.z');if(g)selectZone(g.dataset.z)};
 document.querySelectorAll('.zc button').forEach(b=>{b.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.k;if(k==='+')setS(sc+.5);else if(k==='-')setS(sc-.5);else{sc=1;zx=0;zy=0;applyZ()}})});
 const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
@@ -170,7 +172,7 @@ if(w){try{w.opener=null}catch(_){}}
 else{try{navigator.clipboard.writeText(q)}catch(_){}toast('새 창이 막혀 검색어를 복사했어요. 네이버에 붙여넣어 보세요: '+q)}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();closeSheet()}});
 $('chips').innerHTML=PARK.chipOrder.map(z=>`<button data-z="${z}">${ZN[z]}</button>`).join('');
-$('chips').onclick=e=>{const b=e.target.closest('button');if(b)selectZone(b.dataset.z)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;chipTap=true;try{selectZone(b.dataset.z)}finally{chipTap=false}};
 zonePanel();renderAll();paintMap();renderTrend();loadTrend();
 /* ↑ 지도 버튼: 2번 화면에서 지도가 화면 위로 벗어났을 때만 표시 */
 let ttq=0;
