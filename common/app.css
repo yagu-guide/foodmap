@@ -23,9 +23,7 @@ svg{display:block;width:100%;height:auto}
 .z.hit .sh{fill:#ff7a00}.z.sel .sh{fill:var(--map-sel)}.z.sel.hit .sh{stroke:#ff7a00;stroke-width:4}
 .z text{fill:#2e3744;font-size:11px;font-weight:700;text-anchor:middle;pointer-events:none}
 .z.hit text,.z.sel text{fill:#fff}
-.gt{font-size:11px;font-weight:700;fill:#5b6573;pointer-events:none}
-.z .hb{fill:transparent;stroke:none}
-.shell{fill:#f3f5f8;stroke:#e3e7ed;stroke-width:1.5;pointer-events:none}
+.gt{font-size:11px;font-weight:700;fill:#5b6573}
 .dash{stroke:var(--map-dash)}svg.fsel .dash{stroke:#fff}
 .zinfo{background:var(--cd);border:1px solid var(--ln);border-left:4px solid var(--accent-tx);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}
 .zinfo b{font-size:14px}.zs2{color:var(--mu);font-size:11.5px;margin-top:3px}
