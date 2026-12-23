@@ -19,7 +19,9 @@ if(css){const st=document.createElement('style');st.id='park-theme';st.textConte
 const ZN=Object.fromEntries(Object.entries(PARK.zones).map(([z,o])=>[z,o.name]));
 const zid=l=>l.split(':')[0];
 const zoneOf=l=>PARK.zones[zid(l)]||{};
-const S=RAW.map(([id,n,t,e,p,l,m,f={}])=>({id,n,t,e,p,l:l.split(','),m,k:t.split('·')[0],thin:!!f.thin,noTrend:!!f.noTrend}));
+const S=RAW.map(([id,n,t,e,p,l,m,f={}])=>({id,n,t,e,p,l:l.split(','),m,k:t.split('·')[0],thin:!!f.thin,noTrend:!!f.noTrend,uv:!!f.unverified}));
+/* unverified:1 = 메뉴판 캡처가 없는 매장 → 목록·인기 탭·팝업에 짧은 표시 */
+const uvTag=s=>s.uv?'<i class="uv">메뉴판 미확인</i>':'';
 const SID=new Map(S.map(s=>[s.id,s]));
 const byId=id=>SID.get(id);
 const has=(s,z)=>s.l.some(l=>zid(l)===z);
@@ -59,7 +61,7 @@ function repMenu(s){const x=s.m.find(v=>v[0]==='!')||s.m.find(v=>v[0]!=='#');ret
 const TOP_N=10;/* 인기 급상승 리스트 개수 (5 또는 10) */
 const outOnly=s=>s.l.every(isOutL);
 function renderTrend(){const topN=S.filter(s=>!isEx(s)).sort(byT).slice(0,TOP_N);
-const row=(s,i)=>{const d=tdl(s);return `<div class="card trow" data-id="${s.id}"><i class="rn">${i+1}</i><div class="em">${s.e}</div><div class="tm"><b>${s.n}</b><span>${repMenu(s)} · ${outOnly(s)?'입장 전 · ':''}${sumTxt(s)}</span></div>${d?`<span class="dl${d[0]==='-'?' n':''}">${thot(s)?'🔥 ':''}${d}</span>`:''}</div>`};
+const row=(s,i)=>{const d=tdl(s);return `<div class="card trow" data-id="${s.id}"><i class="rn">${i+1}</i><div class="em">${s.e}</div><div class="tm"><b>${s.n}</b><span>${uvTag(s)}${repMenu(s)} · ${outOnly(s)?'입장 전 · ':''}${sumTxt(s)}</span></div>${d?`<span class="dl${d[0]==='-'?' n':''}">${thot(s)?'🔥 ':''}${d}</span>`:''}</div>`};
 $('tp').innerHTML=`<h4>🔥 ${PARK.short} 인기 급상승 TOP ${TOP_N}</h4>${topN.map(row).join('')}<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}${TR.isSample?'<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.':''}</p>`}
 function setTab(n){tab=n;$('zp').classList.toggle('hide',n!==1);$('tp').classList.toggle('hide',n!==2);$('seg').querySelectorAll('button').forEach(b=>{const on=+b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(n===2)renderTrend()}
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.t)};
@@ -142,7 +144,7 @@ $('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focu
 
 /* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.
    lrow(매장, 위치 요약, 종류 뱃지 표시 여부): 아이콘 · 이름/대표 메뉴 · 종류 뱃지 · ›   (.card 라 누르면 상세 팝업) */
-const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<div class="card lrow" data-id="${s.id}"><div class="em">${s.e}</div><div class="lm"><b>${s.n}</b>${sub?`<span>${sub}</span>`:''}</div>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></div>`};
+const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<div class="card lrow" data-id="${s.id}"><div class="em">${s.e}</div><div class="lm"><b>${s.n}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</div>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></div>`};
 const list=a=>`<div class="lg">${a.join('')}</div>`;
 const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별']];
 $('sorts').innerHTML=SORTS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
@@ -163,7 +165,7 @@ const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
 body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
 const thin=s.thin;
 document.body.style.overflow='hidden';
-$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3>${s.e} ${s.n}</h3><div class="t">${s.t}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
+$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3>${s.e} ${s.n}</h3><div class="t">${s.t}${s.uv?` ${uvTag(s)}`:''}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
 <div class="pb">${body}<div class="note">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.${thin?'<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.':''}</div></div>
 <div class="pf"><button id="nv">네이버 블로그 후기 검색</button></div></div></div>`;
 const close=closePop;

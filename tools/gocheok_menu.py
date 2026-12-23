@@ -6,7 +6,10 @@
   · 같은 묶음 안에서 베스트 여부가 갈리는 'A(베스트)·B' 꼴만 손으로 두 항목으로 나눴다(표시 #분리).
   · 가격 미확인 메뉴는 가격 자리에 '?'를 적는다 → 설명 칸 '가격 미확인'.
 
-data.js 규칙(바뀌지 않음): 메뉴 한 줄 = '!이름|설명|이모지'. 가격은 설명 칸에 '17,000원'으로 넣는다.
+data.js 규칙: 메뉴 한 줄 = '!이름|설명|이모지|숨은 검색어'. 가격은 설명 칸에 '17,000원'으로 넣는다.
+  · 4번째 칸(숨은 검색어)은 화면에 그리지 않고 검색에만 쓰인다(app.js 팝업은 앞의 3칸만 그리고, 검색은 '|' 뒤까지 모두 본다).
+    검색 별칭('신올떡볶이' 등)만 넣는다. 캡처의 괄호 메모('1차 PDF 기준' 등)는 화면·검색 어디에도 내보내지 않고 SRC 원문에만 남는다.
+  · 대표('!')는 캡처의 (베스트) 중 소제목(층·브랜드)마다 앞에서 MAX_REP개만 남긴다. 음료·생수·맥주(🥤💧🍺)는 대표로 치지 않는다.
 위치가 여러 곳인 매장은 '#2F 1루' 같은 소제목으로 층별 메뉴를 나눈다(팝업에서 소제목으로 보임).
 
 사용법:
@@ -80,15 +83,16 @@ SRC = [
 ]
 
 # 캡처가 없는 부분: 3F 'BBQ, 명랑핫도그'의 BBQ — 가격을 지어내지 않고 기존(지도 표기) 메뉴만 둔다.
-UNVERIFIED = {('bbq-myungrang', 'BBQ'): ['!바사칸윙|메뉴판 캡처 없음 · 지도 표기 메뉴|🍗']}
+UNVERIFIED = {('bbq-myungrang', 'BBQ'): ['!바사칸윙|가격 미확인|🍗']}  # 지도 표기 메뉴만, 메뉴판 캡처 없음
+UNVERIFIED_LABEL = '메뉴판 미확인'  # 소제목 뒤에 붙는 표시. 매장 줄에는 unverified:1 → 목록·팝업에 같은 표시
 
 # 복합 매장의 소제목 순서(지도 표기 순서)
 SECTION_ORDER = {'bbq-myungrang': ['BBQ', '명랑핫도그'], 'pizza-stef-hotdog': ['피자', '스테프핫도그'],
                  'bbq-brussels': ['BBQ', '브뤼셀프라이']}
 SECTION_EMOJI = {'BBQ': '🍗', '명랑핫도그': '🌭', '피자': '🍕', '스테프핫도그': '🌭', '브뤼셀프라이': '🍟'}
 # 검색 별칭: 첫 메뉴 설명에 남겨 다른 표기로도 검색되게 한다('브리쉘프라이', 3층 복합 매장의 피자 = 2층 'PIZZA')
-ALIAS = {('brussels-fry', None): '지도 표기: 브리쉘프라이', ('bbq-brussels', '브뤼셀프라이'): '지도 표기: 브리쉘프라이',
-         ('pizza-stef-hotdog', '피자'): '2층 지도 표기: PIZZA'}
+ALIAS = {('brussels-fry', None): '브리쉘프라이', ('bbq-brussels', '브뤼셀프라이'): '브리쉘프라이',
+         ('pizza-stef-hotdog', '피자'): 'PIZZA'}
 # 메뉴 별칭: 공백·한자 차이로 검색이 빠지는 메뉴. 매장마다 처음 나오는 그 메뉴 설명에만 한 번 붙인다(층별 소제목마다 반복하지 않음).
 ITEM_ALIAS = {'辛(신)올떡볶이': '신올떡볶이', '크런치 어니언 핫도그': '크런치어니언핫도그'}
 
@@ -137,8 +141,8 @@ def parse(text, errs, where):
                 errs.append(f'{where}: 100원 단위 아님 {won} → {tok!r}')
             desc = ('각 ' if m['each'] else '') + price + '원'
         if note:
-            desc += ' · ' + note[1:-1]
-        out.append({'best': best, 'name': name, 'desc': desc, 'won': won})
+            pass  # 메모는 data.js 로 내보내지 않는다(SRC 원문에만 남음)
+        out.append({'best': best, 'name': name, 'desc': desc, 'won': won, 'memo': note[1:-1] if note else None})
     return out
 
 
@@ -184,7 +188,7 @@ def menu_array(sid, entries, row_emoji, row_zones):
     if secs:  # 복합 매장: 브랜드 소제목
         by = {s: items for _, s, items in entries}
         for s in secs:
-            m.append('#' + s)
+            m.append('#' + s + (f' · {UNVERIFIED_LABEL}' if (sid, s) in UNVERIFIED else ''))
             if (sid, s) in UNVERIFIED:
                 m.extend(UNVERIFIED[(sid, s)]); continue
             m.extend(lines(by[s], SECTION_EMOJI[s], ALIAS.get((sid, s)), used))
@@ -198,15 +202,26 @@ def menu_array(sid, entries, row_emoji, row_zones):
     return m
 
 
+MAX_REP = 2                      # 소제목(층·브랜드)마다 남길 대표 수
+NOT_REP = {'🥤', '💧', '🍺'}       # 대표로 치지 않는 메뉴(음료·생수·맥주)
+REP_STATS = Counter()            # 캡처 베스트 수 / 실제 대표 수
+
+
 def lines(items, fallback, alias, used):
-    out = []
+    out, reps = [], 0
     for n, i in enumerate(items):
-        desc = i['desc'] + (f' · {alias}' if alias and n == 0 else '')
+        em = emoji(i['name'], fallback)
+        hidden = []
+        if alias and n == 0:
+            hidden.append(alias)
         ia = ITEM_ALIAS.get(i['name'])
         if ia and ia not in used:
-            used.add(ia)
-            desc += f' · 다른 표기: {ia}'
-        out.append(('!' if i['best'] else '') + f"{i['name']}|{desc}|{emoji(i['name'], fallback)}")
+            used.add(ia); hidden.append(ia)
+        rep = i['best'] and em not in NOT_REP and reps < MAX_REP
+        reps += rep
+        REP_STATS['best'] += i['best']; REP_STATS['rep'] += rep
+        line = ('!' if rep else '') + f"{i['name']}|{i['desc']}|{em}" + ('|' + ' '.join(hidden) if hidden else '')
+        out.append(line)
     return out
 
 
@@ -268,7 +283,7 @@ def main():
     print(f'  합계     매장 {tot_s}곳(위치 기준, 브랜드 줄 {len(data_ids)}개) · 메뉴 {tot_m}개')
     best = sum(i['best'] for v in rows.values() for _, _, its in v for i in its)
     unk = [f"{s}:{i['name']}" for s, v in rows.items() for _, _, its in v for i in its if i['won'] is None]
-    print(f'  베스트(!) {best}개 · 가격 미확인 {len(unk)}개 {unk}')
+    print(f"  캡처 베스트 {best}개 → 대표(!) {REP_STATS['rep'] + len(UNVERIFIED)}개 (소제목당 최대 {MAX_REP}개, 음료 제외) · 가격 미확인 {len(unk)}개 {unk}")
     print('== 검증')
     print(f'  오류 {len(errs)}건' + ''.join('\n   ✗ ' + e for e in errs))
     print(f'  참고 {len(warns)}건' + ''.join('\n   · ' + w for w in warns))
