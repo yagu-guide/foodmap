@@ -169,6 +169,8 @@ document.body.style.overflow='hidden';
 $('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3>${s.e} ${s.n}</h3><div class="t">${s.t}${s.uv?` ${uvTag(s)}`:''}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
 <div class="pb">${body}<div class="note">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.${thin?'<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.':''}</div></div>
 <div class="pf"><button id="nv">네이버 블로그 후기 검색</button></div></div></div>`;
+/* 늘 보이는 스크롤바(데스크톱 마우스 환경)면 그 폭만큼 오른쪽 여백을 줄여 아이콘 박스 오른쪽 끝을 왼쪽 여백(20px)과 맞추고, 소제목 바가 스크롤바에 붙지 않게 표시(.sb) */
+{const pb=document.querySelector('#pop .pb'),sw=pb.offsetWidth-pb.clientWidth;if(sw>0){pb.style.paddingRight=Math.max(20-sw,8)+'px';pb.classList.add('sb')}}
 const close=closePop;
 $('ov').onclick=e=>{if(e.target.id==='ov')close()};$('px').onclick=close;
 $('pop').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{close();goMap(b.dataset.z)});
