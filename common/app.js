@@ -10,10 +10,11 @@ const svg=document.getElementById('map');svg.setAttribute('viewBox',M.viewBox);s
 const css=[...M.zones,...M.badges].filter(z=>z[5]&&z[5].fs).map(z=>`.z[data-z=${z[0]}] text{font-size:${z[5].fs}px}`).join('');
 if(css){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}})();
 /* 구장 테마: PARK.theme 값으로 base.css 색 토큰만 덮어쓴다. 빠진 값은 base.css 기본값(앱 브랜드 색)을 그대로 쓴다.
-   accent 포인트 색 · accentDark 다크 모드 글자·테두리 색(없으면 accent) · chipBg/chipBgDark 칩 배경 · mapSel 선택 구역 · mapDash 점선 */
+   accent 포인트 색 · accentDark 다크 모드 글자·테두리 색(없으면 accent) · chipBg/chipBgDark 칩 배경 · mapSel 선택 구역 · mapDash 점선
+   repBg/repTx(+Dark) 팝업 '대표' 뱃지 · ctaBg/ctaTx(+Dark) 팝업 하단 '네이버 블로그 후기 검색' 버튼 (없으면 base.css 기본: 주황 뱃지·네이버 초록 버튼) */
 (function applyTheme(){const T=PARK.theme||{},v=(k,x)=>x?`${k}:${x};`:'';
-const light=v('--accent',T.accent)+v('--accent-tx',T.accent)+v('--chip-bg',T.chipBg)+v('--map-sel',T.mapSel||T.accent)+v('--map-dash',T.mapDash||T.accent);
-const dark=v('--accent-tx',T.accentDark||T.accent)+v('--chip-bg',T.chipBgDark);
+const light=v('--accent',T.accent)+v('--accent-tx',T.accent)+v('--chip-bg',T.chipBg)+v('--map-sel',T.mapSel||T.accent)+v('--map-dash',T.mapDash||T.accent)+v('--rep-bg',T.repBg)+v('--rep-tx',T.repTx)+v('--cta-bg',T.ctaBg)+v('--cta-tx',T.ctaTx);
+const dark=v('--accent-tx',T.accentDark||T.accent)+v('--chip-bg',T.chipBgDark)+v('--rep-bg',T.repBgDark)+v('--rep-tx',T.repTxDark)+v('--cta-bg',T.ctaBgDark)+v('--cta-tx',T.ctaTxDark);
 let css=light?`:root{${light}}`:'';if(dark)css+=`@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){${dark}}}:root[data-theme="dark"]{${dark}}`;
 if(css){const st=document.createElement('style');st.id='park-theme';st.textContent=css;document.head.appendChild(st)}})();
 const ZN=Object.fromEntries(Object.entries(PARK.zones).map(([z,o])=>[z,o.name]));
