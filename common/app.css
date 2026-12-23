@@ -81,19 +81,8 @@ hr{border:0;border-top:1px solid var(--ln);margin:24px 0 8px}
 /* v2.0 트렌드 · 2탭 · 다크 보정 */
 .ft{color:var(--accent-tx)}
 .chips span,.chips button{background:var(--chip-bg);color:var(--accent-tx)}
-.seg{display:flex;gap:3px;background:var(--trk);border-radius:12px;padding:3px;margin:10px 0 2px}
-.seg button{flex:1;min-width:0;border:0;background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--cd);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.18)}
-@media(max-width:340px){.seg button{font-size:12px;padding:10px 2px}}
 .foot{color:var(--mu);font-size:11px;text-align:center;opacity:.8;margin:22px 0 8px;line-height:1.5}
 .tnote{color:var(--mu);font-size:11px;line-height:1.5;margin:8px 0 0}
-.card.trow{flex-direction:row;align-items:center;gap:10px;text-align:left;padding:8px 10px;margin-bottom:6px}
-.trow .em{margin:0;flex:none;width:40px;height:40px;font-size:22px}
-.rn{flex:none;width:18px;text-align:center;font-style:normal;font-weight:800;color:#ff7a00}
-.tm{flex:1;min-width:0}.tm b{display:block;font-size:14px}
-.tm span{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dl{flex:none;font-size:12px;font-weight:800;color:#ff7a00;background:rgba(255,122,0,.12);padding:3px 8px;border-radius:99px}
-.dl.n{color:var(--mu);background:var(--bg)}
 
 /* v2.1 여백·위계 정리 — 레이아웃만 덮어쓴다(색·기능 변경 없음).
    세로 간격 단계: 4 · 8 · 12 · 16 · 24 · 40px
@@ -108,18 +97,15 @@ hr{border:0;border-top:1px solid var(--ln);margin:24px 0 8px}
 /* 2) 지도 아래 구역 칩 → 탭 */
 .qc{gap:8px;padding:12px 0 4px;scroll-padding-left:0}
 .qc button{padding:8px 14px}
-.seg{margin:16px 0 20px;padding:4px;gap:4px}
-.seg button{padding:11px 4px}
 /* 3) 탭 패널: 첫 제목은 패널 제목, 이후는 묶음 제목 */
-#zp h4,#tp h4,#all h4,#sres h4{margin:24px 0 10px;font-size:15px;line-height:1.35}
-#zp>h4:first-child,#tp>h4:first-child{margin-top:0;font-size:17px}
+#zp h4,#all h4,#sres h4{margin:24px 0 10px;font-size:15px;line-height:1.35}
+#zp>h4:first-child{margin-top:0;font-size:17px}
 #sres>h4:first-child{margin-top:0!important}
 .zinfo{margin-top:0;padding:12px 14px;line-height:1.45}
 .zinfo+.zinfo{margin-top:8px}
 .zs2{margin-top:4px;line-height:1.45}
 .cg{gap:10px}
 .card{padding:12px 6px}
-.card.trow{padding:10px 12px;margin-bottom:8px;gap:12px}
 .tnote{margin:12px 0 0}
 /* 4) '전체 매장 한눈에 보기' 구간: 굵은 구분선 + 큰 제목으로 새 구간임을 드러낸다 */
 hr{border-top:6px solid var(--ln);margin:40px -14px 28px}
@@ -164,14 +150,6 @@ html{scrollbar-gutter:stable}
 @media(max-width:380px){.sorts{gap:6px}.sorts button{padding:8px 11px}}
 .lm span em{font-style:normal;white-space:nowrap}   /* 위치 요약(예: 3F 1루 외 1곳)은 쪼개지 않고 통째로 줄바꿈 */
 
-/* ===== 세그먼트(구역별 매장 / 인기 급상승) 정돈 =====
-   트랙(비활성 바탕)은 한 톤 옅게 + 얇은 테두리, 활성 탭은 카드색 바탕에 포인트 색 글자로 떠 보이게.
-   비활성 글자 #5f6876 (옅은 트랙 대비 5.0:1, 이전 3.1:1). 다크: 트랙을 페이지보다 살짝 밝게, 활성 탭은 그보다 밝게(이전엔 활성이 트랙보다 어두웠음) */
-.seg{background:var(--emb);box-shadow:inset 0 0 0 1px var(--ln)}
-.seg button{color:#5f6876}
-.seg button.on{background:var(--cd);color:var(--accent-tx);box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 6px rgba(16,24,40,.1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg{background:#161b23}:root:not([data-theme="light"]) .seg button{color:var(--mu)}:root:not([data-theme="light"]) .seg button.on{background:#2a3240;box-shadow:0 1px 3px rgba(0,0,0,.4)}}
-:root[data-theme="dark"] .seg{background:#161b23}:root[data-theme="dark"] .seg button{color:var(--mu)}:root[data-theme="dark"] .seg button.on{background:#2a3240;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 
 /* ===== 전체 목록 정렬 버튼: 좁은 폭(≤340px)에서 두 줄로 꺾이지 않게 한 줄에 나눠 채움 ===== */
 @media(max-width:340px){.sorts{flex-wrap:nowrap;gap:5px}.sorts button{flex:1 1 auto;padding:8px 6px;font-size:12.5px;white-space:nowrap}}
@@ -198,3 +176,6 @@ html{scrollbar-gutter:stable}
 .pf{position:relative;padding:12px 20px 16px;border-top:0}
 .pf::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:linear-gradient(to bottom,transparent,var(--cd));pointer-events:none}
 .pb.sb .cat{margin-right:0}/* 스크롤바가 늘 보이면 소제목 바 오른쪽 끝을 아이콘 박스 끝에 맞춰 스크롤바와 겹쳐 보이지 않게 */
+
+/* ===== 구역 패널: 세그먼트 탭을 없앤 뒤 지도(데스크톱)·구역 칩(모바일) 바로 아래 간격 ===== */
+#zp{margin-top:20px}

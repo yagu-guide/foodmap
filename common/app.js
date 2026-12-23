@@ -48,7 +48,7 @@ PARK.seats.forEach(([,a])=>a.forEach(([n,z])=>zchk('seats '+n,z)));[...PARK.map.
 Object.keys(SAMPLE_TREND.scores).forEach(id=>chk('SAMPLE_TREND',id))})();
 /* 트렌드 키 호환: 매장 id 또는 매장 이름 (따옴표 ' ’·공백·대소문자 차이 허용). 우선순위 id > 이름 > 정규화 일치 */
 const nk=v=>String(v).normalize('NFC').replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
-let TR=SAMPLE_TREND,TRI={},tab=1;
+let TR=SAMPLE_TREND,TRI={};
 function setTrend(d){TR=d;TRI={};const sc=d.scores||{},nm=new Map();Object.keys(sc).forEach(k=>{if(!nm.has(nk(k)))nm.set(nk(k),sc[k])});
 S.forEach(s=>{const v=sc[s.id]||sc[s.n]||nm.get(nk(s.id))||nm.get(nk(s.n));if(v)TRI[s.id]=v});
 const known=new Set(S.flatMap(s=>[nk(s.id),nk(s.n)])),miss=Object.keys(sc).filter(k=>!known.has(nk(k)));if(miss.length)console.warn('[trend] 매장과 연결되지 않은 키:',miss)}
@@ -56,22 +56,16 @@ setTrend(SAMPLE_TREND);
 const isEx=s=>s.noTrend;
 const tinfo=s=>TRI[s.id]||{};
 const tsc=s=>{const v=tinfo(s).score;return typeof v==='number'?v:0};
-const tdl=s=>tinfo(s).delta||'';const thot=s=>!!tinfo(s).hot;
 const byT=(a,b)=>(tsc(b)-tsc(a))||((b.p||0)-(a.p||0))||a.n.localeCompare(b.n,'ko');
 function repMenu(s){const x=s.m.find(v=>v[0]==='!')||s.m.find(v=>v[0]!=='#');return x?x.replace(/^!/,'').split('|')[0]:''}
-const TOP_N=10;/* 인기 급상승 리스트 개수 (5 또는 10) */
-const outOnly=s=>s.l.every(isOutL);
-function renderTrend(){const topN=S.filter(s=>!isEx(s)).sort(byT).slice(0,TOP_N);
-const row=(s,i)=>{const d=tdl(s);return `<div class="card trow" data-id="${s.id}"><i class="rn">${i+1}</i><div class="em">${s.e}</div><div class="tm"><b>${s.n}</b><span>${uvTag(s)}${repMenu(s)} · ${outOnly(s)?'입장 전 · ':''}${sumTxt(s)}</span></div>${d?`<span class="dl${d[0]==='-'?' n':''}">${thot(s)?'🔥 ':''}${d}</span>`:''}</div>`};
-$('tp').innerHTML=`<h4>🔥 ${PARK.short} 인기 급상승 TOP ${TOP_N}</h4>${topN.map(row).join('')}<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}${TR.isSample?'<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.':''}</p>`}
-function setTab(n){tab=n;$('zp').classList.toggle('hide',n!==1);$('tp').classList.toggle('hide',n!==2);$('seg').querySelectorAll('button').forEach(b=>{const on=+b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(n===2)renderTrend()}
-$('seg').onclick=e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.t)};
-function refreshTrend(){zonePanel();renderTrend();renderAll()}
+/* 급상승순 목록 아래 순위 기준 안내(기간·갱신일·샘플 여부) */
+const trendNote=()=>`<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}${TR.isSample?'<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.':''}</p>`;
+function refreshTrend(){zonePanel();renderAll()}
 function loadTrend(){try{fetch('./trend.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.scores&&typeof d.scores==='object'){setTrend(d);refreshTrend()}}).catch(()=>{})}catch(_){}}
 
 /* 좌석 찾기 (v1.2: 저장·핀 없음, 1회성 구역 이동) */
 const SEATS=new Map();PARK.seats.forEach(([,a])=>a.forEach(([n,z,s])=>SEATS.set(n,{z,s:s||n})));
-function pickZone(z){setTab(1);sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
+function pickZone(z){sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
 function toMap(){const m=document.querySelector('.mapbox');if(m&&typeof m.scrollIntoView==='function')m.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'})}
 function goMap(z){pickZone(z);toMap();toast(`🗺️ ${ZN[z]} 위치로 이동했어요`)}
 function goSeat(n){const o=SEATS.get(n);if(!o)return;pickZone(o.z);toast(`🎫 ${n} → ${ZN[o.z]} 구역이에요`)}
@@ -107,7 +101,7 @@ let sel=null,hitSet=new Set(),mode='fl';
 const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
 function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
-function selectZone(id){const wasTab1=(tab===1);setTab(1);sel=(wasTab1&&sel===id)?null:id;paintMap();zonePanel();paintChips()}
+function selectZone(id){sel=sel===id?null:id;paintMap();zonePanel();paintChips()}
 /* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
 let chipTap=false;
 function paintChips(){const c=$('chips'),pad=14;c.querySelectorAll('button').forEach(b=>{const on=b.dataset.z===sel;b.textContent=ZN[b.dataset.z];b.classList.toggle('on',on);if(on&&!chipTap){const l=b.offsetLeft,r=l+b.offsetWidth;if(l<c.scrollLeft+pad)c.scrollLeft=l-pad;else if(r>c.scrollLeft+c.clientWidth-pad)c.scrollLeft=r-c.clientWidth+pad}})}
@@ -154,7 +148,7 @@ function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classLis
 const c=s=>lrow(s,sumTxt(s),1);const SL=S;let h='';
 if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${list(a.map(s=>lrow(s,'',1)))}`});
 else if(mode==='ko')h=list([...SL].sort((x,y)=>x.n.localeCompare(y.n,'ko')).map(c));
-else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=list([...a,...b].map(c))}
+else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=list([...a,...b].map(c))+trendNote()}
 else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));ks.forEach(k=>{const a=SL.filter(s=>s.k===k);h+=`<h4>${k} (${a.length})</h4>${list(a.map(s=>lrow(s,sumTxt(s),0)))}`})}
 $('all').innerHTML=h}
 
@@ -181,7 +175,7 @@ else{try{navigator.clipboard.writeText(q)}catch(_){}toast('새 창이 막혀 검
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();closeSheet()}});
 $('chips').innerHTML=PARK.chipOrder.map(z=>`<button data-z="${z}">${ZN[z]}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;chipTap=true;try{selectZone(b.dataset.z)}finally{chipTap=false}};
-zonePanel();renderAll();paintMap();renderTrend();loadTrend();
+zonePanel();renderAll();paintMap();loadTrend();
 /* ↑ 지도 버튼: 2번 화면에서 지도가 화면 위로 벗어났을 때만 표시 */
 let ttq=0;
 function updTop(){ttq=0;const s2=$('s2'),m=document.querySelector('.mapbox');let on=false;if(s2&&!s2.classList.contains('hide')&&m){const r=m.getBoundingClientRect();on=r.height>0&&r.bottom<0}$('totop').classList.toggle('show',on)}

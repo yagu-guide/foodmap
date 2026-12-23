@@ -5,9 +5,9 @@
      --chip-bg    위치 칩 배경 (포인트 색의 옅은 버전)
      --map-sel    지도에서 선택된 구역 색 · --map-dash 실내 구역 점선 색 (기본: --accent)
    기본값은 앱 브랜드 색. 구장 화면은 PARK.theme 값으로 이 토큰만 덮어쓴다(common/app.js applyTheme). */
-:root{--bg:#f4f6fa;--tx:#1b2330;--cd:#fff;--ln:#e3e7ee;--mu:#7a8494;--accent:#1428A0;--accent-tx:#1428A0;--emb:#eef1f7;--chip-bg:#e8ecfa;--ofb:#eceef1;--oft:#9aa1ac;--ofl:#e3e6ea;--otb:#d9dde3;--ott:#6b7380;--trk:#e3e7ee;--map-sel:var(--accent);--map-dash:var(--accent);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--accent-tx:#7aa2ff;--emb:#252c38;--chip-bg:rgba(122,162,255,.16);--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3;--trk:#232a35}}
-:root[data-theme="dark"]{--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--accent-tx:#7aa2ff;--emb:#252c38;--chip-bg:rgba(122,162,255,.16);--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3;--trk:#232a35}
+:root{--bg:#f4f6fa;--tx:#1b2330;--cd:#fff;--ln:#e3e7ee;--mu:#7a8494;--accent:#1428A0;--accent-tx:#1428A0;--emb:#eef1f7;--chip-bg:#e8ecfa;--ofb:#eceef1;--oft:#9aa1ac;--ofl:#e3e6ea;--otb:#d9dde3;--ott:#6b7380;--map-sel:var(--accent);--map-dash:var(--accent);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--accent-tx:#7aa2ff;--emb:#252c38;--chip-bg:rgba(122,162,255,.16);--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3}}
+:root[data-theme="dark"]{--bg:#12161d;--tx:#e8ecf3;--cd:#1c222c;--ln:#2d3542;--mu:#99a3b3;--accent-tx:#7aa2ff;--emb:#252c38;--chip-bg:rgba(122,162,255,.16);--ofb:#171c24;--oft:#6d7685;--ofl:#262d38;--otb:#262d38;--ott:#8a94a3}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:14px}
 .wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}

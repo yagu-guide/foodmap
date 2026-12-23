@@ -1,5 +1,5 @@
 /* 고척 화면 스냅샷 하네스 — tests/snapshot.py가 페이지 사본의 </body> 앞에 주입한다.
-   harness_daegu.js와 같은 절차이고, 경로·탭2 복귀 확인 구역·검색어만 고척 기준이다.
+   harness_daegu.js와 같은 절차이고, 경로·검색어만 고척 기준이다.
    원본 gocheok/index.html은 건드리지 않는다. 페이지 내부 변수 이름에 기대지 않고
    DOM 조작(클릭·입력)만으로 화면 결과를 수집해, 3~5단계 리팩터링 뒤에도 그대로 쓸 수 있다. */
 (function(){
@@ -12,10 +12,9 @@ const hitZ=()=>[...document.querySelectorAll('#map .z.hit')].map(x=>x.dataset.z)
 const onChip=()=>[...document.querySelectorAll('#chips button.on')].map(b=>b.dataset.z);
 const toastTxt=()=>g('toast').textContent;
 const cardName=c=>(c.querySelector('.nm,.tm b,.lm b')||c).textContent;
-const vis=id=>!g(id).classList.contains('hide');
 function run(){
 const R={};
-R.initial={zp:g('zp').innerHTML,all:g('all').innerHTML,tp:g('tp').innerHTML,chips:g('chips').innerHTML,sorts:g('sorts').innerHTML,seg:g('seg').innerHTML,map:g('map').innerHTML,header:document.querySelector('.hd').outerHTML,search:document.querySelector('.sr').outerHTML,title:document.title,meta:[...document.querySelectorAll('meta')].map(m=>m.outerHTML)};
+R.initial={zp:g('zp').innerHTML,all:g('all').innerHTML,chips:g('chips').innerHTML,sorts:g('sorts').innerHTML,map:g('map').innerHTML,header:document.querySelector('.hd').outerHTML,search:document.querySelector('.sr').outerHTML,title:document.title,meta:[...document.querySelectorAll('meta')].map(m=>m.outerHTML)};
 
 /* 정렬 4종 */
 R.sorts={};
@@ -32,15 +31,10 @@ R.zoneToggleOff={sel:selZ(),zp:g('zp').innerHTML};
 R.mapClick={};
 document.querySelectorAll('#map .z').forEach(z=>{z.dispatchEvent(new MouseEvent('click',{bubbles:true}));R.mapClick[z.dataset.z]=selZ();z.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 
-/* 인기 급상승 탭 */
-const tabBtn=t=>g('seg').querySelector(`button[data-t="${t}"]`);
-tabBtn(2).click();
-R.trend={tp:g('tp').innerHTML,zpVisible:vis('zp'),tpVisible:vis('tp'),seg:g('seg').innerHTML,rows:[...g('tp').querySelectorAll('.trow')].map(cardName)};
-/* 탭2 상태에서 지도 구역 클릭 시 탭1로 복귀 */
-document.querySelector('#map .z[data-z="2F_3B"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
-R.trendToZone={zpVisible:vis('zp'),tpVisible:vis('tp'),sel:selZ()};
-document.querySelector('#map .z[data-z="2F_3B"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
-tabBtn(1).click();
+/* 급상승 순위: 상단 탭을 없앤 뒤로는 전체 목록 '급상승순' 정렬에서 본다 (상위 10개 + 순위 기준 안내) */
+g('sorts').querySelector('button[data-k="hot"]').click();
+R.trend={rows:[...g('all').querySelectorAll('.lrow')].slice(0,10).map(cardName),note:(g('all').querySelector('.tnote')||{}).innerHTML||''};
+g('sorts').querySelector('button[data-k="fl"]').click();
 
 /* 검색 */
 /* 복합 표기(BBQ, 명랑핫도그 · 피자/스테프핫도그 · BBQ, 브뤼셀프라이)와 별칭(PIZZA, 브리쉘) 포함 */
@@ -66,8 +60,8 @@ seen.forEach((c,n)=>{
 const first=seen.values().next().value;
 first.click();g('ov').dispatchEvent(new MouseEvent('click',{bubbles:true}));R.popCloseOverlay=g('pop').innerHTML==='';
 first.click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));R.popCloseEsc=g('pop').innerHTML==='';
-/* 인기 급상승 행 클릭도 같은 팝업 */
-tabBtn(2).click();const tr=g('tp').querySelector('.trow');tr.click();R.trendRowPop=g('pop').innerHTML===R.popups[cardName(tr)].html;g('px').click();tabBtn(1).click();
+/* 급상승순 목록 첫 행 클릭도 같은 팝업 */
+g('sorts').querySelector('button[data-k="hot"]').click();const tr=g('all').querySelector('.lrow');tr.click();R.trendRowPop=g('pop').innerHTML===R.popups[cardName(tr)].html;g('px').click();g('sorts').querySelector('button[data-k="fl"]').click();
 
 /* 좌석 찾기 시트 */
 g('my').click();
