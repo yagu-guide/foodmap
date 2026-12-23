@@ -39,7 +39,7 @@ if(hotBtn()){hotBtn().click();R.trend.rows=[...g('all').querySelectorAll('.lrow'
 
 /* 검색 */
 /* 복합 표기(BBQ, 명랑핫도그 · 피자/스테프핫도그 · BBQ, 브뤼셀프라이)와 별칭(PIZZA, 브리쉘) 포함 */
-const Q=['치킨','떡볶이',' 떡볶이 ','BBQ','bbq','명랑핫도그','스테프핫도그','피자','PIZZA','pizza','브뤼셀프라이','브리쉘','매머드','아메리카노','크림새우','핫도그','PHILLY','philly','만두','zzz없는검색어',''];
+const Q=['치킨','떡볶이',' 떡볶이 ','BBQ','bbq','명랑핫도그','스테프핫도그','피자','PIZZA','pizza','브뤼셀프라이','브리쉘','매머드','아메리카노','크림새우','핫도그','PHILLY','philly','만두','크림 새우','3층 치킨','2층 1루 치킨','4F','쥐포','망고요거트','반반새우','6,000원','5000','원정 출입문','우측','zzz없는검색어',''];
 R.search={};
 Q.forEach(q=>{g('q').value=q;g('q').dispatchEvent(new Event('input',{bubbles:true}));R.search[JSON.stringify(q)]={sres:g('sres').innerHTML,hit:hitZ()}});
 g('q').value='치킨';g('q').dispatchEvent(new Event('input',{bubbles:true}));g('clr').click();

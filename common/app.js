@@ -139,11 +139,26 @@ h+=`<h4>${g.title}</h4>`+grid(it.map(([s,z])=>card(s,ZN[z])))});
 el.innerHTML=h}
 
 /* 검색 */
-const norm=v=>v.trim().toLowerCase().replace(/'/g,'’');
-const hay=s=>norm([s.n,s.t,...s.m.filter(x=>x[0]!=='#').map(x=>x.replace(/^!/,'').replace(/\|/g,' '))].join(' '));
-function search(){const q=norm($('q').value);hitSet=new Set();
-if(!q){$('sres').innerHTML='';paintMap();return}
-const r=S.filter(s=>hay(s).includes(q));r.forEach(s=>s.l.forEach(l=>hitSet.add(l.split(':')[0])));
+/* 검색 — 띄어쓰기 무시 · 여러 단어는 모두 일치(AND) · 가격(6,000원·각 3,000원)은 매칭에서 제외.
+   어디서 일치했는지로 지도 강조 구역을 정한다:
+   매장 이름·종류 → 매장의 모든 구역 / 구역 이름(2F↔2층 별칭 포함)·위치 메모 → 그 구역 /
+   메뉴 → 그 메뉴가 들어 있는 소제목의 구역(소제목이 구역 이름이 아니거나 없으면 매장의 모든 구역 = 기존 동작).
+   단어마다 구한 구역을 겹쳐(교집합) 남는 구역만 강조하고, 하나도 안 남으면 그 매장은 결과에서 뺀다 */
+const norm=v=>String(v).toLowerCase().replace(/'/g,'’').replace(/\s+/g,'');
+const noPrice=t=>String(t).replace(/(각\s*)?\d[\d,]*\s*원/g,' ');
+const zText=z=>{const n=ZN[z]||'',o=PARK.zones[z]||{};return [n,o.short||'',n.replace(/(\d)F/g,'$1층'),n.replace(/(\d)층/g,'$1F')]};
+const jn=a=>a.map(norm).join('|');/* 칸 사이에 | 를 넣어 서로 다른 칸이 붙어 생기는 가짜 일치를 막는다 */
+function sIndex(s){if(s._ix)return s._ix;const all=[...new Set(s.l.map(zid))];let cur=all;const items=[];
+s.m.forEach(x=>{if(x[0]==='#'){const z=all.find(z=>ZN[z]===x.slice(1));cur=z?[z]:all;return}
+const[a,b='',em='',al='']=x.replace(/^!/,'').split('|');items.push([jn([a,noPrice(b),em,al]),cur])});
+return s._ix={top:jn([s.n,s.t]),loc:s.l.map(l=>[jn([...zText(zid(l)),l.split(':')[1]||'']),zid(l)]),items,all}}
+function sMatch(s,words){const ix=sIndex(s);let zs=null;
+for(const w of words){let z;if(ix.top.includes(w))z=ix.all;else{const set=new Set();ix.loc.forEach(([t,zz])=>{if(t.includes(w))set.add(zz)});ix.items.forEach(([t,c])=>{if(t.includes(w))c.forEach(zz=>set.add(zz))});z=[...set]}
+zs=zs?zs.filter(x=>z.includes(x)):z;if(!zs.length)return null}
+return zs}
+function search(){const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);hitSet=new Set();
+if(!words.length){$('sres').innerHTML='';paintMap();return}
+const r=[];S.forEach(s=>{const z=sMatch(s,words);if(z){r.push(s);z.forEach(x=>hitSet.add(x))}});
 $('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):'<div class="empty">일치하는 매장이 없어요.</div>');paintMap()}
 $('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focus()};
 

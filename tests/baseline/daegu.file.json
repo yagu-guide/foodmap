@@ -315,8 +315,10 @@
    ]
   },
   "\"스윗\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
-   "hit": []
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-id=\"beer-booth\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"blue-moon\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div></div>",
+   "hit": [
+    "sw"
+   ]
   },
   "\"만두\"": {
    "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><div class=\"card\" data-id=\"bukchon-mandu\"><div class=\"em\">🥟</div><div class=\"nm\">북촌손만두</div><div class=\"kd\">만두</div><div class=\"ft\">2F 푸드 외 1곳</div></div><div class=\"card\" data-id=\"honam-muchimhoe\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div><div class=\"card\" data-id=\"jang-leaf-mandu\"><div class=\"em\">🥟</div><div class=\"nm\">장여사나뭇잎만두·<wbr>서문빙수</div><div class=\"kd\">만두</div><div class=\"ft\">3F 3루</div></div></div>",
@@ -361,6 +363,54 @@
     "e2",
     "sw"
    ]
+  },
+  "\"막창 타코\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-id=\"house-of-lions\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div></div>",
+   "hit": [
+    "e1"
+   ]
+  },
+  "\"5층\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (8)</h4><div class=\"cg\"><div class=\"card\" data-id=\"cu\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"beer-booth\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"monnani-tteokbokki\"><div class=\"em\">🍢</div><div class=\"nm\">서문시장 몬나니떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-id=\"yoajung\"><div class=\"em\">🍨</div><div class=\"nm\">요아정</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 1루</div></div><div class=\"card\" data-id=\"bobae-banjeom\"><div class=\"em\">🥢</div><div class=\"nm\">보배반점</div><div class=\"kd\">중식</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-id=\"sulbing\"><div class=\"em\">🍧</div><div class=\"nm\">설빙</div><div class=\"kd\">디저트</div><div class=\"ft\">5F SKY 중앙</div></div><div class=\"card\" data-id=\"station\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div><div class=\"card\" data-id=\"jackson-fried-chicken\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">5F SKY 3루</div></div></div>",
+   "hit": [
+    "s1",
+    "s3",
+    "sc"
+   ]
+  },
+  "\"SKY 3루\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (4)</h4><div class=\"cg\"><div class=\"card\" data-id=\"cu\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"beer-booth\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"station\"><div class=\"em\">🍤</div><div class=\"nm\">STATION</div><div class=\"kd\">튀김</div><div class=\"ft\">5F SKY 3루</div></div><div class=\"card\" data-id=\"jackson-fried-chicken\"><div class=\"em\">🍗</div><div class=\"nm\">잭슨후라이드치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">5F SKY 3루</div></div></div>",
+   "hit": [
+    "s3"
+   ]
+  },
+  "\"스윗박스 맥주\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-id=\"beer-booth\"><div class=\"em\">🍺</div><div class=\"nm\">맥주부스</div><div class=\"kd\">주류</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"blue-moon\"><div class=\"em\">🍻</div><div class=\"nm\">블루문</div><div class=\"kd\">주류</div><div class=\"ft\">4F 스윗박스</div></div></div>",
+   "hit": [
+    "sw"
+   ]
+  },
+  "\"6,000원\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
+  },
+  "\"원\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-id=\"house-of-lions\"><div class=\"em\">🦁</div><div class=\"nm\">하우스 오브 라이온즈</div><div class=\"kd\">팬펍</div><div class=\"ft\">1F 외부(외야)</div></div><div class=\"card\" data-id=\"honam-muchimhoe\"><div class=\"em\">🐙</div><div class=\"nm\">호남원조식당 무침회</div><div class=\"kd\">한식</div><div class=\"ft\">3F 1루</div></div></div>",
+   "hit": [
+    "b1",
+    "e1"
+   ]
+  },
+  "\"외야 측\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-id=\"cu\"><div class=\"em\">🏪</div><div class=\"nm\">CU</div><div class=\"kd\">편의점</div><div class=\"ft\">총 5곳</div></div><div class=\"card\" data-id=\"manjaene\"><div class=\"em\">🥓</div><div class=\"nm\">만재네</div><div class=\"kd\">고기</div><div class=\"ft\">2F 외야</div></div></div>",
+   "hit": [
+    "o",
+    "s3"
+   ]
+  },
+  "\"바닐라 라떼\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
   },
   "\"zzz없는검색어\"": {
    "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",

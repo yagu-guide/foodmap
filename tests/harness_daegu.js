@@ -37,7 +37,7 @@ R.trend={hotButton:!!hotBtn(),rows:[],note:''};
 if(hotBtn()){hotBtn().click();R.trend.rows=[...g('all').querySelectorAll('.lrow')].slice(0,10).map(cardName);R.trend.note=(g('all').querySelector('.tnote')||{}).innerHTML||'';g('sorts').querySelector('button[data-k="fl"]').click()}
 
 /* 검색 */
-const Q=['막창','막창타코','치킨','떡볶이',' 떡볶이 ','빙수','피자','맥주','CU','cu','STATION','station','라온\'s','라온’s','스윗','만두','핫도그','커피','디저트','블루','zzz없는검색어',''];
+const Q=['막창','막창타코','치킨','떡볶이',' 떡볶이 ','빙수','피자','맥주','CU','cu','STATION','station','라온\'s','라온’s','스윗','만두','핫도그','커피','디저트','블루','막창 타코','5층','SKY 3루','스윗박스 맥주','6,000원','원','외야 측','바닐라 라떼','zzz없는검색어',''];
 R.search={};
 Q.forEach(q=>{g('q').value=q;g('q').dispatchEvent(new Event('input',{bubbles:true}));R.search[JSON.stringify(q)]={sres:g('sres').innerHTML,hit:hitZ()}});
 g('q').value='막창';g('q').dispatchEvent(new Event('input',{bubbles:true}));g('clr').click();

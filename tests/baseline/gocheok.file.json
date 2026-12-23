@@ -253,8 +253,71 @@
    "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><div class=\"card\" data-id=\"jadam-chicken\"><div class=\"em\">🐔</div><div class=\"nm\">자담치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"myungrang-hotdog\"><div class=\"em\">🌭</div><div class=\"nm\">명랑핫도그</div><div class=\"kd\">핫도그</div><div class=\"ft\">2F 1루</div></div><div class=\"card\" data-id=\"pyeonmilmil\"><div class=\"em\">🥟</div><div class=\"nm\">편밀밀</div><div class=\"kd\">만두</div><div class=\"ft\">2F 1루</div></div></div>",
    "hit": [
     "2F_1B",
-    "2F_3B",
+    "4F"
+   ]
+  },
+  "\"크림 새우\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-id=\"shrimp-chef\"><div class=\"em\">🍤</div><div class=\"nm\">쉬림프쉐프</div><div class=\"kd\">새우</div><div class=\"ft\">2F 1루 외 1곳</div></div></div>",
+   "hit": [
+    "2F_1B",
+    "4F_OUT"
+   ]
+  },
+  "\"3층 치킨\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><div class=\"card\" data-id=\"ttangttang-chicken\"><div class=\"em\">🍗</div><div class=\"nm\">땅땅치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"bhc\"><div class=\"em\">🐓</div><div class=\"nm\">BHC</div><div class=\"kd\">치킨</div><div class=\"ft\">2F 1루 외 1곳</div></div><div class=\"card\" data-id=\"bbq-myungrang\"><div class=\"em\">🐔</div><div class=\"nm\">BBQ, 명랑핫도그</div><div class=\"kd\">치킨</div><div class=\"ft\">3층 외야</div></div></div>",
+   "hit": [
+    "3F"
+   ]
+  },
+  "\"2층 1루 치킨\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-id=\"ttangttang-chicken\"><div class=\"em\">🍗</div><div class=\"nm\">땅땅치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"bhc\"><div class=\"em\">🐓</div><div class=\"nm\">BHC</div><div class=\"kd\">치킨</div><div class=\"ft\">2F 1루 외 1곳</div></div></div>",
+   "hit": [
+    "2F_1B"
+   ]
+  },
+  "\"4F\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (9)</h4><div class=\"cg\"><div class=\"card\" data-id=\"mexicana\"><div class=\"em\">🥡</div><div class=\"nm\">멕시카나강정</div><div class=\"kd\">닭강정</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"jadam-chicken\"><div class=\"em\">🐔</div><div class=\"nm\">자담치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"bk-burger\"><div class=\"em\">🍔</div><div class=\"nm\">BK버거</div><div class=\"kd\">버거</div><div class=\"ft\">2F 1루 외 1곳</div></div><div class=\"card\" data-id=\"shrimp-chef\"><div class=\"em\">🍤</div><div class=\"nm\">쉬림프쉐프</div><div class=\"kd\">새우</div><div class=\"ft\">2F 1루 외 1곳</div></div><div class=\"card\" data-id=\"kachumama\"><div class=\"em\">🍱</div><div class=\"nm\">카츄마마</div><div class=\"kd\">식사</div><div class=\"ft\">4F</div></div><div class=\"card\" data-id=\"uirak\"><div class=\"em\">🌶️</div><div class=\"nm\">우이락</div><div class=\"kd\">튀김</div><div class=\"ft\">4F</div></div><div class=\"card\" data-id=\"bbq-brussels\"><div class=\"em\">🍗</div><div class=\"nm\">BBQ, 브뤼셀프라이</div><div class=\"kd\">치킨</div><div class=\"ft\">4F</div></div><div class=\"card\" data-id=\"hero-tteokbokki\"><div class=\"em\">🥘</div><div class=\"nm\">히어로떡볶이</div><div class=\"kd\">분식</div><div class=\"ft\">4F</div></div><div class=\"card\" data-id=\"tomntoms\"><div class=\"em\">☕</div><div class=\"nm\">탐앤탐스</div><div class=\"kd\">카페</div><div class=\"ft\">4F</div></div></div>",
+   "hit": [
     "4F",
+    "4F_OUT"
+   ]
+  },
+  "\"쥐포\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-id=\"olddeok\"><div class=\"em\">🍲</div><div class=\"nm\">올떡</div><div class=\"kd\">분식</div><div class=\"ft\">총 3곳</div></div></div>",
+   "hit": [
+    "3F"
+   ]
+  },
+  "\"망고요거트\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><div class=\"card\" data-id=\"jadam-chicken\"><div class=\"em\">🐔</div><div class=\"nm\">자담치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"bk-burger\"><div class=\"em\">🍔</div><div class=\"nm\">BK버거</div><div class=\"kd\">버거</div><div class=\"ft\">2F 1루 외 1곳</div></div></div>",
+   "hit": [
+    "4F",
+    "4F_OUT"
+   ]
+  },
+  "\"반반새우\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><div class=\"card\" data-id=\"shrimp-chef\"><div class=\"em\">🍤</div><div class=\"nm\">쉬림프쉐프</div><div class=\"kd\">새우</div><div class=\"ft\">2F 1루 외 1곳</div></div></div>",
+   "hit": [
+    "2F_1B",
+    "4F_OUT"
+   ]
+  },
+  "\"6,000원\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
+  },
+  "\"5000\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
+  },
+  "\"원정 출입문\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "hit": []
+  },
+  "\"우측\"": {
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (5)</h4><div class=\"cg\"><div class=\"card\" data-id=\"mexicana\"><div class=\"em\">🥡</div><div class=\"nm\">멕시카나강정</div><div class=\"kd\">닭강정</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"jadam-chicken\"><div class=\"em\">🐔</div><div class=\"nm\">자담치킨</div><div class=\"kd\">치킨</div><div class=\"ft\">총 3곳</div></div><div class=\"card\" data-id=\"street-churros\"><div class=\"em\">🥨</div><div class=\"nm\">스트릿츄러스</div><div class=\"kd\">간식</div><div class=\"ft\">2F 3루 외 1곳</div></div><div class=\"card\" data-id=\"bhc\"><div class=\"em\">🐓</div><div class=\"nm\">BHC</div><div class=\"kd\">치킨</div><div class=\"ft\">2F 1루 외 1곳</div></div><div class=\"card\" data-id=\"bbq-myungrang\"><div class=\"em\">🐔</div><div class=\"nm\">BBQ, 명랑핫도그</div><div class=\"kd\">치킨</div><div class=\"ft\">3층 외야</div></div></div>",
+   "hit": [
+    "3F",
     "4F_OUT"
    ]
   },
