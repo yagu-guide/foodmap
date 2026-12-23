@@ -1,117 +1,243 @@
 #!/usr/bin/env python3
 """대구 삼성라이온즈파크 지도 도형 생성기 → daegu/data.js 의 PARK.map 값을 출력한다.
 
-참고 도면: assets/daegu-seating.svg (구단 좌석배치도). 좌석 번호·세부 글자는 쓰지 않고 방향과 비율만 따른다.
-  · 홈은 오른쪽 아래, 1루 파울 라인은 경기장 오른쪽 변, 3루 파울 라인은 아래 변, 외야는 위·왼쪽(중견수 방향 왼쪽 위).
-  · 1루 쪽·3루 쪽 내야석은 외야석보다 훨씬 두껍다(도면 비율 약 3:1).
+먹거리 지도용 단순화 배치(좌우 대칭): 홈은 아래 가운데(중심축 x=300), 중견수 방향은 위, 1루 오른쪽 · 3루 왼쪽.
+모든 구역은 단순 사다리꼴(볼록 사각형)이고 이웃 구역·링 사이는 6 띄운다.
 
-구조: 경기장 둘레를 감싸는 팔각 링 3겹. 같은 링 안의 구역은 시계 방향으로 이어지고, 링·구역 사이는 6 띄운다.
-  3F 링(경기장 바로 바깥): o 2F 외야(위·왼쪽·왼쪽 위 모서리) → g 3F 잔디·캠핑(오른쪽 위 모서리) → b1 3F 1루(오른쪽)
-                         → c 3F 중앙(홈 뒤 모서리) → b3 3F 3루(아래) → f 2F 푸드스트리트(왼쪽 아래 모서리)
-      ※ o·f 는 2층이지만 도면에서 같은 둘레에 있어 이 링에 둔다.
-  4F 링: sw 4F 스윗박스(오른쪽 → 홈 뒤 → 아래 → 왼쪽 아래)
-  5F 링: s1 5F SKY 1루(오른쪽) → sc 5F SKY 중앙(홈 뒤 모서리) → s3 5F SKY 3루(아래 → 왼쪽 아래)
-  외부 탭: 외곽 쉘 변에 바로 붙인 모듈 — e1 위 변(Gate 2 쪽) · e2 홈 뒤 대각선 변 · e3 아래 변(Gate 21 쪽)
-구역 모양은 아래 좌표(이동 전)로 정하고, 마지막에 DX 만큼 오른쪽으로 옮긴다.
+  3F 링(경기장 바로 바깥, 육각 링을 6조각):
+     위 o 2F 외야 · 오른쪽 g 3F 잔디·캠핑 · 오른쪽 아래 대각선 b1 3F 1루 · 아래 c 3F 중앙(홈 뒤)
+     왼쪽 아래 대각선 b3 3F 3루 · 왼쪽 f 2F 푸드스트리트(3루 내야 ↔ 외야 연결)
+  4F: sw 4F 스윗박스 — 홈 뒤 3F 중앙 바로 아래 곧은 띠 하나
+  5F SKY 링(아래쪽 세 변): s3 5F SKY 3루 · sc 5F SKY 중앙 · s1 5F SKY 1루
+  외부 탭(외곽 쉘 변에 바로 붙임, 확대 버튼이 있는 오른쪽 위는 피함):
+     e1 1F 외부(외야) 왼쪽 변 · e3 1F 외부(3루) 왼쪽 아래 대각선 변 · e2 2F 외부(중앙) 아래 변
+조각 사이 경계는 링 안쪽 모서리와 바깥쪽 모서리를 잇는 선이고, 양쪽 조각을 그 선에서 3씩 물려 6을 띄운다.
 
-  python3 tools/daegu_map.py                 # data.js 에 붙여 넣을 값 출력
+  python3 tools/daegu_map.py      # data.js 에 붙여 넣을 값 출력(검사 결과는 stderr)
 """
 import math, os, subprocess, sys
 
-DX = 16
-VIEW = (650, 560)
-S2 = math.sqrt(2)
+VIEW = (600, 600)
+CX = 300
+R2 = math.sqrt(2)
+GAP = 6
 
-# 경기장(필드): 위 85.5 · 오른쪽 351.7 · 아래 321.6 · 왼쪽 114.6, 왼쪽 위 모서리 깎임, 홈 뒤 둥근 부분
-FIELD = [(174.4, 85.5), (351.7, 85.5), (351.7, 310.1), (356.4, 313.2), (358.5, 318.4), (357.4, 324.2), (353.3, 327.8),
-         (347, 328.8), (341.8, 325.7), (339.8, 321.6), (114.6, 321.6), (114.6, 145.8)]
-HOME, BASE = (347, 316.9), 60.8
+# 경기장: 아래 가운데 홈, 위·옆 외야. 파울 라인(홈에서 45°)과 나란한 대각선 변, 외야 모서리는 깎음
+HOME, BASE = (CX, 400), 70
+FIELD = [(283, 418), (317, 418), (450, 285), (450, 190), (390, 130), (210, 130), (150, 190), (150, 285)]
 
-# 3F 링: 안쪽 변(위 77.5 · 왼쪽 106.6 은 경기장에서 8, 오른쪽 363.7 · 아래 333.6 은 홈 뒤 둥근 부분을 피해 12)
-#        바깥 변(위 45 · 왼쪽 70 → 외야석 두께 약 33~37, 오른쪽 460 · 아래 430 → 내야석 두께 약 96)
-#        모서리: 왼쪽 위 바깥 x+y=197 · 안쪽 x+y=249.1, 오른쪽 위 바깥 x−y=325, 홈 뒤 바깥 x+y=810, 왼쪽 아래 바깥 y−x=280
-IT, IL, IR, IB = 77.5, 106.6, 363.7, 333.6
-OT, OL, OR, OB = 45, 70, 460, 430
-ZONES = [
-    ('o',  [(152, OT), (336, OT), (336, IT), (171.6, IT), (IL, 142.5), (IL, 300), (OL, 300), (OL, 127)],
-     [(250, 66, '2F 외야')], None, None),
-    ('g',  [(342, OT), (370, OT), (OR, 135), (OR, 170), (IR, 170), (IR, IT), (342, IT)],
-     [(392, 116, '3F 잔디·캠핑')], None, None),
-    ('b1', [(IR, 176), (OR, 176), (OR, 300), (IR, 300)], [(412, 242, '3F 1루')], None, None),
-    ('c',  [(IR, 306), (OR, 306), (OR, 350), (380, OB), (300, OB), (300, IB), (IR, IB)], [(372, 390, '3F 중앙')], None, None),
-    ('b3', [(156, IB), (294, IB), (294, OB), (156, OB)], [(225, 386, '3F 3루')], None, None),
-    ('f',  [(OL, 306), (IL, 306), (IL, IB), (150, IB), (150, OB), (OL, 350)],
-     [(122, 366, '2F 푸드'), (122, 379, '스트리트')], None, {'fs': 10}),
-    # 4F 링: 오른쪽 466~486 · 아래 436~456 · 홈 뒤 x+y 818.5~846.8 · 왼쪽 아래 y−x 288.5~316.8, 끝은 x+y=400 으로 자름
-    ('sw', [(466, 290), (486, 290), (486, 360.8), (390.8, 456), (139.2, 456), (41.6, 358.4), (55.8, 344.3),
-            (147.5, 436), (382.5, 436), (466, 352.5)], [(270, 450, '4F 스윗박스')], None, {'fs': 10}),
-    # 5F 링: 오른쪽 492~540 · 아래 462~510 · 홈 뒤 x+y 855.3~923.2 · 왼쪽 아래 y−x 325.3~393.2, 끝은 x+y=400
-    ('s1', [(492, 165), (540, 165), (540, 360), (492, 360)], [(516, 262, '5F SKY'), (516, 276, '1루')], None, None),
-    ('sc', [(489.3, 366), (540, 366), (540, 383.2), (420, 503.2), (420, 435.3)], [], (472, 418, '5F SKY 중앙'), None),
-    ('s3', [(414, 462), (414, 510), (116.8, 510), (3.4, 396.6), (37.4, 362.7), (136.7, 462)],
-     [(268, 490, '5F SKY 3루')], None, None),
-]
-# 외곽 쉘: 모든 구역 바깥 변에서 8 바깥
-SHELL = [(148.7, 37), (373.3, 37), (468, 131.7), (468, 157), (548, 157), (548, 386.5), (416.5, 518), (113.5, 518),
-         (-7.9, 396.6), (62, 326.7), (62, 123.7)]
-
-# 외부 탭: 쉘 변에 바로 붙인 모듈(바깥 모서리만 살짝 깎음). 두께 30
-def tab_on_chamfer(mid, half=52, t=30, k=4):
-    """홈 뒤 대각선 변(바깥 방향 (1,1)/√2)에 붙인 탭."""
-    ux, uy = 1 / S2, -1 / S2; nx, ny = 1 / S2, 1 / S2
-    p = lambda a, b: (mid[0] + ux * a + nx * b, mid[1] + uy * a + ny * b)
-    return [p(-half, 0), p(-half, t - k), p(-half + k, t), p(half - k, t), p(half, t - k), p(half, 0)]
+# 변(바깥 법선 n, 링마다 n·p 값). 위·오른쪽·오른쪽아래·아래·왼쪽아래·왼쪽(시계 방향)
+N = {'T': (0, -1), 'R': (1, 0), 'BR': (1 / R2, 1 / R2), 'B': (0, 1), 'BL': (-1 / R2, 1 / R2), 'L': (-1, 0)}
+# 경기장 육각형(모서리 깎기 전) 각 변의 n·p
+F = {'T': -130, 'R': 450, 'BR': 735 / R2, 'B': 418, 'BL': 135 / R2, 'L': -150}
+# 3F 링: 경기장에서 8 띄우고, 외야(위·옆) 두께 34 · 내야(대각선) 70 · 홈 뒤 50
+IN3 = {k: v + 8 for k, v in F.items()}
+TH3 = {'T': 34, 'R': 34, 'BR': 70, 'B': 50, 'BL': 70, 'L': 34}
+OUT3 = {k: IN3[k] + TH3[k] for k in IN3}
+ORDER3 = [('T', 'o'), ('R', 'g'), ('BR', 'b1'), ('B', 'c'), ('BL', 'b3'), ('L', 'f')]
+# 4F 스윗박스: 3F 중앙 아래 띠(두께 22), 양 끝은 3F 대각선 바깥 변의 연장선
+SW_IN, SW_OUT = OUT3['B'] + GAP, OUT3['B'] + GAP + 22
+# 5F SKY: 아래쪽 세 변. 대각선은 3F 바로 바깥, 아래는 4F 바로 바깥. 두께 48 · 40
+IN5 = {'BL': OUT3['BL'] + GAP, 'B': SW_OUT + GAP, 'BR': OUT3['BR'] + GAP}
+OUT5 = {'BL': IN5['BL'] + 48, 'B': IN5['B'] + 40, 'BR': IN5['BR'] + 48}
+ORDER5 = [('BL', 's3'), ('B', 'sc'), ('BR', 's1')]
 
 
-E2_MID = (482.25, 452.25)                      # 쉘 홈 뒤 변 x+y=934.5 의 가운데
-BADGES = [
-    ('e1', 'p', [(160, 37), (160, 11), (164, 7), (266, 7), (270, 11), (270, 37)], [(215, 26, '1F 외부(외야)')], None),
-    ('e3', 'p', [(150, 518), (150, 544), (154, 548), (250, 548), (254, 544), (254, 518)], [(202, 537, '1F 외부(3루)')], None),
-    ('e2', 'gr', tab_on_chamfer(E2_MID), [], (E2_MID[0] + 15 / S2, E2_MID[1] + 15 / S2, '2F 외부(중앙)')),
-]
-GATES = [(8, 28, 'Gate 2 외야', None), (556, 292, '◀ Gate 1 1루', None), (330, 540, '▲ Gate 21 3루', 'text-anchor:middle')]
+def line(k, v):
+    return (*N[k], v)                      # a x + b y = c
 
 
-def n(v):
+def inter(l1, l2):
+    a1, b1, c1 = l1; a2, b2, c2 = l2; d = a1 * b2 - a2 * b1
+    return ((c1 * b2 - c2 * b1) / d, (a1 * c2 - a2 * c1) / d)
+
+
+def through(p, q):
+    a, b = q[1] - p[1], p[0] - q[0]; L = math.hypot(a, b)
+    return (a / L, b / L, (a * p[0] + b * p[1]) / L)
+
+
+def shift_toward(l, pt, d):
+    """선 l 을 점 pt 쪽으로 d 만큼 평행 이동."""
+    a, b, c = l; s = 1 if a * pt[0] + b * pt[1] > c else -1
+    return (a, b, c + s * d)
+
+
+def ring(order, IN, OUT, end_cuts=None):
+    """변 순서대로 사다리꼴 조각을 만든다. end_cuts: 열린 링의 처음·끝 경계선."""
+    keys = [k for k, _ in order]; cuts = {}
+    closed = end_cuts is None
+    for i in range(len(keys) if closed else len(keys) - 1):
+        a, b = keys[i], keys[(i + 1) % len(keys)]
+        cuts[(a, b)] = through(inter(line(a, IN[a]), line(b, IN[b])), inter(line(a, OUT[a]), line(b, OUT[b])))
+    out = {}
+    for i, (k, zid) in enumerate(order):
+        li, lo = line(k, IN[k]), line(k, OUT[k])
+        prev = cuts[(keys[i - 1], k)] if (closed or i > 0) else end_cuts[0]
+        nxt = cuts[(k, keys[(i + 1) % len(keys)])] if (closed or i < len(keys) - 1) else end_cuts[1]
+        # 조각 안쪽 기준점: 두 경계선과 안쪽 변의 교점 가운데쯤
+        mid_in = [(x + y) / 2 for x, y in zip(inter(li, prev), inter(li, nxt))]
+        mid = [(m + o) / 2 for m, o in zip(mid_in, [(x + y) / 2 for x, y in zip(inter(lo, prev), inter(lo, nxt))])]
+        p2, n2 = shift_toward(prev, mid, GAP / 2), shift_toward(nxt, mid, GAP / 2)
+        out[zid] = [inter(lo, p2), inter(lo, n2), inter(li, n2), inter(li, p2)]
+    return out, cuts
+
+
+def build():
+    Z3, cut3 = ring(ORDER3, IN3, OUT3)
+    # 5F SKY 양 끝: 3F 링의 (오른쪽|오른쪽아래) · (왼쪽아래|왼쪽) 경계선 연장
+    Z5, _ = ring(ORDER5, IN5, OUT5, end_cuts=(cut3[('BL', 'L')], cut3[('R', 'BR')]))
+    # 4F 스윗박스: 아래 띠, 양 끝은 3F 대각선 바깥 변(5F SKY 와 6 간격)
+    l_in, l_out = line('B', SW_IN), line('B', SW_OUT)
+    bl, br = line('BL', OUT3['BL']), line('BR', OUT3['BR'])
+    sw = [inter(l_in, bl), inter(l_in, br), inter(l_out, br), inter(l_out, bl)]
+    zones = {**Z3, **Z5, 'sw': sw}
+    return zones, cut3
+
+
+def shell_of(cut3):
+    """외곽 쉘(시계 방향): 3F 위·오른쪽·왼쪽 바깥 변 + 5F SKY 세 바깥 변을 잇고, 사이는 3F 링 경계선 연장."""
+    T, R, L = line('T', OUT3['T']), line('R', OUT3['R']), line('L', OUT3['L'])
+    BR, B, BL = line('BR', OUT5['BR']), line('B', OUT5['B']), line('BL', OUT5['BL'])
+    cRB, cBL = cut3[('R', 'BR')], cut3[('BL', 'L')]
+    return [inter(T, L), inter(T, R), inter(R, cRB), inter(BR, cRB), inter(BR, B), inter(B, BL), inter(BL, cBL), inter(L, cBL)]
+
+
+def offset_poly(P, d):
+    """시계 방향(화면 좌표) 다각형의 각 변을 바깥으로 d 띄운 다각형. 진행 방향 (ux,uy) 의 바깥 법선 = (uy, −ux)."""
+    n = len(P); lines = []
+    for i in range(n):
+        p, q = P[i], P[(i + 1) % n]
+        ux, uy = q[0] - p[0], q[1] - p[1]; L = math.hypot(ux, uy); nx, ny = uy / L, -ux / L
+        lines.append((nx, ny, nx * p[0] + ny * p[1] + d))
+    return [inter(lines[i - 1], lines[i]) for i in range(n)]
+
+
+def tab(p, q, t, half, th=30, k=4):
+    """쉘 변 p→q 위 비율 t 지점에 바깥으로 붙인 탭(두께 th, 바깥 모서리만 k 깎음)."""
+    ux, uy = q[0] - p[0], q[1] - p[1]; L = math.hypot(ux, uy); ux, uy = ux / L, uy / L
+    m = (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    nx, ny = uy, -ux                       # 시계 방향 다각형에서 진행 방향 왼쪽(화면) = 바깥
+    P = lambda a, b: (m[0] + ux * a + nx * b, m[1] + uy * a + ny * b)
+    poly = [P(-half, 0), P(-half, th - k), P(-half + k, th), P(half - k, th), P(half, th - k), P(half, 0)]
+    ang = math.degrees(math.atan2(uy, ux))
+    if ang >= 90: ang -= 180            # 세로 글자는 다른 구역처럼 아래→위(-90)로 읽히게
+    if ang < -90: ang += 180
+    return poly, P(0, th / 2), round(ang)
+
+
+def n1(v):
     return f'{round(v, 1):g}'
 
 
 def pts(P):
-    return ' '.join(f'{n(x + DX)},{n(y)}' for x, y in P)
+    return ' '.join(f'{n1(x)},{n1(y)}' for x, y in P)
 
 
-def labels(L):
-    return '[' + ','.join(f"[{n(x + DX)},{n(y)},'{t}']" for x, y, t in L) + ']'
+def centroid(P):
+    return (sum(x for x, _ in P) / len(P), sum(y for _, y in P) / len(P))
 
 
-def entry(zid, cls, poly, lab, rot, opt):
-    rr = f"[{n(rot[0] + DX)},{n(rot[1])},'{rot[2]}']" if rot else None
-    o = '{' + ','.join(f'{k}:{v}' for k, v in opt.items()) + '}' if opt else None
-    tail = (f',{rr or "null"}' if rr or o else '') + (f',{o}' if o else '')
-    return f"['{zid}','{cls}','{pts(poly)}',{labels(lab)}{tail}]"
+def convex(P):
+    s = None
+    for i in range(len(P)):
+        a, b, c = P[i - 1], P[i], P[(i + 1) % len(P)]
+        cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+        if abs(cr) < 1e-6: continue
+        if s is None: s = cr > 0
+        elif (cr > 0) != s: return False
+    return True
+
+
+def seg_dist(p, a, b):
+    ax, ay = b[0] - a[0], b[1] - a[1]; t = max(0, min(1, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / (ax * ax + ay * ay)))
+    return math.hypot(p[0] - a[0] - ax * t, p[1] - a[1] - ay * t)
+
+
+def poly_gap(P, Q):
+    """두 볼록 다각형이 겹치지 않을 때 최소 거리(꼭짓점↔변). 겹치면 0."""
+    def inside(p, R):
+        s = None
+        for i in range(len(R)):
+            a, b = R[i], R[(i + 1) % len(R)]
+            cr = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+            if s is None: s = cr > 0
+            elif (cr > 0) != s: return False
+        return True
+    if any(inside(p, Q) for p in P) or any(inside(q, P) for q in Q): return 0
+    return min(min(seg_dist(p, Q[i], Q[(i + 1) % len(Q)]) for i in range(len(Q)) for p in P),
+               min(seg_dist(q, P[i], P[(i + 1) % len(P)]) for i in range(len(P)) for q in Q))
+
+
+# 구역 글자: (가로 글자 줄, 회전 글자(각도), 글자 크기)
+LABEL = {'o': ('2F 외야', None), 'g': ('3F 잔디·캠핑', -90), 'b1': ('3F 1루', None), 'c': ('3F 중앙', None),
+         'b3': ('3F 3루', None), 'f': ('2F 푸드스트리트', -90), 'sw': ('4F 스윗박스', None),
+         's1': ('5F SKY 1루', -45), 'sc': ('5F SKY 중앙', None), 's3': ('5F SKY 3루', 45)}
+FS = {'sw': 10}
+ZONE_ORDER = ['o', 'g', 'b1', 'b3', 'f', 'sw', 's1', 'c', 'sc', 's3']   # data.js 기존 순서(칩 순서는 PARK.zones 가 정함)
 
 
 def main():
-    field = pts(FIELD); home = (HOME[0] + DX, HOME[1])
+    zones, cut3 = build()
+    sh = offset_poly(shell_of(cut3), 8)
+    # 외부 탭 위치: 쉘의 왼쪽 변(위→아래 순서상 마지막 변) · 왼쪽 아래 대각선 변 · 아래 변
+    E = len(sh)
+    edges = [(sh[i], sh[(i + 1) % E]) for i in range(E)]
+    def edge_with(nx, ny):
+        def score(e):
+            (p, q) = e; ux, uy = q[0] - p[0], q[1] - p[1]; L = math.hypot(ux, uy)
+            return -((uy / L) * nx + (-ux / L) * ny) + (0 if L > 60 else 9)
+        return min(edges, key=score)
+    e1, e1c, e1a = tab(*edge_with(-1, 0), 0.42, 58)
+    e3, e3c, e3a = tab(*edge_with(-1 / R2, 1 / R2), 0.5, 50)
+    e2, e2c, e2a = tab(*edge_with(0, 1), 0.5, 52)
+
+    # 검사: 모든 구역 볼록 · 서로 6 이상 떨어짐 · 홈 마커(반지름 13)가 경기장 안
+    allz = {**zones, 'e1': e1, 'e3': e3, 'e2': e2}
+    bad = [z for z, P in allz.items() if not convex(P)]
+    gaps = sorted((poly_gap(allz[a], allz[b]), a, b) for i, a in enumerate(allz) for b in list(allz)[i + 1:])
+    print('볼록 아님:', bad or '없음', file=sys.stderr)
+    print('가장 가까운 구역 쌍:', [(round(d, 1), a, b) for d, a, b in gaps[:4]], file=sys.stderr)
+    hx, hy = HOME
+    print('홈 마커 아래 끝', hy - 1 + 13, '/ 경기장 아래 변', max(y for _, y in FIELD), file=sys.stderr)
+    allp = [p for P in allz.values() for p in P] + sh
+    print('범위 x', n1(min(p[0] for p in allp)), n1(max(p[0] for p in allp)), 'y', n1(min(p[1] for p in allp)),
+          n1(max(p[1] for p in allp)), file=sys.stderr)
+
     here = os.path.dirname(os.path.abspath(__file__))
     deco = subprocess.run([sys.executable, '-I', os.path.join(here, 'field.py'), '--park', 'daegu'],
                           capture_output=True, text=True, check=True).stdout.rstrip('\n')
-    zones = [entry(z, 'w' if z == 'sw' else '', p, l, r, o) for z, p, l, r, o in ZONES]
-    badges = [entry(z, c, p, l, r, None) for z, c, p, l, r in BADGES]
-    gates = ','.join(f"[{n(x + DX)},{n(y)},'{t}'" + (f",'{st}'" if st else '') + ']' for x, y, t, st in GATES)
+    out = []
+    for z in ZONE_ORDER:
+        P = zones[z]; c = centroid(P); text, ang = LABEL[z]
+        cls = 'w' if z == 'sw' else ''
+        opt = f",{{fs:{FS[z]}}}" if z in FS else ''
+        if ang is None:
+            out.append(f"['{z}','{cls}','{pts(P)}',[[{n1(c[0])},{n1(c[1] + 4)},'{text}']]{',null' if opt else ''}{opt}]")
+        else:
+            out.append(f"['{z}','{cls}','{pts(P)}',[],[{n1(c[0])},{n1(c[1])},'{text}'{'' if ang == -45 else f',{ang}'}]{opt}]")
+    def badge(z, cls, P, c, a, text):
+        if a == 0: return f"['{z}','{cls}','{pts(P)}',[[{n1(c[0])},{n1(c[1] + 4)},'{text}']]]"
+        return f"['{z}','{cls}','{pts(P)}',[],[{n1(c[0])},{n1(c[1])},'{text}'{'' if a == -45 else f',{a}'}]]"
+    badges = [badge('e1', 'p', e1, e1c, e1a, '1F 외부(외야)'), badge('e3', 'p', e3, e3c, e3a, '1F 외부(3루)'),
+              badge('e2', 'gr', e2, e2c, e2a, '2F 외부(중앙)')]
+    g3 = zones['g']; s3 = zones['s3']
+    gates = [(12, 60, 'Gate 2 외야', None),
+             (max(p[0] for p in g3) + 14, centroid(g3)[1] + 4, '◀ Gate 1 1루', None),
+             (e3c[0] + 10, max(p[1] for p in e3) + 18, '▲ Gate 21 3루', 'text-anchor:middle')]
+    gs = ','.join(f"[{n1(x)},{n1(y)},'{t}'" + (f",'{st}'" if st else '') + ']' for x, y, t, st in gates)
     print('\n'.join([
         f"map:{{viewBox:'0 0 {VIEW[0]} {VIEW[1]}',label:'대구 삼성라이온즈파크 13구역 지도',",
-        "/* 외곽 쉘·구역 좌표: tools/daegu_map.py 가 구단 좌석배치도(assets/daegu-seating.svg) 방향·비율대로 만든다 */",
-        f"shell:'{pts(SHELL)}',",
-        f"field:'{field}',",
-        f"/* 경기장 그림: tools/field.py --park daegu (홈 {n(home[0])},{n(home[1])} · 중견수 방향 왼쪽 위 · 베이스 간 {n(BASE)}) */",
+        "/* 지도 좌표: tools/daegu_map.py 가 만든다 — 홈 아래 가운데(중심축 x=300) 좌우 대칭, 모든 구역은 단순 사다리꼴 */",
+        f"shell:'{pts(sh)}',",
+        f"field:'{pts(FIELD)}',",
+        f"/* 경기장 그림: tools/field.py --park daegu (홈 {HOME[0]},{HOME[1]} · 중견수 방향 위 · 베이스 간 {BASE}) */",
         'fieldDeco:`' + deco + '`,',
-        '/* 경기장 구역: 팔각 링 3겹(3F → 4F 스윗박스 → 5F SKY). 같은 링의 구역은 시계 방향으로 잇고 사이는 6 띄운다 */',
-        'zones:[' + ',\n'.join(zones) + '],',
-        '/* 외부 구역: 외곽 쉘 변에 바로 붙인 탭(위 변 · 홈 뒤 대각선 변 · 아래 변) */',
+        '/* 경기장 구역: 3F 링 6조각(외야·잔디·1루·중앙·3루·푸드스트리트) · 4F 스윗박스(홈 뒤 띠) · 5F SKY 3조각. 사이 6 */',
+        'zones:[' + ',\n'.join(out) + '],',
+        '/* 외부 구역: 외곽 쉘 변에 바로 붙인 탭(왼쪽 변 · 왼쪽 아래 대각선 변 · 아래 변) — 확대 버튼(오른쪽 위)과 겹치지 않게 */',
         'badges:[' + ',\n'.join(badges) + '],',
-        f'gates:[{gates}]}}']))
-    print(f"# field.py daegu 프리셋: field='{field}' home=({n(home[0])}, {n(home[1])})", file=sys.stderr)
+        f'gates:[{gs}]}}']))
 
 
 if __name__ == '__main__':

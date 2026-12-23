@@ -14,10 +14,10 @@
 import argparse, math
 
 PRESETS = {
-    # 대구 삼성라이온즈파크: 좌석배치도 경기장, 홈 오른쪽 아래, 중견수 방향 왼쪽 위
-    # (tools/daegu_map.py 가 구단 좌석배치도 assets/daegu-seating.svg 기준으로 만든 값과 같아야 함)
-    'daegu': dict(field='190.4,85.5 367.7,85.5 367.7,310.1 372.4,313.2 374.5,318.4 373.4,324.2 369.3,327.8 363,328.8 357.8,325.7 355.8,321.6 130.6,321.6 130.6,145.8',
-                  home=(363, 316.9), rotate=-45, base=60.8),
+        # 대구 삼성라이온즈파크(먹거리 지도용 좌우 대칭 배치): 홈 아래 가운데, 중견수 방향 위
+    # (tools/daegu_map.py 의 FIELD · HOME · BASE 와 같아야 함)
+    'daegu': dict(field='283,418 317,418 450,285 450,190 390,130 210,130 150,190 150,285',
+                  home=(300, 400), rotate=0, base=70),
     # 고척스카이돔: 홈 아래 가운데, 중견수 방향 위 (gocheok/data.js map.field 와 같아야 함)
     'gocheok': dict(field=None, home=(300, 435), rotate=0, base=78),
 }
