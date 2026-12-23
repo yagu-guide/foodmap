@@ -150,7 +150,7 @@ def save(snaps, d):
 
 def summary(name, s):
     if name.startswith(('daegu', 'gocheok')):  # 구장 화면 (루트 외)
-        return (f"정렬 {len(s['sorts'])} · 구역 {len(s['zones'])} · 급상승 {len(s['trend']['rows'])}행 · "
+        return (f"정렬 {len(s['sorts'])} · 구역 {len(s['zones'])} · 급상승순 {str(len(s['trend']['rows']))+'행' if s['trend'].get('hotButton', True) else '숨김(실데이터 없음)'} · "
                 f"검색 {len(s['search'])} · 팝업 {len(s['popups'])} · 좌석 {len(s['seats'])} · 이동 {s['nav']}")
     navs = [n for c in s['clicks'] for n in c['nav']]
     toasts = sum(1 for c in s['clicks'] if c['toast'])

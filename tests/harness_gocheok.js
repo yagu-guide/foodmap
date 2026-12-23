@@ -31,10 +31,11 @@ R.zoneToggleOff={sel:selZ(),zp:g('zp').innerHTML};
 R.mapClick={};
 document.querySelectorAll('#map .z').forEach(z=>{z.dispatchEvent(new MouseEvent('click',{bubbles:true}));R.mapClick[z.dataset.z]=selZ();z.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 
-/* 급상승 순위: 상단 탭을 없앤 뒤로는 전체 목록 '급상승순' 정렬에서 본다 (상위 10개 + 순위 기준 안내) */
-g('sorts').querySelector('button[data-k="hot"]').click();
-R.trend={rows:[...g('all').querySelectorAll('.lrow')].slice(0,10).map(cardName),note:(g('all').querySelector('.tnote')||{}).innerHTML||''};
-g('sorts').querySelector('button[data-k="fl"]').click();
+/* 급상승 순위: 전체 목록 '급상승순' 정렬에서 본다 (상위 10개 + 순위 기준 안내).
+   실데이터가 없으면(샘플·빈 점수) 버튼 자체가 숨겨지므로 hotButton=false 만 기록한다 */
+const hotBtn=()=>g('sorts').querySelector('button[data-k="hot"]');
+R.trend={hotButton:!!hotBtn(),rows:[],note:''};
+if(hotBtn()){hotBtn().click();R.trend.rows=[...g('all').querySelectorAll('.lrow')].slice(0,10).map(cardName);R.trend.note=(g('all').querySelector('.tnote')||{}).innerHTML||'';g('sorts').querySelector('button[data-k="fl"]').click()}
 
 /* 검색 */
 /* 복합 표기(BBQ, 명랑핫도그 · 피자/스테프핫도그 · BBQ, 브뤼셀프라이)와 별칭(PIZZA, 브리쉘) 포함 */
@@ -61,7 +62,7 @@ const first=seen.values().next().value;
 first.click();g('ov').dispatchEvent(new MouseEvent('click',{bubbles:true}));R.popCloseOverlay=g('pop').innerHTML==='';
 first.click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));R.popCloseEsc=g('pop').innerHTML==='';
 /* 급상승순 목록 첫 행 클릭도 같은 팝업 */
-g('sorts').querySelector('button[data-k="hot"]').click();const tr=g('all').querySelector('.lrow');tr.click();R.trendRowPop=g('pop').innerHTML===R.popups[cardName(tr)].html;g('px').click();g('sorts').querySelector('button[data-k="fl"]').click();
+R.trendRowPop=null;if(hotBtn()){hotBtn().click();const tr=g('all').querySelector('.lrow');tr.click();R.trendRowPop=g('pop').innerHTML===R.popups[cardName(tr)].html;g('px').click();g('sorts').querySelector('button[data-k="fl"]').click()}
 
 /* 좌석 찾기 시트 */
 g('my').click();

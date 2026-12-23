@@ -59,8 +59,8 @@ const tsc=s=>{const v=tinfo(s).score;return typeof v==='number'?v:0};
 const byT=(a,b)=>(tsc(b)-tsc(a))||((b.p||0)-(a.p||0))||a.n.localeCompare(b.n,'ko');
 function repMenu(s){const x=s.m.find(v=>v[0]==='!')||s.m.find(v=>v[0]!=='#');return x?x.replace(/^!/,'').split('|')[0]:''}
 /* 급상승순 목록 아래 순위 기준 안내(기간·갱신일·샘플 여부) */
-const trendNote=()=>`<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}${TR.isSample?'<br>※ 시안용 샘플 순위이며 실제 블로그 데이터 연동 예정입니다.':''}</p>`;
-function refreshTrend(){zonePanel();renderAll()}
+const trendNote=()=>`<p class="tnote">${TR.periodLabel||''}${TR.updatedAt?` · ${TR.updatedAt} 기준`:''}</p>`;
+function refreshTrend(){zonePanel();renderSorts();renderAll()}
 function loadTrend(){try{fetch('./trend.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.scores&&typeof d.scores==='object'){setTrend(d);refreshTrend()}}).catch(()=>{})}catch(_){}}
 
 /* 좌석 찾기 (v1.2: 저장·핀 없음, 1회성 구역 이동) */
@@ -142,7 +142,11 @@ $('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focu
 const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<div class="card lrow" data-id="${s.id}"><div class="em">${s.e}</div><div class="lm"><b>${s.n}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</div>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></div>`};
 const list=a=>`<div class="lg">${a.join('')}</div>`;
 const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별']];
-$('sorts').innerHTML=SORTS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+/* 급상승순은 실데이터(trend.json: 샘플 아님 + 점수 있음)가 있을 때만 보인다.
+   샘플(대구)·빈 점수(고척)면 버튼을 숨겨 임시 순위가 실제 순위처럼 보이지 않게 하고, 보던 중이면 층수순으로 돌린다 */
+const hasTrend=()=>!TR.isSample&&Object.keys(TR.scores||{}).length>0;
+function renderSorts(){if(mode==='hot'&&!hasTrend())mode='fl';$('sorts').innerHTML=SORTS.filter(([k])=>k!=='hot'||hasTrend()).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}
+renderSorts();
 $('sorts').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.k;renderAll()}};
 function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classList.toggle('a',b.dataset.k===mode));
 const c=s=>lrow(s,sumTxt(s),1);const SL=S;let h='';
