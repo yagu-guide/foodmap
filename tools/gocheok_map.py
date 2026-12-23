@@ -109,14 +109,14 @@ ZONES = [
     ('4F_OUT', 'm', 44, 78,   220, 320, 270, 61, ['4F 외야']),
 ]
 
-# 출입문 표시: 좌석배치도 위치 기준. 시선이 덜 흩어지도록 화살표 없이 작고 차분한 글자로,
-# 아래 3개(D·E 원정 왼쪽 · C 중앙 가운데 · A·B 홈 오른쪽)는 한 줄에 맞추고 F·G 외야는 위 왼쪽(오른쪽 위는 확대 버튼).
-GATE_STYLE = 'font-size:10px;font-weight:600;fill:#6b7482'  # 흰 지도 바탕 대비 4.7:1
+# 출입문 표시: 좌석배치도 위치 기준. 작은 글자로 아래 3개(D·E 원정 왼쪽 · C 중앙 가운데 · A·B 홈 오른쪽)는 한 줄에 맞추고
+# F·G 외야는 위 왼쪽(오른쪽 위는 확대 버튼). 들어가는 방향을 ▲(아래 → 구장 안) · ▼(위 → 구장 안)로 표시.
+GATE_STYLE = 'font-size:10px;font-weight:600;fill:#5b6573'  # 흰 지도 바탕 대비 5.9:1
 GATES = [
-    (20, 34, 'F·G 외야 출입문', GATE_STYLE),
-    (20, 628, 'D·E 원정 출입문', GATE_STYLE),
-    (300, 628, 'C 중앙 출입문', 'text-anchor:middle;' + GATE_STYLE),
-    (580, 628, 'A·B 홈 출입문', 'text-anchor:end;' + GATE_STYLE),
+    (20, 34, '▼ F·G 외야 출입문', GATE_STYLE),
+    (20, 628, '▲ D·E 원정 출입문', GATE_STYLE),
+    (300, 628, '▲ C 중앙 출입문', 'text-anchor:middle;' + GATE_STYLE),
+    (580, 628, '▲ A·B 홈 출입문', 'text-anchor:end;' + GATE_STYLE),
 ]
 
 

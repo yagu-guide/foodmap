@@ -176,12 +176,12 @@ html{scrollbar-gutter:stable}
 /* ===== 전체 목록 정렬 버튼: 좁은 폭(≤340px)에서 두 줄로 꺾이지 않게 한 줄에 나눠 채움 ===== */
 @media(max-width:340px){.sorts{flex-wrap:nowrap;gap:5px}.sorts button{flex:1 1 auto;padding:8px 6px;font-size:12.5px;white-space:nowrap}}
 
-/* ===== 구역 카드 그리드: 마지막 줄 빈칸 정리 (마크업은 그대로, CSS만) =====
-   모바일 3열: 6칸 격자에 카드 하나 = 2칸. 마지막 줄이 1장이면 6칸(가로 꽉), 2장이면 3칸씩 반반.
-   ≤340px 2열: 홀수 개면 마지막 카드가 가로 꽉. 넓은 화면 5열: 마지막 줄을 가운데 정렬. */
-@media(min-width:341px) and (max-width:600px){
-.cg{grid-template-columns:repeat(6,1fr)}.cg>*{grid-column:span 2}
-.cg>:last-child:nth-child(3n+1){grid-column:span 6}
-.cg>:last-child:nth-child(3n+2),.cg>:nth-last-child(2):nth-child(3n+1){grid-column:span 3}}
-@media(max-width:340px){.cg>:last-child:nth-child(2n+1){grid-column:span 2}}
-@media(min-width:601px){.cg{display:flex;flex-wrap:wrap;justify-content:center}.cg>*{flex:0 0 calc((100% - 40px)/5);min-width:0}}
+/* ===== 팝업: 스크롤바는 가늘고 옅게(트랙 투명), 하단 버튼 위 여백 조금 더 ===== */
+.pb{padding-bottom:12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--tx) 18%,transparent) transparent}
+.pb::-webkit-scrollbar{width:6px}.pb::-webkit-scrollbar-track{background:transparent}
+.pb::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--tx) 18%,transparent);border-radius:3px}
+.pf{padding-top:14px}
+
+/* ===== 검색 지우기(×): 입력칸과 같은 높이·테두리 두께, 평소엔 옅게 · 입력값이 있을 때만 포인트색 ===== */
+.sr button{display:grid;place-items:center;flex:none;border:2px solid var(--ln);color:var(--mu);font-size:15px;line-height:1;transition:color .15s,border-color .15s}
+.sr:has(input:not(:placeholder-shown)) button{color:var(--accent-tx);border-color:color-mix(in srgb,var(--accent-tx) 40%,var(--ln))}

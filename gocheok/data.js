@@ -10,20 +10,21 @@ const PARK={
 id:'gocheok',name:'고척스카이돔',short:'고척돔',
 /* 테마: 구단 좌석배치도의 버건디 톤 */
 theme:{accent:'#820024',accentDark:'#ff8fa3',
-/* 지도 선택 구역: 버건디 채도를 낮춘 색(채도 1.0→0.42) — 파스텔 구역들 사이에서 너무 무겁지 않게. 흰 글자 대비 6.4:1 */
-mapSel:'#9b4058',chipBg:'#f7e6ea',chipBgDark:'rgba(255,143,163,.16)',
-/* 팝업: '대표' 뱃지는 옅은 버건디 바탕 + 버건디 글자(꽉 찬 주황 대신), 블로그 검색 버튼은 버건디 톤(네이버 초록 대신). 대비 라이트 8.8~9.1:1 · 다크 5.7~6.7:1 */
+/* 지도 선택 구역: 버건디 채도를 낮춘 색(채도 1.0→0.53) — 파스텔 구역 사이에서 무겁지 않되 선택이 흐려 보이지 않게. 흰 글자 대비 8.0:1 */
+mapSel:'#8f2c48',chipBg:'#f7e6ea',chipBgDark:'rgba(255,143,163,.16)',
+/* 팝업: '대표' 뱃지는 옅은 버건디 바탕 + 버건디 글자(꽉 찬 주황 대신, 대비 라이트 9.1:1 · 다크 5.7:1).
+   블로그 검색 버튼(CTA)은 채도를 낮춘 솔리드 버건디 + 흰 글자(네이버 초록 대신). 흰 글자 대비 라이트 8.0:1 · 다크 6.4:1 */
 repBg:'rgba(130,0,36,.08)',repTx:'#820024',repBgDark:'rgba(255,143,163,.14)',repTxDark:'#ff8fa3',
-ctaBg:'#f7e6ea',ctaTx:'#820024',ctaBgDark:'rgba(255,143,163,.18)',ctaTxDark:'#ffb3c1'},
+ctaBg:'#8f2c48',ctaTx:'#fff',ctaBgDark:'#9b4058',ctaTxDark:'#fff'},
 meta:{title:'구장별 먹거리 지도',description:'티켓 좌석으로 구역 찾고, 메뉴판과 인기 급상승 먹거리까지 한눈에'},/* og:title = title · name. head의 meta는 공유 미리보기(크롤러)용 사본이라 같은 값을 유지할 것 */
 text:{search:'매장·메뉴 검색 (예: 크림새우)',foot:'2026 시즌 고척스카이돔 매장 지도·메뉴판 기준 · 현장 상황에 따라 메뉴·가격·위치가 달라질 수 있어요.',naverPrefix:'고척스카이돔'},
 /* 구역 5개 고정. order = 매장 지도 번호 순서 */
 zones:{
-'2F_1B':{name:'2F 1루',info:['2층 1루(홈) 쪽 · 홈 출입문 A·B 방향','매장 지도 2층 10~20번 · 10·11번(명랑핫도그·꼬치닭)은 중앙(홈 뒤) 쪽'],order:['myungrang-hotdog','kkochidak','bhc','olddeok','pyeonmilmil','bk-burger','shrimp-chef','mammoth-coffee','ttangttang-chicken','pizza','mexicana']},
-'2F_3B':{name:'2F 3루',info:['2층 3루(원정) 쪽 · 원정 출입문 D·E 방향','매장 지도 2층 1~9번'],order:['stef-hotdog','mexicana','mammoth-coffee','chojangjip','ttangttang-chicken','mawang-jokbal','jadam-chicken','olddeok','street-churros']},
-'3F':{name:'3F',info:['3층 매장은 외야 쪽에 모여 있어요 (지도상 214~219 · 323~333 구역 부근)','매장 지도 3층 1~9번 · 좌측(3루 쪽) → 우측(1루 쪽) 순서'],order:['brussels-fry','mammoth-coffee','pizza-stef-hotdog','ttangttang-chicken','philly-dome','olddeok','bhc','bbq-myungrang','street-churros']},
-'4F':{name:'4F',info:['4층 홈 뒤쪽 복도 (지도상 309~316 구역 부근)','매장 지도 4층 1~7번 · 3루 쪽 → 중앙 → 1루 쪽 순서'],order:['kachumama','uirak','jadam-chicken','bbq-brussels','hero-tteokbokki','tomntoms','bk-burger']},
-'4F_OUT':{name:'4F 외야',info:['4층 외야 (지도상 좌측 324~325 · 우측 332~333 구역 부근)','매장 지도 4층 외야 1~3번'],order:['shrimp-chef','jadam-chicken','mexicana']}},
+'2F_1B':{name:'2F 1루',info:['2층 1루(홈) 쪽 · A·B 홈 출입문 방향','명랑핫도그·꼬치닭은 중앙(홈 뒤) 쪽에 있어요'],order:['myungrang-hotdog','kkochidak','bhc','olddeok','pyeonmilmil','bk-burger','shrimp-chef','mammoth-coffee','ttangttang-chicken','pizza','mexicana']},
+'2F_3B':{name:'2F 3루',info:['2층 3루(원정) 쪽 · D·E 원정 출입문 방향'],order:['stef-hotdog','mexicana','mammoth-coffee','chojangjip','ttangttang-chicken','mawang-jokbal','jadam-chicken','olddeok','street-churros']},
+'3F':{name:'3F',info:['3층 매장은 외야 쪽에 모여 있어요','3루 쪽 → 1루 쪽 순서로 있어요'],order:['brussels-fry','mammoth-coffee','pizza-stef-hotdog','ttangttang-chicken','philly-dome','olddeok','bhc','bbq-myungrang','street-churros']},
+'4F':{name:'4F',info:['4층 홈 뒤쪽 복도','3루 쪽 → 중앙 → 1루 쪽 순서로 있어요'],order:['kachumama','uirak','jadam-chicken','bbq-brussels','hero-tteokbokki','tomntoms','bk-burger']},
+'4F_OUT':{name:'4F 외야',info:['4층 외야 양쪽 끝(좌측·우측)'],order:['shrimp-chef','jadam-chicken','mexicana']}},
 floorOrder:['2F_1B','2F_3B','3F','4F','4F_OUT'],/* 전체 매장 '층수순' 묶음 순서 */
 chipOrder:['2F_1B','2F_3B','3F','4F','4F_OUT'],/* 모바일 구역 칩 순서 */
 /* 좌석 찾기: [묶음, [[티켓 좌석명, 구역, 토스트용 짧은 이름]…]]
@@ -53,7 +54,7 @@ zones:[['2F_1B','','505,221 511,236 515,252 518,268 519,283 520,299 517,315 509,
 ['4F','w','560,293 558,312 553,330 545,347 535,363 524,378 513,391 503,404 494,416 484,428 475,440 467,451 458,462 449,474 440,485 431,497 421,510 411,523 400,535 387,546 373,555 358,563 342,569 326,573 309,575 291,575 274,573 258,569 242,563 227,555 213,546 200,535 189,523 179,510 169,497 160,485 151,474 142,462 133,451 125,440 116,428 106,416 97,404 87,391 76,378 65,363 55,347 47,330 42,312 40,293 74,298 76,314 84,330 94,344 104,358 113,370 122,381 130,392 138,402 146,412 154,422 161,431 168,441 176,450 183,460 191,470 199,480 207,491 216,502 226,513 238,522 250,529 264,535 278,539 293,541 307,541 322,539 336,535 350,529 362,522 374,513 384,502 393,491 401,480 409,470 417,460 424,450 432,441 439,431 446,422 454,412 462,402 470,392 478,381 487,370 496,358 506,344 516,330 524,314 526,298',[[300,562,'4F']]],
 ['3F','gr','111,212 119,198 127,185 136,172 147,160 158,148 170,138 183,128 197,119 212,112 227,105 243,100 259,96 275,94 292,92 308,92 325,94 341,96 357,100 373,105 388,112 403,119 417,128 430,138 442,148 453,160 464,172 473,185 481,198 489,212 461,229 455,217 448,205 441,194 432,183 422,173 412,164 401,156 389,148 376,141 363,136 350,131 336,128 322,125 307,124 293,124 278,125 264,128 250,131 237,136 224,141 211,148 199,156 188,164 178,173 168,183 159,194 152,205 145,217 139,229',[[300,112,'3F']]],
 ['4F_OUT','m','96,159 107,144 120,130 133,116 148,104 163,93 180,83 197,75 215,67 233,61 252,57 271,54 290,52 310,52 329,54 348,57 367,61 385,67 403,75 420,83 437,93 452,104 467,116 480,130 493,144 504,159 478,181 468,168 457,155 446,143 433,133 420,123 405,114 390,106 375,100 359,94 342,90 325,88 309,86 291,86 275,88 258,90 241,94 225,100 210,106 195,114 180,123 167,133 154,143 143,155 132,168 122,181',[[300,73,'4F 외야']]]],
-gates:[[20,34,'F·G 외야 출입문','font-size:10px;font-weight:600;fill:#6b7482'],[20,628,'D·E 원정 출입문','font-size:10px;font-weight:600;fill:#6b7482'],[300,628,'C 중앙 출입문','text-anchor:middle;font-size:10px;font-weight:600;fill:#6b7482'],[580,628,'A·B 홈 출입문','text-anchor:end;font-size:10px;font-weight:600;fill:#6b7482']],
+gates:[[20,34,'▼ F·G 외야 출입문','font-size:10px;font-weight:600;fill:#5b6573'],[20,628,'▲ D·E 원정 출입문','font-size:10px;font-weight:600;fill:#5b6573'],[300,628,'▲ C 중앙 출입문','text-anchor:middle;font-size:10px;font-weight:600;fill:#5b6573'],[580,628,'▲ A·B 홈 출입문','text-anchor:end;font-size:10px;font-weight:600;fill:#5b6573']],
 badges:[]}
 };
 
