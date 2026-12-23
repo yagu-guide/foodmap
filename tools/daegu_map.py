@@ -1,155 +1,117 @@
 #!/usr/bin/env python3
 """대구 삼성라이온즈파크 지도 도형 생성기 → daegu/data.js 의 PARK.map 값을 출력한다.
 
-원본: assets/daegu-seating.svg (구단 좌석배치도, viewBox 0 0 138.12 130.63). 좌석 번호·세부 글자는 쓰지 않고
-외곽 쉘(연회색 바탕)과 블록 경계만 참고해 먹거리 지도용 구역 다각형으로 단순화했다.
-아래 좌표 R 은 원본을 8배(가로 1105px)로 그렸을 때의 픽셀 좌표이고, T() 로 지도 좌표로 옮긴다.
+참고 도면: assets/daegu-seating.svg (구단 좌석배치도). 좌석 번호·세부 글자는 쓰지 않고 방향과 비율만 따른다.
+  · 홈은 오른쪽 아래, 1루 파울 라인은 경기장 오른쪽 변, 3루 파울 라인은 아래 변, 외야는 위·왼쪽(중견수 방향 왼쪽 위).
+  · 1루 쪽·3루 쪽 내야석은 외야석보다 훨씬 두껍다(도면 비율 약 3:1).
 
-구역 대응(원본 블록 → 기존 구역 ID):
-  o  2F 외야       LF·RF·MR·TR 외야석 + 루프탑 테이블석
-  g  3F 잔디·캠핑   잔디 그린존 + iM뱅크 캠핑존
-  b1 3F 1루        1-1~1-12 · 1E · T1
-  c  3F 중앙       TC · V · T3
-  b3 3F 3루        3-1~3-11 · 3E
-  f  2F 푸드스트리트 3루 내야↔외야 연결 코너(파티플로어 쪽)
-  sw 4F 스윗박스    S1~S31
-  s1 5F SKY 1루    1루 SKY 상단 + U1~U9
-  sc 5F SKY 중앙   중앙 SKY 상단 + U10~U14
-  s3 5F SKY 3루    3루 SKY 상단 + SKY 블루존 + U15~U31
-  e1 · e2 · e3     외부 구역(원본에 없음): 쉘 바깥 변에 붙인 모듈 — 외야 쪽(왼쪽 위 대각선, Gate 2) ·
-                   중앙(오른쪽 아래 대각선) · 3루 쪽(아래, Gate 21)
-이웃 구역 사이는 원본 픽셀 12 이상(지도 좌표 약 6) 띄웠다.
+구조: 경기장 둘레를 감싸는 팔각 링 3겹. 같은 링 안의 구역은 시계 방향으로 이어지고, 링·구역 사이는 6 띄운다.
+  3F 링(경기장 바로 바깥): o 2F 외야(위·왼쪽·왼쪽 위 모서리) → g 3F 잔디·캠핑(오른쪽 위 모서리) → b1 3F 1루(오른쪽)
+                         → c 3F 중앙(홈 뒤 모서리) → b3 3F 3루(아래) → f 2F 푸드스트리트(왼쪽 아래 모서리)
+      ※ o·f 는 2층이지만 도면에서 같은 둘레에 있어 이 링에 둔다.
+  4F 링: sw 4F 스윗박스(오른쪽 → 홈 뒤 → 아래 → 왼쪽 아래)
+  5F 링: s1 5F SKY 1루(오른쪽) → sc 5F SKY 중앙(홈 뒤 모서리) → s3 5F SKY 3루(아래 → 왼쪽 아래)
+  외부 탭: 외곽 쉘 변에 바로 붙인 모듈 — e1 위 변(Gate 2 쪽) · e2 홈 뒤 대각선 변 · e3 아래 변(Gate 21 쪽)
+구역 모양은 아래 좌표(이동 전)로 정하고, 마지막에 DX 만큼 오른쪽으로 옮긴다.
 
-  python3 tools/daegu_map.py              # data.js 에 붙여 넣을 값 출력
-  python3 tools/daegu_map.py --preview out.svg
+  python3 tools/daegu_map.py                 # data.js 에 붙여 넣을 값 출력
 """
-import argparse, math, os, subprocess, sys
+import math, os, subprocess, sys
 
-K, OX, OY = 0.52, 8, 8                  # 원본 8배 픽셀 → 지도 좌표
-VIEW = (654, 584)
+DX = 16
+VIEW = (650, 560)
+S2 = math.sqrt(2)
 
+# 경기장(필드): 위 85.5 · 오른쪽 351.7 · 아래 321.6 · 왼쪽 114.6, 왼쪽 위 모서리 깎임, 홈 뒤 둥근 부분
+FIELD = [(174.4, 85.5), (351.7, 85.5), (351.7, 310.1), (356.4, 313.2), (358.5, 318.4), (357.4, 324.2), (353.3, 327.8),
+         (347, 328.8), (341.8, 325.7), (339.8, 321.6), (114.6, 321.6), (114.6, 145.8)]
+HOME, BASE = (347, 316.9), 60.8
 
-def T(x, y):
-    return (OX + K * (x - 16), OY + K * (y - 13))
-
-
-def fmt(pts):
-    return ' '.join(f'{round(x, 1):g},{round(y, 1):g}' for x, y in (T(*p) for p in pts))
-
-
-# 외곽 쉘(원본 cls-17 연회색 바탕, 꼭짓점 그대로)
-SHELL = [(137, 246), (304, 80), (315, 80), (315, 38), (428, 38), (428, 13), (631, 13), (631, 38), (725, 38), (725, 50),
-         (774, 50), (1001, 276), (1001, 312), (1096, 312), (1096, 802), (869, 1035), (300, 1037), (294, 1034),
-         (16, 756), (119, 653), (137, 634)]
-# 경기장(원본 cls-32 회색, 홈 뒤 둥근 부분은 단순화)
-FIELD = [(336, 162), (677, 162), (677, 594), (686, 600), (690, 610), (688, 621), (680, 628), (668, 630), (658, 624),
-         (654, 616), (221, 616), (221, 278)]
-HOME, BASE = (668, 607), 117           # 원본 내야: 홈 오른쪽 아래, 1루 위, 3루 왼쪽(중견수 방향 왼쪽 위 → 회전 -45°)
-
-# 구역: (id, 클래스, 원본 좌표 다각형, 글자[(x, y, 글자)], 회전 글자(x, y, 글자, 각도) 또는 None, 옵션)
+# 3F 링: 안쪽 변(위 77.5 · 왼쪽 106.6 은 경기장에서 8, 오른쪽 363.7 · 아래 333.6 은 홈 뒤 둥근 부분을 피해 12)
+#        바깥 변(위 45 · 왼쪽 70 → 외야석 두께 약 33~37, 오른쪽 460 · 아래 430 → 내야석 두께 약 96)
+#        모서리: 왼쪽 위 바깥 x+y=197 · 안쪽 x+y=249.1, 오른쪽 위 바깥 x−y=325, 홈 뒤 바깥 x+y=810, 왼쪽 아래 바깥 y−x=280
+IT, IL, IR, IB = 77.5, 106.6, 363.7, 333.6
+OT, OL, OR, OB = 45, 70, 460, 430
 ZONES = [
-    ('o', '', [(318, 92), (648, 92), (648, 155), (330, 155), (215, 270), (215, 598), (138, 598), (138, 272)],
-     [(480, 131, '2F 외야')], None, None),
-    ('g', '', [(725, 53), (775, 53), (998, 276), (998, 299), (911, 299), (725, 113)],
-     [], (900, 233, '3F 잔디·캠핑', 45), None),  # 글자는 띠 아래쪽: 위쪽은 좁은 폭에서 확대 버튼에 가려짐
-    ('b1', '', [(695, 141), (722, 141), (892, 311), (892, 636), (695, 636)], [(800, 478, '3F 1루')], None, None),
-    ('b3', '', [(230, 628), (561, 628), (561, 822), (392, 822), (230, 660)], [(440, 735, '3F 3루')], None, None),
-    ('f', 'm', [(138, 610), (218, 610), (218, 690), (168, 740), (138, 710)],
-     [(178, 664, '2F 푸드'), (178, 684, '스트리트')], None, {'fs': 9}),
-    ('sw', 'w', [(920, 558), (962, 558), (962, 722), (784, 900), (355, 900), (195, 740), (222, 712), (370, 860),
-                 (775, 860), (920, 715)], [(570, 889, '4F 스윗박스')], None, {'fs': 10}),
-    ('s1', '', [(1003, 316), (1093, 316), (1093, 790), (1040, 758), (1003, 758)],
-     [(1048, 530, '5F SKY'), (1048, 557, '1루')], None, None),
-    ('c', '', [(700, 648), (892, 648), (892, 690), (772, 812), (573, 812), (573, 716), (700, 716)],
-     [(742, 742, '3F 중앙')], None, None),
-    ('sc', '', [(1000, 770), (1032, 770), (1093, 806), (878, 1021), (845, 955)],
-     [], (962, 900, '5F SKY 중앙', -45), None),
-    ('s3', '', [(80, 690), (330, 940), (825, 940), (825, 1033), (300, 1033), (21, 756)],
-     [(578, 994, '5F SKY 3루')], None, None),
+    ('o',  [(152, OT), (336, OT), (336, IT), (171.6, IT), (IL, 142.5), (IL, 300), (OL, 300), (OL, 127)],
+     [(250, 66, '2F 외야')], None, None),
+    ('g',  [(342, OT), (370, OT), (OR, 135), (OR, 170), (IR, 170), (IR, IT), (342, IT)],
+     [(392, 116, '3F 잔디·캠핑')], None, None),
+    ('b1', [(IR, 176), (OR, 176), (OR, 300), (IR, 300)], [(412, 242, '3F 1루')], None, None),
+    ('c',  [(IR, 306), (OR, 306), (OR, 350), (380, OB), (300, OB), (300, IB), (IR, IB)], [(372, 390, '3F 중앙')], None, None),
+    ('b3', [(156, IB), (294, IB), (294, OB), (156, OB)], [(225, 386, '3F 3루')], None, None),
+    ('f',  [(OL, 306), (IL, 306), (IL, IB), (150, IB), (150, OB), (OL, 350)],
+     [(122, 366, '2F 푸드'), (122, 379, '스트리트')], None, {'fs': 10}),
+    # 4F 링: 오른쪽 466~486 · 아래 436~456 · 홈 뒤 x+y 818.5~846.8 · 왼쪽 아래 y−x 288.5~316.8, 끝은 x+y=400 으로 자름
+    ('sw', [(466, 290), (486, 290), (486, 360.8), (390.8, 456), (139.2, 456), (41.6, 358.4), (55.8, 344.3),
+            (147.5, 436), (382.5, 436), (466, 352.5)], [(270, 450, '4F 스윗박스')], None, {'fs': 10}),
+    # 5F 링: 오른쪽 492~540 · 아래 462~510 · 홈 뒤 x+y 855.3~923.2 · 왼쪽 아래 y−x 325.3~393.2, 끝은 x+y=400
+    ('s1', [(492, 165), (540, 165), (540, 360), (492, 360)], [(516, 262, '5F SKY'), (516, 276, '1루')], None, None),
+    ('sc', [(489.3, 366), (540, 366), (540, 383.2), (420, 503.2), (420, 435.3)], [], (472, 418, '5F SKY 중앙'), None),
+    ('s3', [(414, 462), (414, 510), (116.8, 510), (3.4, 396.6), (37.4, 362.7), (136.7, 462)],
+     [(268, 490, '5F SKY 3루')], None, None),
 ]
+# 외곽 쉘: 모든 구역 바깥 변에서 8 바깥
+SHELL = [(148.7, 37), (373.3, 37), (468, 131.7), (468, 157), (548, 157), (548, 386.5), (416.5, 518), (113.5, 518),
+         (-7.9, 396.6), (62, 326.7), (62, 123.7)]
 
-# 외부 구역 배지: 쉘 바깥 변에서 원본 11px(지도 약 6) 띄운 둥근 사각형. 대각선 변에는 -45° 로 눕힌다.
-def badge_on_chamfer(mid, outward, gap=11, half=28):
-    d = gap + half
-    return T(mid[0] + outward[0] * d / math.sqrt(2), mid[1] + outward[1] * d / math.sqrt(2))
-
-
-E1_C = badge_on_chamfer((220, 163), (-1, -1))       # 왼쪽 위 대각선(쉘 x+y=383) 바깥
-E2_C = badge_on_chamfer((982, 922), (1, 1))         # 오른쪽 아래 대각선(쉘 x+y=1904) 바깥
-W, H = round(200 * K), round(56 * K)
-E3 = (*T(190, 1048), W, H)                          # 쉘 아래 변(y 1037) 바깥
-
-GATES = [(*T(30, 64), 'Gate 2 외야', None),
-         (*T(1108, 566), '◀ Gate 1 1루', None),
-         (*T(600, 1090), '▲ Gate 21 3루', 'text-anchor:middle')]
+# 외부 탭: 쉘 변에 바로 붙인 모듈(바깥 모서리만 살짝 깎음). 두께 30
+def tab_on_chamfer(mid, half=52, t=30, k=4):
+    """홈 뒤 대각선 변(바깥 방향 (1,1)/√2)에 붙인 탭."""
+    ux, uy = 1 / S2, -1 / S2; nx, ny = 1 / S2, 1 / S2
+    p = lambda a, b: (mid[0] + ux * a + nx * b, mid[1] + uy * a + ny * b)
+    return [p(-half, 0), p(-half, t - k), p(-half + k, t), p(half - k, t), p(half, t - k), p(half, 0)]
 
 
-def inset(pts, d):
-    """볼록 다각형을 안쪽으로 d 만큼 줄인 꼭짓점(점선 테두리용)."""
-    n = len(pts); lines = []
-    area = sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
-    s = 1 if area > 0 else -1
-    for i in range(n):
-        (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
-        L = math.hypot(x1 - x0, y1 - y0); nx, ny = -(y1 - y0) / L * s, (x1 - x0) / L * s
-        lines.append(((x0 + nx * d, y0 + ny * d), (x1 - x0, y1 - y0)))
-    out = []
-    for i in range(n):
-        (p, r), (q, t) = lines[i - 1], lines[i]
-        den = r[0] * t[1] - r[1] * t[0]
-        u = ((q[0] - p[0]) * t[1] - (q[1] - p[1]) * t[0]) / den
-        out.append((p[0] + r[0] * u, p[1] + r[1] * u))
-    return out
+E2_MID = (482.25, 452.25)                      # 쉘 홈 뒤 변 x+y=934.5 의 가운데
+BADGES = [
+    ('e1', 'p', [(160, 37), (160, 11), (164, 7), (266, 7), (270, 11), (270, 37)], [(215, 26, '1F 외부(외야)')], None),
+    ('e3', 'p', [(150, 518), (150, 544), (154, 548), (250, 548), (254, 544), (254, 518)], [(202, 537, '1F 외부(3루)')], None),
+    ('e2', 'gr', tab_on_chamfer(E2_MID), [], (E2_MID[0] + 15 / S2, E2_MID[1] + 15 / S2, '2F 외부(중앙)')),
+]
+GATES = [(8, 28, 'Gate 2 외야', None), (556, 292, '◀ Gate 1 1루', None), (330, 540, '▲ Gate 21 3루', 'text-anchor:middle')]
 
 
-def r1(v):
+def n(v):
     return f'{round(v, 1):g}'
 
 
-def build():
-    zones = []
-    for zid, cls, poly, labels, rot, opt in ZONES:
-        tl = '[' + ','.join(f"[{r1(T(x, y)[0])},{r1(T(x, y)[1])},'{t}']" for x, y, t in labels) + ']'
-        rr = 'null'
-        if rot:
-            x, y = T(rot[0], rot[1]); rr = f"[{r1(x)},{r1(y)},'{rot[2]}'" + (f',{rot[3]}' if rot[3] != -45 else '') + ']'
-        o = '{' + ','.join(f'{k}:{v}' for k, v in opt.items()) + '}' if opt else None
-        zones.append(f"['{zid}','{cls}','{fmt(poly)}',{tl}" + (f',{rr}' if rot or o else '') + (f',{o}' if o else '') + ']')
-    fpts = [T(*p) for p in dict((z[0], z[2]) for z in ZONES)['f']]
-    dash = ' '.join(f'{r1(x)},{r1(y)}' for x, y in inset(fpts, 3))
-    badges = [f"['e1','p',[-52,-{H // 2},104,{H},12],[[0,4,'1F 외부(외야)']],null,{{transform:'translate({r1(E1_C[0])} {r1(E1_C[1])}) rotate(-45)'}}]",
-              f"['e3','p',[{r1(E3[0])},{r1(E3[1])},{E3[2]},{E3[3]},10],[[{r1(E3[0] + E3[2] / 2)},{r1(E3[1] + E3[3] / 2 + 4)},'1F 외부(3루)']]]",
-              f"['e2','gr',[-52,-{H // 2},104,{H},12],[[0,4,'2F 외부(중앙)']],null,{{transform:'translate({r1(E2_C[0])} {r1(E2_C[1])}) rotate(-45)'}}]"]
-    gates = ','.join(f"[{r1(x)},{r1(y)},'{t}'" + (f",'{st}'" if st else '') + ']' for x, y, t, st in GATES)
-    return zones, badges, dash, gates
+def pts(P):
+    return ' '.join(f'{n(x + DX)},{n(y)}' for x, y in P)
+
+
+def labels(L):
+    return '[' + ','.join(f"[{n(x + DX)},{n(y)},'{t}']" for x, y, t in L) + ']'
+
+
+def entry(zid, cls, poly, lab, rot, opt):
+    rr = f"[{n(rot[0] + DX)},{n(rot[1])},'{rot[2]}']" if rot else None
+    o = '{' + ','.join(f'{k}:{v}' for k, v in opt.items()) + '}' if opt else None
+    tail = (f',{rr or "null"}' if rr or o else '') + (f',{o}' if o else '')
+    return f"['{zid}','{cls}','{pts(poly)}',{labels(lab)}{tail}]"
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--preview')
-    a = ap.parse_args()
-    zones, badges, dash, gates = build()
-    field = fmt(FIELD); hx, hy = T(*HOME)
+    field = pts(FIELD); home = (HOME[0] + DX, HOME[1])
     here = os.path.dirname(os.path.abspath(__file__))
     deco = subprocess.run([sys.executable, '-I', os.path.join(here, 'field.py'), '--park', 'daegu'],
                           capture_output=True, text=True, check=True).stdout.rstrip('\n')
-    out = [f"map:{{viewBox:'0 0 {VIEW[0]} {VIEW[1]}',label:'대구 삼성라이온즈파크 13구역 지도',",
-           f"/* 외곽 쉘·구역 좌표: tools/daegu_map.py 가 assets/daegu-seating.svg(구단 좌석배치도)를 단순화해 만든다 */",
-           f"shell:'{fmt(SHELL)}',",
-           f"field:'{field}',",
-           f"/* 경기장 그림: tools/field.py --park daegu (홈 {r1(hx)},{r1(hy)} · 중견수 방향 왼쪽 위 · 베이스 간 {r1(BASE * K)}) */",
-           'fieldDeco:`' + deco + '`,',
-           '/* 경기장 구역: 다각형. 이웃 구역 사이는 약 6 띄워 오탭을 줄인다 */',
-           'zones:[' + ',\n'.join(zones) + '],',
-           '/* 외부 구역 배지: 둥근 사각형 [x,y,w,h,rx] · transform — 쉘 바깥 변에 약 6 띄워 붙인 모듈 */',
-           'badges:[' + ',\n'.join(badges) + '],',
-           '/* 실내 구역 점선 테두리: 이 구역이 선택되면 흰색으로 */',
-           f"dash:{{zone:'f',points:'{dash}'}},",
-           f'gates:[{gates}]}}']
-    if a.preview:
-        open(a.preview, 'w', encoding='utf-8').write('\n'.join(out)); print(a.preview); return
-    print('\n'.join(out))
-    print(f'# field.py daegu 프리셋: field={field!r} home=({r1(hx)}, {r1(hy)}) base={r1(BASE * K)}', file=sys.stderr)
+    zones = [entry(z, 'w' if z == 'sw' else '', p, l, r, o) for z, p, l, r, o in ZONES]
+    badges = [entry(z, c, p, l, r, None) for z, c, p, l, r in BADGES]
+    gates = ','.join(f"[{n(x + DX)},{n(y)},'{t}'" + (f",'{st}'" if st else '') + ']' for x, y, t, st in GATES)
+    print('\n'.join([
+        f"map:{{viewBox:'0 0 {VIEW[0]} {VIEW[1]}',label:'대구 삼성라이온즈파크 13구역 지도',",
+        "/* 외곽 쉘·구역 좌표: tools/daegu_map.py 가 구단 좌석배치도(assets/daegu-seating.svg) 방향·비율대로 만든다 */",
+        f"shell:'{pts(SHELL)}',",
+        f"field:'{field}',",
+        f"/* 경기장 그림: tools/field.py --park daegu (홈 {n(home[0])},{n(home[1])} · 중견수 방향 왼쪽 위 · 베이스 간 {n(BASE)}) */",
+        'fieldDeco:`' + deco + '`,',
+        '/* 경기장 구역: 팔각 링 3겹(3F → 4F 스윗박스 → 5F SKY). 같은 링의 구역은 시계 방향으로 잇고 사이는 6 띄운다 */',
+        'zones:[' + ',\n'.join(zones) + '],',
+        '/* 외부 구역: 외곽 쉘 변에 바로 붙인 탭(위 변 · 홈 뒤 대각선 변 · 아래 변) */',
+        'badges:[' + ',\n'.join(badges) + '],',
+        f'gates:[{gates}]}}']))
+    print(f"# field.py daegu 프리셋: field='{field}' home=({n(home[0])}, {n(home[1])})", file=sys.stderr)
 
 
 if __name__ == '__main__':
