@@ -140,16 +140,19 @@ const r=S.filter(s=>hay(s).includes(q));r.forEach(s=>s.l.forEach(l=>hitSet.add(l
 $('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):'<div class="empty">일치하는 매장이 없어요.</div>');paintMap()}
 $('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focus()};
 
-/* 전체 매장 */
+/* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.
+   lrow(매장, 위치 요약, 종류 뱃지 표시 여부): 아이콘 · 이름/대표 메뉴 · 종류 뱃지 · ›   (.card 라 누르면 상세 팝업) */
+const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<div class="card lrow" data-id="${s.id}"><div class="em">${s.e}</div><div class="lm"><b>${s.n}</b>${sub?`<span>${sub}</span>`:''}</div>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></div>`};
+const list=a=>`<div class="lg">${a.join('')}</div>`;
 const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별']];
 $('sorts').innerHTML=SORTS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
 $('sorts').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.k;renderAll()}};
 function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classList.toggle('a',b.dataset.k===mode));
-const c=s=>card(s,sumTxt(s));const SL=S;let h='';
-if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${grid(a.map(s=>card(s)))}`});
-else if(mode==='ko')h=grid([...SL].sort((x,y)=>x.n.localeCompare(y.n,'ko')).map(c));
-else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=grid([...a,...b].map(c))}
-else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));ks.forEach(k=>{const a=SL.filter(s=>s.k===k);h+=`<h4>${k} (${a.length})</h4>${grid(a.map(c))}`})}
+const c=s=>lrow(s,sumTxt(s),1);const SL=S;let h='';
+if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${list(a.map(s=>lrow(s,'',1)))}`});
+else if(mode==='ko')h=list([...SL].sort((x,y)=>x.n.localeCompare(y.n,'ko')).map(c));
+else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=list([...a,...b].map(c))}
+else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));ks.forEach(k=>{const a=SL.filter(s=>s.k===k);h+=`<h4>${k} (${a.length})</h4>${list(a.map(s=>lrow(s,sumTxt(s),0)))}`})}
 $('all').innerHTML=h}
 
 /* 상세 팝업 */

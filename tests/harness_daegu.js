@@ -10,7 +10,7 @@ const selZ=()=>[...document.querySelectorAll('#map .z.sel')].map(x=>x.dataset.z)
 const hitZ=()=>[...document.querySelectorAll('#map .z.hit')].map(x=>x.dataset.z).sort();
 const onChip=()=>[...document.querySelectorAll('#chips button.on')].map(b=>b.dataset.z);
 const toastTxt=()=>g('toast').textContent;
-const cardName=c=>(c.querySelector('.nm,.tm b')||c).textContent;
+const cardName=c=>(c.querySelector('.nm,.tm b,.lm b')||c).textContent;
 const vis=id=>!g(id).classList.contains('hide');
 function run(){
 const R={};
