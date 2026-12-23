@@ -23,7 +23,7 @@ from collections import Counter, OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'gocheok', 'data.js')
-ZONE_NAME = OrderedDict([('2F_1B', '2F 1루'), ('2F_3B', '2F 3루'), ('3F', '3F'), ('4F', '4F'), ('4F_OUT', '4F 외야')])
+ZONE_NAME = OrderedDict([('2F_1B', '2F 1루'), ('2F_3B', '2F 3루'), ('3F', '3층 외야'), ('4F', '4F'), ('4F_OUT', '4F 외야')])
 
 # (매장 id, 구역, 소제목 덮어쓰기 또는 None, 캡처 원문)
 # 구역은 data.js 의 기존 키를 쓴다: 캡처의 3F_OUT → 3F, 4F_IN → 4F, 2F_OUT(매머드커피) → 3F(3층 지도 2번 매장).
@@ -232,8 +232,8 @@ ROW = re.compile(r"^\['(?P<id>[^']+)','(?P<n>[^']+)','(?P<t>[^']+)','(?P<e>[^']+
 ROW_FIX = {'philly-dome': {'t': '꼬치·맥주', 'e': '🍢'},  # 캡처 메뉴가 닭꼬치·나초·맥주(비프타코 없음)
            'mexicana': {'e': '🥡', 'menu_e': '🍗'},          # 닭강정(컵) — 땅땅치킨 🍗와 구분
            'jadam-chicken': {'e': '🐔', 'menu_e': '🍗'},
-           'bhc': {'e': '🧀', 'menu_e': '🍗'},               # 뿌링클·치즈볼(치즈 시즈닝)
-           'bbq-myungrang': {'e': '🌭', 'menu_e': '🍗'},     # BBQ 부분은 메뉴판 미확인 → 확인된 명랑핫도그 기준
+           'bhc': {'e': '🐓', 'menu_e': '🍗'},               # 치킨(뱃지와 맞춤) — 같은 구역 땅땅치킨 🍗와 구분
+           'bbq-myungrang': {'e': '🐔', 'menu_e': '🍗'},     # 종류 뱃지 '치킨'·팝업 첫 소제목 BBQ와 맞춤 — 3층 외야의 🍗(땅땅)·🐓(BHC)와 구분
            'olddeok': {'e': '🍲', 'menu_e': '🍢'},           # 떡볶이 — 꼬치닭·PHILLY DOME 🍢와 구분
            'hero-tteokbokki': {'e': '🥘', 'menu_e': '🍢'}}
 
