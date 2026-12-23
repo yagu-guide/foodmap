@@ -27,6 +27,7 @@ CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacO
 PAGES = {
     'root': ('index.html', 'harness_root.js'),
     'daegu': ('daegu/index.html', 'harness_daegu.js'),
+    'gocheok': ('gocheok/index.html', 'harness_gocheok.js'),
 }
 MODES = ('file', 'http')
 
@@ -148,7 +149,7 @@ def save(snaps, d):
 
 
 def summary(name, s):
-    if name.startswith('daegu'):
+    if name.startswith(('daegu', 'gocheok')):  # 구장 화면 (루트 외)
         return (f"정렬 {len(s['sorts'])} · 구역 {len(s['zones'])} · 급상승 {len(s['trend']['rows'])}행 · "
                 f"검색 {len(s['search'])} · 팝업 {len(s['popups'])} · 좌석 {len(s['seats'])} · 이동 {s['nav']}")
     navs = [n for c in s['clicks'] for n in c['nav']]
