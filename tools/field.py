@@ -14,10 +14,10 @@
 import argparse, math
 
 PRESETS = {
-        # 대구 삼성라이온즈파크(먹거리 지도용 좌우 대칭 배치): 홈 아래 가운데, 중견수 방향 위
+        # 대구 삼성라이온즈파크(먹거리 지도용): 외야·파울라인 사각 프레임, 홈은 넓은 아래 변 가운데, 중견수 방향 위
     # (tools/daegu_map.py 의 FIELD · HOME · BASE 와 같아야 함)
-    'daegu': dict(field='283,418 317,418 450,285 450,190 390,130 210,130 150,190 150,285',
-                  home=(300, 400), rotate=0, base=70),
+    'daegu': dict(field='180,400 420,400 450,370 450,170 400,120 200,120 150,170 150,370',
+                  home=(300, 380), rotate=0, base=70),
     # 고척스카이돔: 홈 아래 가운데, 중견수 방향 위 (gocheok/data.js map.field 와 같아야 함)
     'gocheok': dict(field=None, home=(300, 435), rotate=0, base=78),
 }
