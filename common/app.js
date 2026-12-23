@@ -96,7 +96,8 @@ $('back').onclick=()=>{location.href=(location.protocol==='file:'?'../index.html
 const tx=a=>a.map(([x,y,t])=>`<text x="${x}" y="${y}">${t}</text>`).join('');
 function zoneSvg([id,c,shape,t,r,o={}]){
 const shp=typeof shape==='string'?`<polygon class="sh" points="${shape}"/>`:`<rect class="sh" x="${shape[0]}" y="${shape[1]}" width="${shape[2]}" height="${shape[3]}" rx="${shape[4]}"/>`;
-return `<g class="z ${c}" data-z="${id}"${o.transform?` transform="${o.transform}"`:''}>${shp}${r?`<text transform="translate(${r[0]} ${r[1]}) rotate(-45)" x="0" y="4">${r[2]}</text>`:tx(t)}</g>`}
+/* o.hit: 보이지 않는 터치 판정 영역(얇은 띠도 손가락으로 잘 눌리게). 모양 아래에 깔고 투명하게 칠한다 */
+return `<g class="z ${c}" data-z="${id}"${o.transform?` transform="${o.transform}"`:''}>${o.hit?`<polygon class="hb" points="${o.hit}"/>`:''}${shp}${r?`<text transform="translate(${r[0]} ${r[1]}) rotate(-45)" x="0" y="4">${r[2]}</text>`:tx(t)}</g>`}
 /* 점선의 stroke 속성은 CSS가 없을 때의 기본값일 뿐, 실제 색은 app.css의 .dash{stroke:var(--map-dash)}가 정한다 */
 function mapSvg(M){
 return `<defs><clipPath id="gc"><polygon points="${M.field}"/></clipPath></defs>

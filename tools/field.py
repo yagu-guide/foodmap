@@ -18,7 +18,7 @@ PRESETS = {
     'daegu': dict(field='190,110 380,110 440,170 440,320 380,380 190,380 150,340 150,150',
                   home=(400, 340), rotate=-45, base=70),
     # 고척스카이돔: 홈 아래 가운데, 중견수 방향 위 (gocheok/data.js map.field 와 같아야 함)
-    'gocheok': dict(field=None, home=(300, 452), rotate=0, base=78),
+    'gocheok': dict(field=None, home=(300, 435), rotate=0, base=78),
 }
 DIRT = '#d4a373'
 GRASS = '#9ccb9a'

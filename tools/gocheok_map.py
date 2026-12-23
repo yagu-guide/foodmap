@@ -14,19 +14,19 @@
 """
 import argparse, math, subprocess, os, sys
 
-VIEW = (600, 640)
-O = (300, 330)                       # 경기장 중심 (구역을 각도로 자를 때 기준)
-BOT_C, BOT_R = (300, 430), 55        # 홈 뒤 백스톱 곡선
-TOP_C, TOP_R = (300, 300), 170       # 외야 펜스 곡선
-HOME = (300, 452)
+VIEW = (600, 590)
+O = (300, 320)                       # 경기장 중심 (구역을 각도로 자를 때 기준)
+TOP_C, TOP_R = (300, 300), 170       # 외야 펜스 곡선(위 반원)
+BOT_C, BOT_RY = (300, 340), 125      # 홈 뒤 곡선(아래 반타원, 가로 반지름은 TOP_R) — 아래가 V로 뾰족하지 않고 넓은 U가 되게
+HOME = (300, 435)                    # tools/field.py 의 gocheok 프리셋 home 과 같아야 함
 
 
 def field_outline(n=72):
-    """경기장 외곽: 아래 백스톱 호(30°→150°) → 왼쪽 직선 → 위 외야 호(180°→360°) → 오른쪽 직선."""
+    """경기장 외곽(돔 도면처럼 둥근 타원형): 아래 반타원(0°→180°) → 왼쪽 짧은 직선 → 위 반원(180°→360°) → 오른쪽 짧은 직선."""
     pts = []
-    for i in range(n + 1):           # 백스톱 호: 오른쪽 → 아래 → 왼쪽
-        a = math.radians(30 + 120 * i / n)
-        pts.append((BOT_C[0] + BOT_R * math.cos(a), BOT_C[1] + BOT_R * math.sin(a)))
+    for i in range(n * 2 + 1):       # 아래 반타원: 오른쪽 → 아래(홈 뒤) → 왼쪽
+        a = math.radians(180 * i / (n * 2))
+        pts.append((BOT_C[0] + TOP_R * math.cos(a), BOT_C[1] + BOT_RY * math.sin(a)))
     for i in range(n * 2 + 1):       # 외야 호: 왼쪽 → 위 → 오른쪽
         a = math.radians(180 + 180 * i / (n * 2))
         pts.append((TOP_C[0] + TOP_R * math.cos(a), TOP_C[1] + TOP_R * math.sin(a)))
@@ -81,15 +81,31 @@ def ray_hit(ring, a_deg):
     return best[1]
 
 
+def normal_at(base, p):
+    """외곽 위 점 p 에서의 바깥 법선(가장 가까운 꼭짓점의 이웃 방향 기준)."""
+    i = min(range(len(base)), key=lambda k: math.dist(base[k], p))
+    p0, p1 = base[i - 1], base[(i + 1) % len(base)]
+    tx, ty = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(tx, ty) or 1
+    nx, ny = ty / L, -tx / L
+    if (p[0] + nx - O[0]) ** 2 + (p[1] + ny - O[1]) ** 2 < (p[0] - O[0]) ** 2 + (p[1] - O[1]) ** 2:
+        nx, ny = -nx, -ny
+    return nx, ny
+
+
+def at(base, a, d):
+    """각도 a 방향 외곽 점에서 바깥 법선으로 d 만큼 떨어진 점 — 띠의 끝이 띠에 수직으로 잘리게 한다."""
+    p = ray_hit(base, a); n = normal_at(base, p)
+    return (p[0] + n[0] * d, p[1] + n[1] * d)
+
+
 def band(base, d_in, d_out, lo, hi, step=4):
-    """경기장 외곽을 d_in~d_out 만큼 띄운 띠 중 각도 lo~hi(시계 방향) 부분 다각형."""
-    inner, outer = offset(base, d_in), offset(base, d_out)
+    """경기장 외곽을 d_in~d_out 만큼 띄운 띠 중 각도 lo~hi(시계 방향) 부분 다각형.
+    d_out 에 함수(각도 → 거리)를 주면 띠 두께가 각도에 따라 바뀐다(4F: 아래는 얇게, 4F 외야와 만나는 끝은 같은 두께)."""
+    f_out = d_out if callable(d_out) else (lambda a: d_out)
     span = (hi - lo) % 360
     k = max(2, int(span / step))
     angs = [lo + span * i / k for i in range(k + 1)]
-    o = [ray_hit(outer, a) for a in angs]
-    i_ = [ray_hit(inner, a) for a in reversed(angs)]
-    return o + i_
+    return [at(base, a, f_out(a)) for a in angs] + [at(base, a, d_in) for a in reversed(angs)]
 
 
 def centroid(pts):
@@ -105,22 +121,34 @@ def fmt(pts):
 # 바깥 링(4F · 4F 외야)도 같은 거리·두께(52~86). 구역 끝은 안쪽·바깥 링이 같은 각도(-30° · 210° · 213° · 327°)에서
 # 끊기게 맞춰 고척돔처럼 경기장을 둥글게 감싸는 실루엣이 되게 했다. 링 사이 간격 8, 구역 사이 틈 3°.
 INNER, OUTER = (6, 44), (52, 86)
+FOUR_THIN = 72                       # 4F 아래(홈 뒤) 띠 바깥 거리 → 보이는 두께 20 (끝은 86, 두께 34)
+
+
+def four_out(a):
+    """4F 띠 바깥 거리: 홈 뒤(90° ±55°)는 얇게(72), 4F 외야와 만나는 끝(-30° · 210° 근처)으로 갈수록 86까지 부드럽게."""
+    t = min(1, max(0, (abs(((a - 90) + 180) % 360 - 180) - 55) / 55))
+    return FOUR_THIN + (OUTER[1] - FOUR_THIN) * (1 - math.cos(math.pi * t)) / 2
+
+
+# 4F 터치 판정(보이지 않는 히트박스): 링 사이 틈 일부(47)부터 바깥 빈 공간(104)까지 — 얇아진 띠도 손가락으로 잘 눌리게.
+FOUR_HIT = (47, 104)
 ZONES = [
     ('2F_1B',  '',   *INNER,  -30,  88,  25, 25, ['2F 1루']),
     ('2F_3B',  '',   *INNER,   92, 210, 155, 25, ['2F 3루']),
-    ('4F',     'w',  *OUTER,  -30, 210,  90, 69, ['4F']),
+    ('4F',     'w',  OUTER[0], four_out, -30, 210, 90, (OUTER[0] + FOUR_THIN) / 2, ['4F']),
     ('3F',     'gr', *INNER,  213, 327, 270, 25, ['3층 외야']),
     ('4F_OUT', 'm',  *OUTER,  213, 327, 244, 69, ['4F 외야']),  # 글자는 왼쪽 위(244°): 가운데는 좁은 폭에서 확대 버튼에 가려짐
 ]
+HIT = {'4F': (*FOUR_HIT, -30, 210)}
 
 # 출입문 표시: 좌석배치도 위치 기준. 작은 글자로 아래 3개(D·E 원정 왼쪽 · C 중앙 가운데 · A·B 홈 오른쪽)는 한 줄에 맞추고
 # F·G 외야는 위 왼쪽(오른쪽 위는 확대 버튼). 들어가는 방향을 ▲(아래 → 구장 안) · ▼(위 → 구장 안)로 표시.
 GATE_STYLE = 'font-size:10px;font-weight:600;fill:#5b6573'  # 흰 지도 바탕 대비 5.9:1
 GATES = [
     (20, 34, '▼ F·G 외야 출입문', GATE_STYLE),
-    (20, 628, '▲ D·E 원정 출입문', GATE_STYLE),
-    (300, 628, '▲ C 중앙 출입문', 'text-anchor:middle;' + GATE_STYLE),
-    (580, 628, '▲ A·B 홈 출입문', 'text-anchor:end;' + GATE_STYLE),
+    (20, 578, '▲ D·E 원정 출입문', GATE_STYLE),
+    (300, 578, '▲ C 중앙 출입문', 'text-anchor:middle;' + GATE_STYLE),
+    (580, 578, '▲ A·B 홈 출입문', 'text-anchor:end;' + GATE_STYLE),
 ]
 
 
@@ -130,9 +158,10 @@ def build():
     zones = []
     for zid, cls, d0, d1, lo, hi, la, ld, label in ZONES:
         poly = band(base, d0, d1, lo, hi)
-        lp = ray_hit(offset(base, ld), la)
+        lp = at(base, la, ld)
         lines = [[round(lp[0]), round(lp[1] + 4 + 14 * i - 7 * (len(label) - 1)), t] for i, t in enumerate(label)]
-        zones.append((zid, cls, fmt(poly), lines))
+        hit = fmt(band(base, *HIT[zid])) if zid in HIT else None
+        zones.append((zid, cls, fmt(poly), lines, hit))
     return field, zones
 
 
@@ -149,7 +178,8 @@ def main():
         svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VIEW[0]} {VIEW[1]}" width="{VIEW[0]}" height="{VIEW[1]}" style="background:#fff">',
                f'<defs><clipPath id="gc"><polygon points="{fs}"/></clipPath></defs><polygon points="{fs}" fill="#9ccb9a"/><g clip-path="url(#gc)">{deco}</g>']
         col = {'': '#e3e6ea', 'w': '#D4DCE8', 'gr': '#d3efd6', 'm': '#cdeee3'}
-        for zid, cls, pts, lines in zones:
+        for zid, cls, pts, lines, hit in zones:
+            if hit: svg.append(f'<polygon points="{hit}" fill="#ff000022"/>')
             svg.append(f'<polygon points="{pts}" fill="{col[cls]}" stroke="#fff" stroke-width="2"/>')
             svg += [f'<text x="{x}" y="{y}" font-size="11" font-weight="700" text-anchor="middle" fill="#2e3744">{t}</text>' for x, y, t in lines]
         for x, y, t, st in GATES:
@@ -159,8 +189,8 @@ def main():
         print(a.preview); return
     print(f"field:'{fs}',")
     print('fieldDeco:`' + deco + '`,')
-    print('zones:[' + ',\n'.join(f"['{z}','{c}','{p}',{l}]".replace("'", "'") for z, c, p, l in
-                                    [(z, c, p, '[' + ','.join(f"[{x},{y},'{t}']" for x, y, t in ls) + ']') for z, c, p, ls in zones]) + '],')
+    print('zones:[' + ',\n'.join(f"['{z}','{c}','{p}',[" + ','.join(f"[{x},{y},'{t}']" for x, y, t in ls) + ']'
+                                    + (f",null,{{hit:'{h}'}}" if h else '') + ']' for z, c, p, ls, h in zones) + '],')
     print('gates:[' + ','.join(f"[{x},{y},'{t}'" + (f",'{st}'" if st else '') + ']' for x, y, t, st in GATES) + ']')
 
 
