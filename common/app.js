@@ -182,9 +182,15 @@ else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));
 $('all').innerHTML=h}
 
 /* 상세 팝업 */
-document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPop(c.dataset.id)});
-function openPop(id){const s=byId(id);if(!s)return;let body='';
-s.m.forEach(x=>{if(x[0]==='#'){body+=`<div class="cat">${x.slice(1)}</div>`;return}
+/* 구역 패널(#zp) 카드에서 열면 지금 고른 구역을 넘긴다(지도 구역 선택·구역 칩·좌석 찾기 모두 이 패널을 거친다) */
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPop(c.dataset.id,c.closest('#zp')?sel:null)});
+/* 현재 구역 우선: 소제목이 그 구역 이름과 같은 묶음을 맨 위로 올리고 '현재 구역' 표시. 다른 층 묶음은 원래 순서로 아래에.
+   구역 정보가 없거나, 소제목 앞에 공통 메뉴가 있거나, 그 구역 소제목이 없으면(대구 '시그니처 푸드' 등) 원래 순서 그대로 */
+function zoneFirst(m,z){const h='#'+(ZN[z]||'');if(!z||!m.length||m[0][0]!=='#'||!m.includes(h))return{m,cur:null};
+const g=[];m.forEach(x=>{if(x[0]==='#')g.push([x]);else g[g.length-1].push(x)});const i=g.findIndex(a=>a[0]===h);
+return{m:[g[i],...g.filter((_,k)=>k!==i)].flat(),cur:h}}
+function openPop(id,z){const s=byId(id);if(!s)return;let body='';const zf=zoneFirst(s.m,z);
+zf.m.forEach(x=>{if(x[0]==='#'){body+=x===zf.cur?`<div class="cat cur">${x.slice(1)}<i>현재 구역</i></div>`:`<div class="cat">${x.slice(1)}</div>`;return}
 const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
 body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
 const thin=s.thin;

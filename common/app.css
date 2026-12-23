@@ -183,3 +183,7 @@ html{scrollbar-gutter:stable}
 /* ===== 좌석 찾기 → 매장 패널로 스크롤할 때 위쪽 여백, 좌석·구역 층이 다를 때 안내 한 줄 ===== */
 #zp{scroll-margin-top:12px}
 .zseat{margin:8px 0 10px;padding:8px 12px;border-radius:10px;background:var(--chip-bg);color:var(--accent-tx);font-size:12.5px;font-weight:600;line-height:1.45}
+
+/* ===== 팝업 '현재 구역' 소제목: 구역 패널에서 연 다층 매장은 그 구역 묶음이 맨 위 + 작은 표시 ===== */
+.cat.cur{display:flex;align-items:center;gap:6px;background:var(--chip-bg);color:var(--accent-tx)}
+.cat.cur i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--cd);color:var(--accent-tx);margin-left:auto}

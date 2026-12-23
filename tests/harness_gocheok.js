@@ -27,6 +27,10 @@ g('chips').querySelectorAll('button').forEach(b=>{b.click();R.zones[b.dataset.z]
 /* 같은 구역 재클릭 시 선택 해제 */
 const last=[...g('chips').querySelectorAll('button')].pop();last.click();
 R.zoneToggleOff={sel:selZ(),zp:g('zp').innerHTML};
+/* 구역 패널에서 연 팝업: 소제목 순서(현재 구역 우선) — 소제목이 2개 이상인 매장만 기록 */
+R.popFromZone={};
+g('chips').querySelectorAll('button').forEach(b=>{b.click();const z=b.dataset.z;g('zp').querySelectorAll('.card').forEach(c=>{c.click();const cats=[...g('pop').querySelectorAll('.cat')].map(x=>x.textContent);if(cats.length>1)(R.popFromZone[z]=R.popFromZone[z]||{})[cardName(c)]=cats;g('px').click()});b.click()});
+R.popFromZoneSel=selZ();
 /* 지도 직접 클릭 */
 R.mapClick={};
 document.querySelectorAll('#map .z').forEach(z=>{z.dispatchEvent(new MouseEvent('click',{bubbles:true}));R.mapClick[z.dataset.z]=selZ();z.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
