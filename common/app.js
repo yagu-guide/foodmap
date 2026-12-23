@@ -65,10 +65,19 @@ function loadTrend(){try{fetch('./trend.json',{cache:'no-store'}).then(r=>r.ok?r
 
 /* 좌석 찾기 (v1.2: 저장·핀 없음, 1회성 구역 이동) */
 const SEATS=new Map();PARK.seats.forEach(([,a])=>a.forEach(([n,z,s])=>SEATS.set(n,{z,s:s||n})));
-function pickZone(z){sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
+/* 좌석 층 ↔ 매장 구역 층: 화면에 보이는 이름에 적힌 층만 읽는다
+   (예: 'LEXUS 1층 테이블석' → [1], '외야 지정석 (1·2층 외야)' → [1,2], '2F 1루' → [2], '3층 외야' → [3]). 안 적혀 있으면 [] */
+const flOf=t=>{const m=String(t).match(/(\d)(?:·(\d))?층|(\d)F/);return !m?[]:m[3]?[+m[3]]:m[2]?[+m[1],+m[2]]:[+m[1]]};
+const flTxt=a=>a.join('·')+'층';
+let seatCtx=null;/* 좌석 찾기로 고른 구역일 때만 {n:좌석명, sf:좌석 층, zf:구역 층, z} (층이 다를 때만 채움) */
+function pickZone(z,ctx=null){seatCtx=ctx;sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
 function toMap(){const m=document.querySelector('.mapbox');if(m&&typeof m.scrollIntoView==='function')m.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'})}
 function goMap(z){pickZone(z);toMap();toast(`🗺️ ${ZN[z]} 위치로 이동했어요`)}
-function goSeat(n){const o=SEATS.get(n);if(!o)return;pickZone(o.z);toast(`🎫 ${n} → ${ZN[o.z]} 구역이에요`)}
+/* 좌석 찾기: 구역을 고른 뒤 매장 패널로 부드럽게 내려간다. 좌석 층과 구역 층이 둘 다 이름에 있고 겹치지 않으면
+   동선 판단 없이 '다른 층'이라는 사실만 알린다 */
+function goSeat(n){const o=SEATS.get(n);if(!o)return;const sf=flOf(n),zf=flOf(ZN[o.z]);const diff=sf.length&&zf.length&&!zf.some(f=>sf.includes(f));
+pickZone(o.z,diff?{n,sf,zf,z:o.z}:null);const p=$('zp');if(p&&typeof p.scrollIntoView==='function')p.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
+toast(`🎫 ${n} → ${ZN[o.z]} 구역이에요${diff?' (다른 층)':''}`)}
 function syncLock(){document.body.style.overflow=($('pop').innerHTML||$('sheet').innerHTML)?'hidden':''}
 function closePop(){$('pop').innerHTML='';syncLock()}
 function closeSheet(){$('sheet').innerHTML='';syncLock()}
@@ -101,7 +110,7 @@ let sel=null,hitSet=new Set(),mode='fl';
 const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
 function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
-function selectZone(id){sel=sel===id?null:id;paintMap();zonePanel();paintChips()}
+function selectZone(id){seatCtx=null;sel=sel===id?null:id;paintMap();zonePanel();paintChips()}
 /* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
 let chipTap=false;
 function paintChips(){const c=$('chips'),pad=14;c.querySelectorAll('button').forEach(b=>{const on=b.dataset.z===sel;b.textContent=ZN[b.dataset.z];b.classList.toggle('on',on);if(on&&!chipTap){const l=b.offsetLeft,r=l+b.offsetWidth;if(l<c.scrollLeft+pad)c.scrollLeft=l-pad;else if(r>c.scrollLeft+c.clientWidth-pad)c.scrollLeft=r-c.clientWidth+pad}})}
@@ -120,6 +129,7 @@ function paintMap(){$('map').querySelectorAll('.z').forEach(g=>{g.classList.togg
 
 function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>';return}
 const Z=PARK.zones[sel],zz=Z.info||[];let h=`<h4>${Z.name}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
+if(seatCtx&&seatCtx.z===sel)h+=`<p class="zseat" title="${seatCtx.n}">🎫 선택한 좌석은 ${flTxt(seatCtx.sf)}, 이 매장 구역은 ${flTxt(seatCtx.zf)}이에요</p>`;
 /* 예외 구역: empty = 입점 매장 없음 안내 / near = 자기 매장 아래에 인근 매장 묶음 */
 if(Z.empty)h+=`<div class="zinfo" style="border-left-color:#ff7a00">${Z.empty}</div>`;
 else if(Z.near){const top=zst(sel);h+=`<h4>${Z.name} 매장 (${top.length})</h4>`+grid(top.map(s=>card(s)))}
