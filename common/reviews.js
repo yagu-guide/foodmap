@@ -5,9 +5,14 @@
      · 아래 SUPABASE_URL·SUPABASE_ANON_KEY 가 채워져 있음 (anon key는 공개용 키. 보안은 DB의 RLS가 맡는다)
      · window.__NO_REVIEWS !== 1   (tests/snapshot.py 가 이 값을 넣어 회귀 기준을 네트워크와 떼어 놓는다)
      · PARK.id 가 DB에서 허용한 구장(daegu·gocheok)
-   app.js 와의 연결은 훅 두 개뿐: openPop 끝 → onPopOpen(매장 id, #pop), closePop → onPopClose().
+   app.js 와의 연결:
+     · 팝업 훅  openPop 끝 → onPopOpen(매장 id, #pop), closePop → onPopClose()
+     · window.RV = {ready, badge, sort}  → app.js 가 목록 카드 배지·'별점순' 정렬에 쓴다(꺼져 있으면 ready() false, badge '')
+     · 구장 집계를 받거나 바뀌면 window.onReviewStats() 를 불러 app.js 가 목록을 다시 그린다
 
-   표시 규칙: 소제목 '💬 한줄 후기' 뒤에 평균은 3건 이상일 때만 '★ 4.3 (12)', 1~2건이면 '(2)'만.
+   표시 기준은 아래 REVIEW_BADGE_MIN_COUNT · REVIEW_LOW_COUNT_MODE 두 상수로만 정한다(카드 배지·팝업 소제목·별점순 공통).
+     A안(지금): 1건 이상이면 '★ 4.0 (1)'      → MIN_COUNT 1, LOW_MODE 'hide'
+     B안      : 3건 이상만 '★ 4.3 (12)', 1~2건은 '(후기 2)' → MIN_COUNT 3, LOW_MODE 'count'
    평균·건수는 review_stats 뷰(전체 기준)에서만 가져온다 — 최근 20개로 평균을 계산하지 않는다.
    서버에서 온 글은 전부 textContent 로 넣는다(innerHTML 금지). 별점은 1~5 정수만 그린다. */
 (function () {
@@ -18,8 +23,12 @@
   /* window.FOODMAP_REVIEWS = {url, key} 가 있으면 그 값을 쓴다(로컬 시험용) */
   const CFG = window.FOODMAP_REVIEWS || { url: SUPABASE_URL, key: SUPABASE_ANON_KEY };
 
+  /* ── 별점 표시 기준 (A안 → B안 전환은 이 두 줄만 바꾼다) ── */
+  const REVIEW_BADGE_MIN_COUNT = 1;      // 평균 별점을 보여 줄 최소 후기 수 · 별점순 정렬 대상 기준. B안: 3
+  const REVIEW_LOW_COUNT_MODE = 'hide';  // 1건 이상이지만 기준 미만일 때: 'hide' 숨김(A안) | 'count' '(후기 2)'(B안)
+
   const PARKS = ['daegu', 'gocheok'];
-  const LIST_N = 20, MIN_AVG = 3, MIN_LEN = 2, MAX_LEN = 80, TIMEOUT = 4000, COOLDOWN = 30000;
+  const LIST_N = 20, MIN_LEN = 2, MAX_LEN = 80, TIMEOUT = 4000, COOLDOWN = 30000;
   const LS_KEY = 'fm-review-last';
   const LINK = /(https?:\/\/|www\.)/i;
 
@@ -33,10 +42,11 @@
   /* ── 네트워크 ── */
   function req(path, opt = {}) {
     const c = new AbortController();
-    pending.add(c);
+    if (!opt.keep) pending.add(c);   // keep: 팝업을 닫아도 취소하지 않는 요청(구장 집계)
     const t = setTimeout(() => c.abort(), TIMEOUT);
     const headers = Object.assign({ apikey: CFG.key, Authorization: 'Bearer ' + CFG.key }, opt.headers || {});
-    return fetch(CFG.url.replace(/\/+$/, '') + '/rest/v1/' + path, Object.assign({}, opt, { headers, signal: c.signal, cache: 'no-store' }))
+    const o = Object.assign({}, opt, { headers, signal: c.signal, cache: 'no-store' }); delete o.keep;
+    return fetch(CFG.url.replace(/\/+$/, '') + '/rest/v1/' + path, o)
       .then(r => r.ok ? r.json() : r.text().then(x => { throw new Error('HTTP ' + r.status + ' ' + x.slice(0, 200)) }))
       .finally(() => { clearTimeout(t); pending.delete(c) });
   }
@@ -54,6 +64,57 @@
   const okRating = v => Number.isInteger(v) && v >= 1 && v <= 5;
   const clean = s => String(s == null ? '' : s).trim();
   const stars = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+
+  /* ── 집계 → 표시 판단 (카드 배지·팝업 소제목·정렬이 모두 이 함수를 거친다) ── */
+  function toStat(row) {                       // 서버 행 → {cnt, avg} 또는 null(0건·이상값)
+    const cnt = row ? Number(row.cnt) : 0, avg = row ? Number(row.avg_rating) : NaN;
+    if (!Number.isInteger(cnt) || cnt <= 0) return null;
+    return { cnt, avg: isFinite(avg) && avg >= 1 && avg <= 5 ? avg : NaN };
+  }
+  const ranked = st => !!st && st.cnt >= REVIEW_BADGE_MIN_COUNT && isFinite(st.avg);
+  function statView(st) {                      // → {kind:'avg'|'count', text, label} 또는 null(숨김)
+    if (!st) return null;
+    if (ranked(st)) return { kind: 'avg', star: '★ ' + st.avg.toFixed(1), text: ` (${st.cnt})`,
+      label: `평균 별점 5점 중 ${st.avg.toFixed(1)}점, 후기 ${st.cnt}개` };
+    if (REVIEW_LOW_COUNT_MODE === 'count') return { kind: 'count', star: '', text: `(후기 ${st.cnt})`, label: `후기 ${st.cnt}개` };
+    return null;
+  }
+  /* 목록 카드 배지 HTML — 숫자만 들어가므로 이스케이프 대상 없음. 표시 모양을 바꿀 땐 이 함수만 고친다 */
+  function badgeHTML(st) {
+    const v = statView(st);
+    if (!v) return '';
+    return `<i class="rvb rvb-${v.kind}" aria-label="${v.label}">${v.star ? `<b>${v.star}</b>` : ''}${v.text}</i>`;
+  }
+
+  /* ── 구장 집계 캐시: 페이지 로드 때 한 번, 내 후기 등록·팝업 집계로 갱신 ── */
+  const STATS = new Map();   // store_id → {cnt, avg}
+  let statsReady = false;
+  function setStat(id, st) {
+    const a = STATS.get(id), same = (!a && !st) || (a && st && a.cnt === st.cnt && a.avg === st.avg);
+    if (st) STATS.set(id, st); else STATS.delete(id);
+    return !same;
+  }
+  const notify = () => { if (typeof window.onReviewStats === 'function') window.onReviewStats() };
+  function loadParkStats() {
+    if (off() || navigator.onLine === false) return;
+    req(`review_stats?select=store_id,cnt,avg_rating&park=eq.${encodeURIComponent(park())}`, { keep: true }).then(d => {
+      if (!Array.isArray(d)) return;
+      STATS.clear();
+      d.forEach(r => { const st = toStat(r); if (st && typeof r.store_id === 'string') STATS.set(r.store_id, st) });
+      statsReady = true; style(); notify();
+    }, e => console.warn('[reviews] 구장 집계 실패 — 배지·별점순 숨김', e));
+  }
+  window.RV = {
+    ready: () => statsReady && !off(),
+    badge: id => (statsReady && !off()) ? badgeHTML(STATS.get(id)) : '',
+    /* 별점순: 기준 이상 매장만 평균 내림차순 → 동점이면 건수 내림차순 → 나머지는 원래 순서 그대로 뒤에 */
+    sort: list => {
+      const idx = new Map(list.map((s, i) => [s, i]));
+      const a = list.filter(s => ranked(STATS.get(s.id))), b = list.filter(s => !ranked(STATS.get(s.id)));
+      a.sort((x, y) => { const p = STATS.get(x.id), q = STATS.get(y.id); return q.avg - p.avg || q.cnt - p.cnt || idx.get(x) - idx.get(y) });
+      return [...a, ...b];
+    }
+  };
   function ago(iso) {
     const d = new Date(iso), s = (Date.now() - d.getTime()) / 1000;
     if (!isFinite(s)) return '';
@@ -103,7 +164,17 @@
 .rvf .rvgo:disabled{opacity:.4;cursor:default}
 .rvf .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:4px;min-height:15px}
-.rvf .rvfoot .bad{color:#d14343}`;
+.rvf .rvfoot .bad{color:#d14343}
+.rvb{font-style:normal;font-weight:600;color:var(--mu);white-space:nowrap}
+.rvb b{display:inline;font-size:inherit;line-height:inherit;color:#f5a524;font-weight:700}   /* .lm b{display:block} 등 카드 b 규칙이 배지 안까지 오지 않게 */
+.lm b .rvb{font-size:12px;margin-left:6px;vertical-align:1px}
+.card>.rvb{display:block;font-size:11px;margin-top:2px}
+.rvtabs{display:flex;gap:6px;margin-top:10px}
+.rvtabs button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 0;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--mu);cursor:pointer}
+.rvtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pb.rvmode>:not(.rv){display:none}
+.pb:not(.rvmode)>.rv{display:none}
+.pb.rvmode>.rv>.cat:first-child{margin-top:0}`;
     document.head.appendChild(s);
   }
 
@@ -117,19 +188,14 @@
   }
   const valid = r => r && typeof r === 'object' && okRating(r.rating) && clean(r.content).length > 0;
 
-  function renderStats(ui, data) {
-    ui.stats.textContent = '';
-    const row = Array.isArray(data) ? data[0] : null;
-    const cnt = row ? Number(row.cnt) : 0;
-    const avg = row ? Number(row.avg_rating) : NaN;
-    if (!Number.isInteger(cnt) || cnt <= 0) return;
-    if (cnt >= MIN_AVG && isFinite(avg) && avg >= 1 && avg <= 5) {
-      ui.stats.append(el('b', null, '★ ' + avg.toFixed(1)), document.createTextNode(` (${cnt})`));
-      ui.stats.setAttribute('aria-label', `평균 별점 5점 중 ${avg.toFixed(1)}점, 후기 ${cnt}개`);
-    } else {
-      ui.stats.textContent = `(${cnt})`;
-      ui.stats.setAttribute('aria-label', `후기 ${cnt}개`);
-    }
+  function renderStats(ui, st) {
+    ui.stats.textContent = ''; ui.stats.removeAttribute('aria-label');
+    ui.tabCount(st ? st.cnt : 0);
+    const v = statView(st);
+    if (!v) return;
+    if (v.star) ui.stats.append(el('b', null, v.star));
+    ui.stats.append(document.createTextNode(v.text));
+    ui.stats.setAttribute('aria-label', v.label);
   }
   function message(ui, text, retry) {
     ui.list.textContent = '';
@@ -155,7 +221,11 @@
   }
   function loadStats(ui) {
     const id = ui.id;
-    getStats(id).then(d => { if (cur === id && ui.root.isConnected) renderStats(ui, d) },
+    getStats(id).then(d => {
+      const st = toStat(Array.isArray(d) ? d[0] : null);
+      if (statsReady && setStat(id, st)) notify();                                  // 목록 카드 배지도 맞춘다
+      if (cur === id && ui.root.isConnected) renderStats(ui, st);
+    },
       e => { if (cur === id && ui.root.isConnected) { console.warn('[reviews] 집계 실패', e); ui.stats.textContent = '' } });
   }
 
@@ -241,6 +311,8 @@
     pending.forEach(c => { try { c.abort() } catch (_) {} });
     pending.clear();
   };
+  loadParkStats();
+
   window.onPopOpen = function (id, pop) {
     window.onPopClose();
     if (off() || !id || !pop) return;
@@ -248,10 +320,22 @@
     if (!pb) return;
     style();
     cur = id;
-    const root = el('section', 'rv'); root.setAttribute('aria-label', '한줄 후기');
+    const root = el('section', 'rv'); root.id = 'rv-panel'; root.setAttribute('role', 'tabpanel'); root.setAttribute('aria-label', '한줄 후기');
     const head = el('div', 'cat rvh', '💬 한줄 후기'); const stats = el('span', 'rvs'); head.append(stats);
     const list = el('div', 'rvl'); list.setAttribute('aria-live', 'polite');
-    const ui = { id, root, stats, list };
+    /* [메뉴] / [후기 (개수)] 탭 — 위치 뱃지 안내(.chint) 바로 아래. 메뉴·안내문은 그대로 두고 .pb 에 rvmode 로 보이기만 바꾼다 */
+    const tabs = el('div', 'rvtabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', '메뉴와 후기');
+    const tMenu = el('button', null, '메뉴'), tRv = el('button', null, '후기');
+    [tMenu, tRv].forEach((b, i) => { b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0)) });
+    tRv.setAttribute('aria-controls', 'rv-panel');
+    const show = rv => { if (rv && !pb.classList.contains('rvmode')) pb.style.minHeight = pb.offsetHeight + 'px';  // 탭을 바꿔도 팝업 높이가 줄지 않게
+      pb.classList.toggle('rvmode', rv); tMenu.setAttribute('aria-selected', String(!rv)); tRv.setAttribute('aria-selected', String(rv)); pb.scrollTop = 0 };
+    tMenu.onclick = () => show(false); tRv.onclick = () => show(true);
+    tabs.append(tMenu, tRv);
+    const anchor = pop.querySelector('.ph .chint') || pop.querySelector('.ph .chips');
+    if (anchor) anchor.after(tabs); else pop.querySelector('.ph') && pop.querySelector('.ph').append(tabs);
+    const ui = { id, root, stats, list, tabCount: n => { tRv.textContent = `후기 (${n})` } };
+    if (statsReady) ui.tabCount((STATS.get(id) || { cnt: 0 }).cnt);
     root.append(head, list, form(ui));
     pb.append(root);
     load(ui);
