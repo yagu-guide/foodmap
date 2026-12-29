@@ -175,9 +175,9 @@
 .rvi .rvt{display:block;color:var(--mu);font-size:11px;margin-top:2px}
 .rvi .rvdel{margin-left:8px;font:inherit;font-size:11px;color:#d14343;background:none;border:1px solid color-mix(in srgb,#d14343 40%,transparent);border-radius:99px;padding:1px 8px;cursor:pointer}
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
-.rvm{color:var(--mu);font-size:12.5px;padding:2px 0;margin:0}   /* 폼 박스 아래 12px + 2px */
+.rvm{color:var(--mu);font-size:12.5px;padding:10px 0;margin:0}   /* 빈 목록·불러오기 안내: 좌우 0(본문 선), 구분선 아래 10px */
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
-.rvf{margin:10px 0 12px;padding:11px;border-radius:10px;background:color-mix(in srgb,var(--accent-tx) 2%,var(--cd));border:1px solid color-mix(in srgb,var(--accent-tx) 6%,var(--ln))}   /* 본문 폭 그대로(음수 마진 없음). 안쪽 여백은 네 변 같게(padding 11px) → 라벨·입력창·안내 왼쪽 / 등록·글자수 오른쪽이 박스에서 같은 거리 */
+.rvf{padding:12px 0;border-bottom:1px solid var(--ln)}   /* 박스 없이 아래 구분선으로만 나눔. 좌우 여백 0 → 라벨·입력창·안내가 탭·목록과 같은 본문 20px 선 */
 .rvf .rvstars{display:flex;align-items:center;gap:2px;height:28px;margin:0 0 10px}
 .rvf .rvlab{font-size:13px;font-weight:600;color:var(--tx);margin-right:8px}   /* float 없이 별 5개와 한 줄(flex 가운데 정렬) */
 .rvf .rvr{position:relative;cursor:pointer;font-size:24px;line-height:28px;height:28px;color:color-mix(in srgb,var(--mu) 45%,var(--cd));padding:0 2px}
