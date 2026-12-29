@@ -100,6 +100,15 @@ hr{border:0;border-top:1px solid var(--ln);margin:24px 0 8px}
 @media(max-width:600px){.kw{margin-left:-14px;margin-right:-14px;padding:0 14px;scroll-padding-inline:14px}}
 #sres:not(:empty){margin:-4px 0 24px}
 .mapbox{margin-top:0}
+/* 지도 위 안내 줄 + 범례(점 색 = 지도 구역 색) */
+.mh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:18px;margin:-6px 0 6px;font-size:11.5px;line-height:18px;color:var(--mu)}
+.mh-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-l{display:flex;gap:10px;flex:none}
+.mh-l i{font-style:normal;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.mh-l i[hidden]{display:none}
+.mh-l i::before{content:'';width:9px;height:9px;border-radius:3px}
+.mh-sel::before{background:var(--map-sel)}
+.mh-hit::before{background:#ff7a00}
 /* 2) 지도 아래 구역 칩 → 탭 */
 .qc{gap:8px;padding:12px 0 4px;scroll-padding-left:0}
 .qc button{padding:8px 14px}

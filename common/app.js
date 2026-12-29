@@ -109,6 +109,12 @@ return `<defs><clipPath id="gc"><polygon points="${M.field}"/></clipPath></defs>
 +'\n'+M.gates.map(([x,y,t,st])=>`<text class="gt" x="${x}" y="${y}"${st?` style="${st}"`:''}>${t}</text>`).join('')}
 $('map').innerHTML=mapSvg(PARK.map);
 let sel=null,hitSet=new Set(),mode='fl';
+/* 지도 위 얇은 안내 줄(지도 상자 바깥이라 줌 버튼·출입문 라벨과 안 겹침): 왼쪽 사용 안내 + 오른쪽 범례.
+   범례는 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역). 줄 높이는 고정이라 범례가 생겨도 화면이 밀리지 않는다 */
+{const h=document.createElement('div');h.id='mh';h.className='mh';
+h.innerHTML='<span class="mh-t">구역을 누르면 매장 목록이 보여요</span><span class="mh-l"><i class="mh-sel" hidden>선택</i><i class="mh-hit" hidden>검색 결과</i></span>';
+document.querySelector('.mapbox').before(h)}
+function paintLegend(){const h=$('mh');if(!h)return;h.querySelector('.mh-sel').hidden=sel===null;h.querySelector('.mh-hit').hidden=!hitSet.size}
 const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
 function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
@@ -134,7 +140,7 @@ mb.addEventListener('mousedown',e=>{if(sc>1)m0={x:e.clientX,y:e.clientY,zx,zy}})
 addEventListener('mousemove',e=>{if(!m0)return;const dx=e.clientX-m0.x,dy=e.clientY-m0.y;if(Math.hypot(dx,dy)>5)mv=true;zx=m0.zx+dx;zy=m0.zy+dy;applyZ()});
 addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
 addEventListener('resize',applyZ);
-function paintMap(){$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
+function paintMap(){paintLegend();$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
 
 function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>';return}
 const Z=PARK.zones[sel],zz=Z.info||[];let h=`<h4>${Z.name}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
