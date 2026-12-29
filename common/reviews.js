@@ -14,7 +14,11 @@
      A안(지금): 1건 이상이면 '★ 4.0 (1)'      → MIN_COUNT 1, LOW_MODE 'hide'
      B안      : 3건 이상만 '★ 4.3 (12)', 1~2건은 '(후기 2)' → MIN_COUNT 3, LOW_MODE 'count'
    평균·건수는 review_stats 뷰(전체 기준)에서만 가져온다 — 최근 20개로 평균을 계산하지 않는다.
-   서버에서 온 글은 전부 textContent 로 넣는다(innerHTML 금지). 별점은 1~5 정수만 그린다. */
+   서버에서 온 글은 전부 textContent 로 넣는다(innerHTML 금지). 별점은 1~5 정수만 그린다.
+
+   본인 삭제(B안): 등록할 때 브라우저가 만든 비밀 삭제 키(delete_key, 방문자는 읽을 수 없는 칸)를 함께 보내고,
+   localStorage 'fm-review-mine' 에 {id, key, expiresAt(5분)} 만 남긴다. 5분 안에만 그 후기에 '삭제' 버튼이 보이고,
+   삭제는 RPC delete_my_review(id, key) — 서버도 id·키 일치 + 작성 5분 이내일 때만 지운다(supabase/reviews.sql 5번). */
 (function () {
   'use strict';
   /* ── 설정: Supabase 프로젝트 값 (비어 있으면 기능 꺼짐) ── */
@@ -30,6 +34,7 @@
   const PARKS = ['daegu', 'gocheok'];
   const LIST_N = 20, MIN_LEN = 2, MAX_LEN = 80, TIMEOUT = 4000, COOLDOWN = 30000;
   const LS_KEY = 'fm-review-last';
+  const MINE_KEY = 'fm-review-mine', DELETE_WINDOW = 5 * 60 * 1000;   // 본인 삭제 가능 시간(서버 RPC와 같은 5분)
   const LINK = /(https?:\/\/|www\.)/i;
 
   const park = () => (typeof PARK === 'object' && PARK && PARK.id) || '';
@@ -54,10 +59,10 @@
   const where = id => `park=eq.${q(park())}&store_id=eq.${q(id)}`;
   const getList = id => req(`reviews?select=id,rating,content,created_at&${where(id)}&order=created_at.desc&limit=${LIST_N}`);
   const getStats = id => req(`review_stats?select=cnt,avg_rating&${where(id)}`);
-  const postReview = (id, rating, content) => req('reviews?select=id,rating,content,created_at', {
+  const postReview = (id, rating, content, key) => req('reviews?select=id,rating,content,created_at', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
-    body: JSON.stringify({ park: park(), store_id: id, rating, content })
+    body: JSON.stringify({ park: park(), store_id: id, rating, content, delete_key: key })
   });
 
   /* ── 값 검사 (서버 값도 믿지 않는다) ── */
@@ -124,6 +129,28 @@
     if (s < 86400 * 7) return Math.floor(s / 86400) + '일 전';
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   }
+  /* ── 본인 삭제용 기록: [{id, key, expiresAt}] — 만료된 건 읽을 때 지운다 ── */
+  function readMine() {
+    let a = [];
+    try { a = JSON.parse(localStorage.getItem(MINE_KEY)) || [] } catch (_) {}
+    const now = Date.now(), live = (Array.isArray(a) ? a : []).filter(x => x && Number.isInteger(x.id) && typeof x.key === 'string' && x.expiresAt > now);
+    if (live.length !== a.length) writeMine(live);
+    return live;
+  }
+  function writeMine(a) { try { a.length ? localStorage.setItem(MINE_KEY, JSON.stringify(a)) : localStorage.removeItem(MINE_KEY) } catch (_) {} }
+  const findMine = id => readMine().find(x => x.id === id);
+  const addMine = (id, key) => writeMine([...readMine().filter(x => x.id !== id), { id, key, expiresAt: Date.now() + DELETE_WINDOW }]);
+  const dropMine = id => writeMine(readMine().filter(x => x.id !== id));
+  function newKey() {                                    // UUID v4 (crypto.randomUUID 가 없으면 getRandomValues 로)
+    if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+  }
+  const deleteMine = (id, key) => req('rpc/delete_my_review', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: id, p_key: key })
+  });
+
   function last() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {} } catch (_) { return {} } }
   function setLast(text) { try { localStorage.setItem(LS_KEY, JSON.stringify({ t: Date.now(), text })) } catch (_) {} }
 
@@ -148,6 +175,8 @@
 .rvi .rvst{color:#f5a524;letter-spacing:1px;font-size:12px;margin-right:6px}
 .rvi .rvc{color:var(--tx);word-break:break-word}
 .rvi .rvt{display:block;color:var(--mu);font-size:11px;margin-top:2px}
+.rvi .rvdel{margin-left:8px;font:inherit;font-size:11px;color:#d14343;background:none;border:1px solid color-mix(in srgb,#d14343 40%,transparent);border-radius:99px;padding:1px 8px;cursor:pointer}
+.rvi .rvdel:disabled{opacity:.5;cursor:default}
 .rvm{color:var(--mu);font-size:12.5px;padding:10px 0;margin:0}
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
 .rvf{padding:10px 0 4px;border-top:1px solid var(--ln);margin-top:4px}
@@ -179,12 +208,47 @@
   }
 
   /* ── 그리기 ── */
-  function item(r) {
+  function item(r, ui) {
     const d = el('div', 'rvi');
     const st = el('span', 'rvst', stars(r.rating));
     st.setAttribute('role', 'img'); st.setAttribute('aria-label', `5점 중 ${r.rating}점`);
-    d.append(st, el('span', 'rvc', clean(r.content)), el('span', 'rvt', ago(r.created_at)));
+    const t = el('span', 'rvt', ago(r.created_at));
+    d.append(st, el('span', 'rvc', clean(r.content)), t);
+    const mine = ui && findMine(r.id);
+    if (mine) t.append(delButton(r.id, mine, d, ui));
     return d;
+  }
+  /* 5분 안에만 보이는 '삭제' — 만료되면 저절로 사라진다. 삭제 성공 시 목록에서 빼고 집계를 다시 받아 배지·탭·패널을 맞춘다 */
+  function delButton(rid, mine, row, ui) {
+    const b = el('button', 'rvdel', '삭제'); b.type = 'button';
+    b.setAttribute('aria-label', '내가 쓴 이 후기 삭제 (작성 후 5분 안에만 가능)');
+    const tm = setTimeout(() => b.remove(), Math.max(0, mine.expiresAt - Date.now()));
+    b.onclick = () => {
+      if (!findMine(rid)) { b.remove(); return }
+      if (typeof window.confirm === 'function' && !window.confirm('이 후기를 삭제할까요?')) return;
+      b.disabled = true; b.textContent = '삭제 중…';
+      const id = ui.id;
+      deleteMine(rid, mine.key).then(ok => {
+        clearTimeout(tm);
+        dropMine(rid);
+        if (cur !== id || !ui.root.isConnected) { loadStatsQuiet(id); return }
+        if (ok === true) {
+          row.remove();
+          if (!ui.list.querySelector('.rvi')) message(ui, '아직 후기가 없어요. 첫 후기를 남겨 주세요.');
+          ui.say && ui.say('후기를 삭제했어요.');
+        } else {
+          b.remove();
+          ui.say && ui.say('삭제할 수 있는 시간(5분)이 지났어요.', true);
+        }
+        loadStats(ui);
+      }, e => {
+        console.warn('[reviews] 삭제 실패', e);
+        if (!b.isConnected) return;
+        b.disabled = false; b.textContent = '삭제';
+        ui.say && ui.say('삭제하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      });
+    };
+    return b;
   }
   const valid = r => r && typeof r === 'object' && okRating(r.rating) && clean(r.content).length > 0;
 
@@ -207,7 +271,7 @@
     ui.list.textContent = '';
     const rows = (Array.isArray(data) ? data : []).filter(valid);
     if (!rows.length) { message(ui, '아직 후기가 없어요. 첫 후기를 남겨 주세요.'); return }
-    rows.forEach(r => ui.list.append(item(r)));
+    rows.forEach(r => ui.list.append(item(r, ui)));
   }
 
   function load(ui) {
@@ -218,6 +282,10 @@
     getList(id).then(d => { if (live()) renderList(ui, d) },
       e => { if (live()) { console.warn('[reviews] 목록 실패', e); message(ui, '후기를 불러오지 못했어요.', true) } });
     loadStats(ui);
+  }
+  /* 팝업이 닫힌 뒤 끝난 삭제: 화면 없이 캐시만 맞춘다 */
+  function loadStatsQuiet(id) {
+    getStats(id).then(d => { if (statsReady && setStat(id, toStat(Array.isArray(d) ? d[0] : null))) notify() }, () => {});
   }
   function loadStats(ui) {
     const id = ui.id;
@@ -256,6 +324,7 @@
     const rating = () => { const c = fs.querySelector('input:checked'); return c ? Number(c.value) : 0 };
     const wait = () => { const l = last(); return l.t ? Math.max(0, COOLDOWN - (Date.now() - l.t)) : 0 };
     const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'bad' : '' };
+    ui.say = say;
     function check() {
       const r = rating(), text = clean(inp.value), w = wait();
       labels.forEach((lb, i) => lb.classList.toggle('on', i < r));
@@ -280,15 +349,16 @@
       if (last().text === text) { say('방금 남긴 후기와 같아요', true); return }
       if (navigator.onLine === false) { say('오프라인이라 등록할 수 없어요', true); return }
       busy = true; go.disabled = true; say('등록하는 중…');
-      const id = ui.id;
-      postReview(id, r, text).then(d => {
+      const id = ui.id, key = newKey();
+      postReview(id, r, text, key).then(d => {
         setLast(text);
         busy = false;
-        if (cur !== id || !ui.root.isConnected) return;
         const row0 = Array.isArray(d) ? d[0] : null;
+        if (row0 && Number.isInteger(row0.id)) addMine(row0.id, key);                 // 팝업을 닫았어도 5분 안엔 다시 열어 지울 수 있게
+        if (cur !== id || !ui.root.isConnected) { loadStatsQuiet(id); return }
         if (valid(row0)) {
           const empty = ui.list.querySelector('.rvm'); if (empty) empty.remove();
-          ui.list.prepend(item(row0));
+          ui.list.prepend(item(row0, ui));
         }
         fs.querySelectorAll('input').forEach(x => { x.checked = false });
         inp.value = '';
