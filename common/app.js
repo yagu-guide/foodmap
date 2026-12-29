@@ -116,7 +116,14 @@ function selectZone(id){seatCtx=null;sel=sel===id?null:id;paintMap();zonePanel()
 /* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
 let chipTap=false;
 function paintChips(){const c=$('chips'),pad=14;c.querySelectorAll('button').forEach(b=>{const on=b.dataset.z===sel;b.textContent=ZN[b.dataset.z];b.classList.toggle('on',on);if(on&&!chipTap){const l=b.offsetLeft,r=l+b.offsetWidth;if(l<c.scrollLeft+pad)c.scrollLeft=l-pad;else if(r>c.scrollLeft+c.clientWidth-pad)c.scrollLeft=r-c.clientWidth+pad}})}
-$('map').onclick=e=>{if(mv)return;const g=e.target.closest('.z');if(g)selectZone(g.dataset.z)};
+/* 지도 클릭: 구역을 누르면 선택(같은 구역 다시 누르면 해제), 구역이 아닌 빈 배경을 누르면 선택 해제.
+   탭과 이동을 구분: 핀치·확대 드래그(mv) 중이었거나, 누른 곳과 뗀 곳이 6px 넘게 떨어졌으면 클릭으로 보지 않는다.
+   확대·축소 버튼(.zc)은 자체 처리(전파 막음)라 여기 오지 않고, 혹시 와도 버튼·입력 요소는 건너뛴다 */
+let pdn=null;mb.addEventListener('pointerdown',e=>{pdn={x:e.clientX,y:e.clientY}},true);
+mb.addEventListener('click',e=>{const tap=!mv&&!(pdn&&Math.hypot(e.clientX-pdn.x,e.clientY-pdn.y)>6);pdn=null;if(!tap)return;
+const g=e.target.closest('.z');if(g){selectZone(g.dataset.z);return}
+if(e.target.closest('.zc,button,a,input,select,textarea,label'))return;
+if(sel!==null)selectZone(sel)});
 document.querySelectorAll('.zc button').forEach(b=>{b.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.k;if(k==='+')setS(sc+.5);else if(k==='-')setS(sc-.5);else{sc=1;zx=0;zy=0;applyZ()}})});
 const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 mb.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=dist(e.touches);ps=sc;t1=null}else if(e.touches.length===1)t1={x:e.touches[0].clientX,y:e.touches[0].clientY,zx,zy}},{passive:false});
