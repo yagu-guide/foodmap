@@ -79,12 +79,14 @@ function goMap(z){pickZone(z);toMap();toast(`🗺️ ${ZN[z]} 위치로 이동�
    동선 판단 없이 '다른 층'이라는 사실만 알린다 */
 function goSeat(n){const o=SEATS.get(n);if(!o)return;const sf=flOf(n),zf=flOf(ZN[o.z]);const diff=sf.length&&zf.length&&!zf.some(f=>sf.includes(f));
 pickZone(o.z,diff?{n,sf,zf,z:o.z}:null);const p=$('zp');if(p&&typeof p.scrollIntoView==='function')p.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
-toast(`🎫 ${n} → ${ZN[o.z]} 구역이에요${diff?' (다른 층)':''}`)}
+toast(`${n} → ${ZN[o.z]} 구역이에요${diff?' (다른 층)':''}`)}
 function syncLock(){document.body.style.overflow=($('pop').innerHTML||$('sheet').innerHTML)?'hidden':''}
 function closePop(){$('pop').innerHTML='';syncLock();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
 function closeSheet(){$('sheet').innerHTML='';syncLock()}
-function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-label="좌석 찾기"><div class="sht"><b>🎫 좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;
-PARK.seats.forEach(([g,a])=>{h+=`<div class="sgl">${g}</div><div class="sgrid">${a.map(([n,z])=>`<button class="sbtn" data-s="${n}"><span>${n}</span><small>${ZN[z]}</small></button>`).join('')}</div>`});
+/* 티켓 아이콘: 헤더 '좌석 찾기' 버튼과 같은 라인 SVG(컬러 이모지 대신) */
+const TK='<svg class="tk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>';
+function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-label="좌석 찾기"><div class="sht"><b>${TK}좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;
+PARK.seats.forEach(([g,a])=>{h+=`<div class="sgl">${g}</div><div class="sgrid">${a.map(([n,z])=>`<button class="sbtn" data-s="${n}"><span>${n.replace(/ \(([^)]*)\)/g,' <span class="nw">($1)</span>')}</span><small>${ZN[z]}</small></button>`).join('')}</div>`});
 h+=`</div></div></div>`;
 $('sheet').innerHTML=h;document.body.style.overflow='hidden';
 $('sov').onclick=e=>{if(e.target.id==='sov'){closeSheet();return}const b=e.target.closest('.sbtn');if(b){closeSheet();goSeat(b.dataset.s)}};
@@ -109,11 +111,11 @@ return `<defs><clipPath id="gc"><polygon points="${M.field}"/></clipPath></defs>
 +'\n'+M.gates.map(([x,y,t,st])=>`<text class="gt" x="${x}" y="${y}"${st?` style="${st}"`:''}>${t}</text>`).join('')}
 $('map').innerHTML=mapSvg(PARK.map);
 let sel=null,hitSet=new Set(),mode='fl';
-/* 지도 위 얇은 안내 줄(지도 상자 바깥이라 줌 버튼·출입문 라벨과 안 겹침): 왼쪽 사용 안내 + 오른쪽 범례.
-   범례는 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역). 줄 높이는 고정이라 범례가 생겨도 화면이 밀리지 않는다 */
+/* 지도 범례(지도 바로 아래): 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역), 없으면 줄 자체가 사라짐.
+   사용 안내는 지도 아래 구역 안내 박스(#zp) 한 곳으로 통합. 지도 아래에 두어 범례가 생겨도 지도가 밀리지 않는다 */
 {const h=document.createElement('div');h.id='mh';h.className='mh';
-h.innerHTML='<span class="mh-t">구역을 누르면 매장 목록이 보여요</span><span class="mh-l"><i class="mh-sel" hidden>선택</i><i class="mh-hit" hidden>검색 결과</i></span>';
-document.querySelector('.mapbox').before(h)}
+h.innerHTML='<span class="mh-l"><i class="mh-sel" hidden>선택</i><i class="mh-hit" hidden>검색 결과</i></span>';
+document.querySelector('.mapbox').after(h)}
 function paintLegend(){const h=$('mh');if(!h)return;h.querySelector('.mh-sel').hidden=sel===null;h.querySelector('.mh-hit').hidden=!hitSet.size}
 const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
 function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
@@ -142,9 +144,9 @@ addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
 addEventListener('resize',applyZ);
 function paintMap(){paintLegend();$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
 
-function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 ‘🎫 좌석 찾기’로 티켓 좌석명을 골라 보세요.</div>';return}
+function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 <span class="tkw">‘'+TK+'좌석 찾기’</span>로 티켓 좌석명을 골라 보세요.</div>';return}
 const Z=PARK.zones[sel],zz=Z.info||[];let h=`<h4>${Z.name}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
-if(seatCtx&&seatCtx.z===sel)h+=`<p class="zseat" title="${seatCtx.n}">🎫 선택한 좌석은 ${flTxt(seatCtx.sf)}, 이 매장 구역은 ${flTxt(seatCtx.zf)}이에요</p>`;
+if(seatCtx&&seatCtx.z===sel)h+=`<p class="zseat" title="${seatCtx.n}">${TK}선택한 좌석은 ${flTxt(seatCtx.sf)}, 이 매장 구역은 ${flTxt(seatCtx.zf)}이에요</p>`;
 /* 예외 구역: empty = 입점 매장 없음 안내 / near = 자기 매장 아래에 인근 매장 묶음 */
 if(Z.empty)h+=`<div class="zinfo" style="border-left-color:#ff7a00">${Z.empty}</div>`;
 else if(Z.near){const top=zst(sel);h+=`<h4>${Z.name} 매장 (${top.length})</h4>`+grid(top.map(s=>card(s)))}
@@ -183,6 +185,9 @@ if(KW.length){const box=document.createElement('div');box.id='kw';box.className=
 box.innerHTML=KW.map(k=>`<button type="button" data-kw="${k}" aria-pressed="false">${k}</button>`).join('');
 document.querySelector('.sr').after(box);
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=$('q');q.value=q.value.trim()===b.dataset.kw?'':b.dataset.kw;search()}}
+/* 가로 스크롤 칩 페이드: 오른쪽에 더 볼 칩이 있을 때만 .fade */
+function fadeEdge(el){if(!el)return;const f=()=>el.classList.toggle('fade',el.scrollWidth-el.clientWidth-el.scrollLeft>2);el.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);f();setTimeout(f,0);return f}   /* 칩이 나중에 그려지는 경우를 위해 한 번 더 */
+const kwFade=fadeEdge($('kw')),qcFade=fadeEdge($('chips'));
 function syncKw(){const v=$('q').value.trim();document.querySelectorAll('#kw button').forEach(b=>{const on=b.dataset.kw===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 
 /* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.

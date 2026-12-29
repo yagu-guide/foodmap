@@ -171,10 +171,11 @@
 .rvi{padding:9px 0;border-bottom:1px solid var(--ln);font-size:13.5px;line-height:1.45}
 .rvi:last-child{border-bottom:0}
 .rvl>.rvi:first-child{padding-top:13px}   /* 폼 구분선 → 첫 후기 글자 14px(줄 간격 1px 포함) = 구분선 위 14px 대칭. 후기끼리 사이는 9px */
-.rvi .rvst{color:#f5a524;letter-spacing:1px;font-size:12px;margin-right:6px}
-.rvi .rvc{color:var(--tx);word-break:break-word}
-.rvi .rvt{display:block;color:var(--mu);font-size:11px;margin-top:2px}
-.rvi .rvdel{margin-left:8px;font:inherit;font-size:11px;color:#d14343;background:none;border:1px solid color-mix(in srgb,#d14343 40%,transparent);border-radius:99px;padding:1px 8px;cursor:pointer}
+.rvi .rvhd{display:flex;align-items:center;gap:8px;min-height:20px}
+.rvi .rvst{color:#f5a524;letter-spacing:1px;font-size:12px}
+.rvi .rvt{color:var(--mu);font-size:11px}
+.rvi .rvc{color:var(--tx);word-break:break-word;margin-top:2px}
+.rvi .rvdel{margin-left:auto;font:inherit;font-size:11px;color:#d14343;background:none;border:1px solid color-mix(in srgb,#d14343 40%,transparent);border-radius:99px;padding:1px 8px;cursor:pointer}
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
 .rvm{color:var(--mu);font-size:12.5px;padding:14px 0 10px;margin:0}   /* 빈 목록·불러오기 안내: 좌우 0(본문 선). 폼 구분선 → 글자 14px = 안내 글자 → 구분선 14px(대칭) */
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
@@ -189,7 +190,7 @@
 .rvf .rvin{flex:1;min-width:0;box-sizing:border-box;height:36px;font:inherit;font-size:14px;line-height:20px;color:var(--tx);background:var(--cd);border:1px solid color-mix(in srgb,var(--tx) 18%,var(--ln));border-radius:8px;padding:7px 10px}   /* 테두리는 구분선(--ln)보다 살짝 진하게 → 상자 외곽선이 안내 문구보다 먼저 읽힘. 높이 36px 고정(글꼴 따라 34.3px 등 소수점이 되지 않게) */
 .rvf .rvin:focus{outline:2px solid var(--accent-tx);outline-offset:-1px}
 .rvf .rvgo{box-sizing:border-box;height:36px;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 16px;flex:none;background:var(--accent);color:#fff;cursor:pointer}
-.rvf .rvgo:disabled{opacity:.4;cursor:default}
+.rvf .rvgo:disabled{background:var(--ln);color:var(--mu);cursor:default}   /* 비활성: 무채색(라이트·다크 모두 포인트색과 확실히 구분) */
 .rvf .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:8px;min-height:15px}   /* 안내·등록 완료 문구: 폼 박스 안쪽 맨 아래 */
 .rvf .rvfoot .bad{color:#d14343}
@@ -212,9 +213,10 @@
     const st = el('span', 'rvst', stars(r.rating));
     st.setAttribute('role', 'img'); st.setAttribute('aria-label', `5점 중 ${r.rating}점`);
     const t = el('span', 'rvt', ago(r.created_at));
-    d.append(st, el('span', 'rvc', clean(r.content)), t);
+    const hd = el('div', 'rvhd'); hd.append(st, t);                                   // 1행: 별점 · 작성 시간 · (내 글이면) 삭제
+    d.append(hd, el('div', 'rvc', clean(r.content)));                                // 2행: 본문(최대 80자, 줄바꿈 허용)
     const mine = ui && findMine(r.id);
-    if (mine) t.append(delButton(r.id, mine, d, ui));
+    if (mine) hd.append(delButton(r.id, mine, d, ui));
     return d;
   }
   /* 5분 안에만 보이는 '삭제' — 만료되면 저절로 사라진다. 삭제 성공 시 목록에서 빼고 집계를 다시 받아 배지·탭·패널을 맞춘다 */
