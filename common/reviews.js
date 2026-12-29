@@ -185,7 +185,7 @@
 .rvf .rvr input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .rvf .rvr:has(input:focus-visible){outline:2px solid var(--accent-tx);outline-offset:1px;border-radius:4px}
 .rvf .rvrow{display:flex;gap:8px;align-items:stretch}
-.rvf .rvin{flex:1;min-width:0;box-sizing:border-box;height:36px;font:inherit;font-size:14px;line-height:20px;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}   /* 높이 36px 고정(글꼴 따라 34.3px 등 소수점이 되지 않게) */
+.rvf .rvin{flex:1;min-width:0;box-sizing:border-box;height:36px;font:inherit;font-size:14px;line-height:20px;color:var(--tx);background:var(--cd);border:1px solid color-mix(in srgb,var(--tx) 18%,var(--ln));border-radius:8px;padding:7px 10px}   /* 테두리는 구분선(--ln)보다 살짝 진하게 → 상자 외곽선이 안내 문구보다 먼저 읽힘. 높이 36px 고정(글꼴 따라 34.3px 등 소수점이 되지 않게) */
 .rvf .rvin:focus{outline:2px solid var(--accent-tx);outline-offset:-1px}
 .rvf .rvgo{box-sizing:border-box;height:36px;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 16px;flex:none;background:var(--accent);color:#fff;cursor:pointer}
 .rvf .rvgo:disabled{opacity:.4;cursor:default}
