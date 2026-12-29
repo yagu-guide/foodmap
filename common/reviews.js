@@ -170,12 +170,13 @@
 .rvl{padding:0 0 2px}
 .rvi{padding:9px 0;border-bottom:1px solid var(--ln);font-size:13.5px;line-height:1.45}
 .rvi:last-child{border-bottom:0}
+.rvl>.rvi:first-child{padding-top:13px}   /* 폼 구분선 → 첫 후기 글자 14px(줄 간격 1px 포함) = 구분선 위 14px 대칭. 후기끼리 사이는 9px */
 .rvi .rvst{color:#f5a524;letter-spacing:1px;font-size:12px;margin-right:6px}
 .rvi .rvc{color:var(--tx);word-break:break-word}
 .rvi .rvt{display:block;color:var(--mu);font-size:11px;margin-top:2px}
 .rvi .rvdel{margin-left:8px;font:inherit;font-size:11px;color:#d14343;background:none;border:1px solid color-mix(in srgb,#d14343 40%,transparent);border-radius:99px;padding:1px 8px;cursor:pointer}
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
-.rvm{color:var(--mu);font-size:12.5px;padding:10px 0;margin:0}   /* 빈 목록·불러오기 안내: 좌우 0(본문 선), 구분선 아래 10px */
+.rvm{color:var(--mu);font-size:12.5px;padding:14px 0 10px;margin:0}   /* 빈 목록·불러오기 안내: 좌우 0(본문 선). 폼 구분선 → 글자 14px = 안내 글자 → 구분선 14px(대칭) */
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
 .rvf{padding:12px 0;border-bottom:1px solid var(--ln)}   /* 박스 없이 아래 구분선으로만 나눔. 좌우 여백 0 → 라벨·입력창·안내가 탭·목록과 같은 본문 20px 선 */
 .rvf .rvstars{display:flex;align-items:center;gap:2px;height:28px;margin:0 0 10px}
@@ -190,7 +191,7 @@
 .rvf .rvgo{box-sizing:border-box;height:36px;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 16px;flex:none;background:var(--accent);color:#fff;cursor:pointer}
 .rvf .rvgo:disabled{opacity:.4;cursor:default}
 .rvf .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:6px;min-height:15px}   /* 안내·등록 완료 문구: 폼 박스 안쪽 맨 아래 */
+.rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:8px;min-height:15px}   /* 안내·등록 완료 문구: 폼 박스 안쪽 맨 아래 */
 .rvf .rvfoot .bad{color:#d14343}
 .rvb{font-style:normal;font-weight:600;color:var(--mu);white-space:nowrap}
 .rvb b{display:inline;font-size:inherit;line-height:inherit;color:#f5a524;font-weight:700}   /* .lm b{display:block} 등 카드 b 규칙이 배지 안까지 오지 않게 */
@@ -201,7 +202,7 @@
 .rvtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .pb.rvmode>:not(.rv){display:none}
 .pb:not(.rvmode)>.rv{display:none}
-.pb.rvmode>.rv>.rvf:first-child{margin-top:0}`;
+.pb.rvmode>.rv>.rvf:first-child{margin-top:0;padding-top:0}   /* 탭 아래 구분선 → 첫 내용 = 본문 위 여백 14px(메뉴 탭과 같음) */`;
     document.head.appendChild(s);
   }
 
