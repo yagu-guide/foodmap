@@ -153,6 +153,7 @@
 
   function last() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {} } catch (_) { return {} } }
   function setLast(text) { try { localStorage.setItem(LS_KEY, JSON.stringify({ t: Date.now(), text })) } catch (_) {} }
+  function clearLast() { try { localStorage.removeItem(LS_KEY) } catch (_) {} }   // 본인 삭제 성공 시: 잘못 쓴 글을 지우고 바로 다시 쓸 수 있게
 
   /* ── DOM 도우미 ── */
   function el(tag, cls, text) {
@@ -231,11 +232,12 @@
       deleteMine(rid, mine.key).then(ok => {
         clearTimeout(tm);
         dropMine(rid);
+        if (ok === true) clearLast();                                                 // 30초 대기·같은 글 반복 기록을 지운다(서버 도배 방지 트리거는 그대로)
         if (cur !== id || !ui.root.isConnected) { loadStatsQuiet(id); return }
         if (ok === true) {
           row.remove();
           if (!ui.list.querySelector('.rvi')) message(ui, '아직 후기가 없어요. 첫 후기를 남겨 주세요.');
-          ui.say && ui.say('후기를 삭제했어요.');
+          ui.check && ui.check('후기를 삭제했어요. 바로 다시 쓸 수 있어요.');            // 등록 버튼 상태를 다시 계산하고 안내를 한 번만 표시
         } else {
           b.remove();
           ui.say && ui.say('삭제할 수 있는 시간(5분)이 지났어요.', true);
@@ -324,7 +326,7 @@
     const rating = () => { const c = fs.querySelector('input:checked'); return c ? Number(c.value) : 0 };
     const wait = () => { const l = last(); return l.t ? Math.max(0, COOLDOWN - (Date.now() - l.t)) : 0 };
     const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'bad' : '' };
-    ui.say = say;
+    ui.say = say; ui.check = m => { check(); if (m) say(m) };
     function check() {
       const r = rating(), text = clean(inp.value), w = wait();
       labels.forEach((lb, i) => lb.classList.toggle('on', i < r));
