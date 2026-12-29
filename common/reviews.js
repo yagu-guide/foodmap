@@ -185,9 +185,9 @@
 .rvf .rvr input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .rvf .rvr:has(input:focus-visible){outline:2px solid var(--accent-tx);outline-offset:1px;border-radius:4px}
 .rvf .rvrow{display:flex;gap:8px;align-items:stretch}
-.rvf .rvin{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+.rvf .rvin{flex:1;min-width:0;box-sizing:border-box;height:36px;font:inherit;font-size:14px;line-height:20px;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}   /* 높이 36px 고정(글꼴 따라 34.3px 등 소수점이 되지 않게) */
 .rvf .rvin:focus{outline:2px solid var(--accent-tx);outline-offset:-1px}
-.rvf .rvgo{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 16px;flex:none;background:var(--accent);color:#fff;cursor:pointer}
+.rvf .rvgo{box-sizing:border-box;height:36px;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 16px;flex:none;background:var(--accent);color:#fff;cursor:pointer}
 .rvf .rvgo:disabled{opacity:.4;cursor:default}
 .rvf .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:6px;min-height:15px}   /* 안내·등록 완료 문구: 폼 박스 안쪽 맨 아래 */
