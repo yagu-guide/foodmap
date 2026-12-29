@@ -180,7 +180,7 @@
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
 .rvm{color:var(--mu);font-size:12.5px;padding:10px 0;margin:0}
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
-.rvf{padding:10px 0 4px;border-top:1px solid var(--ln);margin-top:4px}
+.rvf{padding:10px 0 12px;border-bottom:1px solid var(--ln);margin-bottom:2px}   /* 요약 줄 바로 아래 작성 폼, 아래 구분선 뒤로 목록 */
 .rvf fieldset{border:0;margin:0 0 6px;padding:0;display:flex;align-items:center;gap:2px}
 .rvf legend{float:left;font-size:12px;color:var(--mu);margin-right:8px;padding:0}
 .rvf .rvr{position:relative;cursor:pointer;font-size:24px;line-height:1;color:var(--ln);padding:2px}
@@ -408,7 +408,7 @@
     if (anchor) anchor.after(tabs); else pop.querySelector('.ph') && pop.querySelector('.ph').append(tabs);
     const ui = { id, root, stats, list, tabCount: n => { tRv.textContent = `후기 (${n})` } };
     if (statsReady) ui.tabCount((STATS.get(id) || { cnt: 0 }).cnt);
-    root.append(head, list, form(ui));
+    root.append(head, form(ui), list);   // 요약 줄 → 작성 폼 → (구분선) → 후기 목록
     pb.append(root);
     load(ui);
   };
