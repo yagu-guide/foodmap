@@ -167,7 +167,8 @@
     if (styled) return; styled = true;
     const s = document.createElement('style');
     s.textContent = `
-.rv .rvh{display:flex;align-items:center;gap:6px}
+.rv .rvh{display:flex;align-items:center;gap:6px;min-height:20px}
+.rv .rvh.rvh0{background:transparent;padding-top:0;padding-bottom:0;min-height:0}   /* 0건: 빈 회색 바 대신 낮은 라벨 */
 .rv .rvs{margin-left:auto;font-weight:700;color:var(--tx)}
 .rv .rvs b{color:#f5a524;font-weight:700}
 .rvl{padding:0 0 2px}
@@ -178,19 +179,20 @@
 .rvi .rvt{display:block;color:var(--mu);font-size:11px;margin-top:2px}
 .rvi .rvdel{margin-left:8px;font:inherit;font-size:11px;color:#d14343;background:none;border:1px solid color-mix(in srgb,#d14343 40%,transparent);border-radius:99px;padding:1px 8px;cursor:pointer}
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
-.rvm{color:var(--mu);font-size:12.5px;padding:10px 0;margin:0}
+.rvm{color:var(--mu);font-size:12.5px;padding:2px 0;margin:0}   /* 폼 박스 아래 12px + 2px */
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
-.rvf{margin:10px 0 14px;padding:12px 12px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent-tx) 5%,var(--cd));border:1px solid color-mix(in srgb,var(--accent-tx) 14%,var(--ln))}   /* 요약 줄 아래 작성 폼: 연한 박스로 감싸 위·아래 경계를 만들고(구분선 없음), 목록과 여백 */
-.rvf fieldset{border:0;margin:0 0 6px;padding:0;display:flex;align-items:center;gap:2px}
-.rvf legend{float:left;font-size:12px;color:var(--mu);margin-right:8px;padding:0}
-.rvf .rvr{position:relative;cursor:pointer;font-size:24px;line-height:1;color:var(--ln);padding:2px}
+.rvf{margin:10px -10px 12px;padding:9px;border-radius:10px;background:color-mix(in srgb,var(--accent-tx) 3%,var(--cd));border:1px solid color-mix(in srgb,var(--accent-tx) 10%,var(--ln))}   /* 바깥선은 요약 바와 같이 본문 밖 10px, 안쪽은 네 변 모두 10px(테두리 1px + 9px) → 내용은 본문 20px 선. 배경은 헤더와 어울리게 옅게 */
+.pb.sb .rvf{margin-right:0}   /* 스크롤바가 보이면 소제목 바(.pb.sb .cat)처럼 오른쪽을 붙인다 */
+.rvf .rvstars{display:flex;align-items:center;gap:2px;height:28px;margin:0 0 10px}
+.rvf .rvlab{font-size:13px;font-weight:600;color:var(--tx);margin-right:8px}   /* float 없이 별 5개와 한 줄(flex 가운데 정렬) */
+.rvf .rvr{position:relative;cursor:pointer;font-size:24px;line-height:28px;height:28px;color:color-mix(in srgb,var(--mu) 45%,var(--cd));padding:0 2px}
 .rvf .rvr.on{color:#f5a524}
 .rvf .rvr input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .rvf .rvr:has(input:focus-visible){outline:2px solid var(--accent-tx);outline-offset:1px;border-radius:4px}
-.rvf .rvrow{display:flex;gap:6px;align-items:stretch}
+.rvf .rvrow{display:flex;gap:8px;align-items:stretch}
 .rvf .rvin{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
 .rvf .rvin:focus{outline:2px solid var(--accent-tx);outline-offset:-1px}
-.rvf .rvgo{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 14px;background:var(--accent);color:#fff;cursor:pointer}
+.rvf .rvgo{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 16px;flex:none;background:var(--accent);color:#fff;cursor:pointer}
 .rvf .rvgo:disabled{opacity:.4;cursor:default}
 .rvf .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:6px;min-height:15px}   /* 안내·등록 완료 문구: 폼 박스 안쪽 맨 아래 */
@@ -235,7 +237,7 @@
         if (ok === true) clearLast();                                                 // 30초 대기·같은 글 반복 기록을 지운다(서버 도배 방지 트리거는 그대로)
         if (cur !== id || !ui.root.isConnected) { loadStatsQuiet(id); return }
         if (ok === true) {
-          row.remove();
+          row.remove(); fitPad(ui.root.parentElement);
           if (!ui.list.querySelector('.rvi')) message(ui, '아직 후기가 없어요. 첫 후기를 남겨 주세요.');
           ui.check && ui.check('후기를 삭제했어요. 바로 다시 쓸 수 있어요.');            // 등록 버튼 상태를 다시 계산하고 안내를 한 번만 표시
         } else {
@@ -256,6 +258,7 @@
 
   function renderStats(ui, st) {
     ui.stats.textContent = ''; ui.stats.removeAttribute('aria-label');
+    ui.head.classList.toggle('rvh0', !st);
     ui.tabCount(st ? st.cnt : 0);
     const v = statView(st);
     if (!v) return;
@@ -281,7 +284,7 @@
     if (navigator.onLine === false) { message(ui, '오프라인이라 후기를 볼 수 없어요.'); return }
     message(ui, '후기를 불러오는 중…');
     const live = () => cur === id && ui.root.isConnected;
-    getList(id).then(d => { if (live()) renderList(ui, d) },
+    getList(id).then(d => { if (live()) { renderList(ui, d); fitPad(ui.root.parentElement) } },
       e => { if (live()) { console.warn('[reviews] 목록 실패', e); message(ui, '후기를 불러오지 못했어요.', true) } });
     loadStats(ui);
   }
@@ -302,7 +305,8 @@
   /* ── 입력 폼 ── */
   function form(ui) {
     const f = el('form', 'rvf'); f.noValidate = true;
-    const fs = el('fieldset'); fs.append(el('legend', null, '별점'));
+    const fs = el('div', 'rvstars'); fs.setAttribute('role', 'radiogroup');
+    const lab = el('span', 'rvlab', '별점'); lab.id = 'rv-lab-' + ui.id; fs.setAttribute('aria-labelledby', lab.id); fs.append(lab);
     const labels = [];
     for (let i = 1; i <= 5; i++) {
       const lb = el('label', 'rvr'); const r = el('input');
@@ -360,7 +364,7 @@
         if (cur !== id || !ui.root.isConnected) { loadStatsQuiet(id); return }
         if (valid(row0)) {
           const empty = ui.list.querySelector('.rvm'); if (empty) empty.remove();
-          ui.list.prepend(item(row0, ui));
+          ui.list.prepend(item(row0, ui)); fitPad(ui.root.parentElement);
         }
         fs.querySelectorAll('input').forEach(x => { x.checked = false });
         inp.value = '';
@@ -378,6 +382,16 @@
   }
 
   /* ── app.js 훅 ── */
+  /* 본문 오른쪽 여백: app.js 가 팝업을 열 때 메뉴 탭 기준으로 스크롤바 폭만큼 줄여 둔다(.sb).
+     탭을 바꾸거나 목록 길이가 바뀌면 스크롤바 유무가 달라지므로 같은 규칙으로 다시 맞춘다 → 오른쪽 끝선이 헤더·메뉴와 같은 20px */
+  function fitPad(pb) {
+    if (!pb || !pb.isConnected) return;
+    pb.style.paddingRight = '';
+    const sw = pb.offsetWidth - pb.clientWidth;
+    if (sw > 0) pb.style.paddingRight = Math.max(20 - sw, 8) + 'px';
+    pb.classList.toggle('sb', sw > 0);
+  }
+
   window.onPopClose = function () {
     cur = null;
     pending.forEach(c => { try { c.abort() } catch (_) {} });
@@ -400,13 +414,13 @@
     const tMenu = el('button', null, '메뉴'), tRv = el('button', null, '후기');
     [tMenu, tRv].forEach((b, i) => { b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0)) });
     tRv.setAttribute('aria-controls', 'rv-panel');
-    const show = rv => { if (rv && !pb.classList.contains('rvmode')) pb.style.minHeight = pb.offsetHeight + 'px';  // 탭을 바꿔도 팝업 높이가 줄지 않게
-      pb.classList.toggle('rvmode', rv); tMenu.setAttribute('aria-selected', String(!rv)); tRv.setAttribute('aria-selected', String(rv)); pb.scrollTop = 0 };
+    const show = rv => { if (rv && !pb.classList.contains('rvmode')) pb.style.minHeight = Math.min(pb.offsetHeight, 240) + 'px';  // 탭 전환 때 팝업이 덜 출렁이게(최대 240px — 빈 후기 아래 큰 여백 방지)
+      pb.classList.toggle('rvmode', rv); tMenu.setAttribute('aria-selected', String(!rv)); tRv.setAttribute('aria-selected', String(rv)); pb.scrollTop = 0; fitPad(pb) };
     tMenu.onclick = () => show(false); tRv.onclick = () => show(true);
     tabs.append(tMenu, tRv);
     const anchor = pop.querySelector('.ph .chint') || pop.querySelector('.ph .chips');
     if (anchor) anchor.after(tabs); else pop.querySelector('.ph') && pop.querySelector('.ph').append(tabs);
-    const ui = { id, root, stats, list, tabCount: n => { tRv.textContent = `후기 (${n})` } };
+    const ui = { id, root, head, stats, list, tabCount: n => { tRv.textContent = `후기 (${n})` } };
     if (statsReady) ui.tabCount((STATS.get(id) || { cnt: 0 }).cnt);
     root.append(head, form(ui), list);   // 요약 줄 → 작성 폼 → (구분선) → 후기 목록
     pb.append(root);
