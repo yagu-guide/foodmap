@@ -158,11 +158,19 @@ function sMatch(s,words){const ix=sIndex(s);let zs=null;
 for(const w of words){let z;if(ix.top.includes(w))z=ix.all;else{const set=new Set();ix.loc.forEach(([t,zz])=>{if(t.includes(w))set.add(zz)});ix.items.forEach(([t,c])=>{if(t.includes(w))c.forEach(zz=>set.add(zz))});z=[...set]}
 zs=zs?zs.filter(x=>z.includes(x)):z;if(!zs.length)return null}
 return zs}
-function search(){const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);hitSet=new Set();
+function search(){syncKw();const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);hitSet=new Set();
 if(!words.length){$('sres').innerHTML='';paintMap();return}
 const r=[];S.forEach(s=>{const z=sMatch(s,words);if(z){r.push(s);z.forEach(x=>hitSet.add(x))}});
 $('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):'<div class="empty">일치하는 매장이 없어요.</div>');paintMap()}
 $('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focus()};
+/* 추천 키워드 칩: PARK.kw 를 검색창 줄(.sr) 바로 아래 가로 칩으로. 누르면 그 키워드로 검색, 켜진 칩을 다시 누르면 검색어 해제.
+   검색어가 칩 키워드와 정확히 같을 때만 그 칩이 켜진다(직접 입력해도 같이 켜짐) */
+const KW=PARK.kw||[];
+if(KW.length){const box=document.createElement('div');box.id='kw';box.className='kw';box.setAttribute('role','group');box.setAttribute('aria-label','추천 검색어');
+box.innerHTML=KW.map(k=>`<button type="button" data-kw="${k}" aria-pressed="false">${k}</button>`).join('');
+document.querySelector('.sr').after(box);
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=$('q');q.value=q.value.trim()===b.dataset.kw?'':b.dataset.kw;search()}}
+function syncKw(){const v=$('q').value.trim();document.querySelectorAll('#kw button').forEach(b=>{const on=b.dataset.kw===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 
 /* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.
    lrow(매장, 위치 요약, 종류 뱃지 표시 여부): 아이콘 · 이름/대표 메뉴 · 종류 뱃지 · ›   (.card 라 누르면 상세 팝업) */

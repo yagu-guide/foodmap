@@ -12,6 +12,8 @@ id:'daegu',name:'삼성라이온즈파크',short:'라팍',
 theme:{accent:'#1428A0',accentDark:'#7aa2ff',chipBg:'#e8ecfa',chipBgDark:'rgba(122,162,255,.16)'},
 meta:{title:'구장별 먹거리 지도',description:'티켓 좌석으로 구역 찾고, 메뉴판과 인기 급상승 먹거리까지 한눈에'},/* og:title = title · name. head의 meta는 공유 미리보기(크롤러)용 사본이라 같은 값을 유지할 것 */
 text:{search:'매장·메뉴 검색 (예: 막창타코)',foot:'2026 시즌 입점 정보 기준 · 현장 상황에 따라 일부 메뉴·위치가 달라질 수 있어요.',naverPrefix:'대구 라이온즈파크'},
+/* 추천 키워드 칩(검색창 아래): 네이버 블로그 언급 상위 중 이 구장 검색 결과가 있는 것만 (2026-12-29 조사) */
+kw:['막창','만두','크림새우','빙수','땅콩빵','무침회'],
 zones:{
 e1:{name:'1F 외부(외야)',outside:1,info:['입장 전 · 외야(좌측) 바깥 광장 (팀스토어 인근)']},
 e3:{name:'1F 외부(3루)',outside:1,info:['입장 전 · Gate 21(3루 출입구) 앞 광장']},
