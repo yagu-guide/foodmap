@@ -170,7 +170,7 @@
 .rv .rvh{display:flex;align-items:center;gap:6px}
 .rv .rvs{margin-left:auto;font-weight:700;color:var(--tx)}
 .rv .rvs b{color:#f5a524;font-weight:700}
-.rvl{padding:2px 0}
+.rvl{padding:0 0 2px}
 .rvi{padding:9px 0;border-bottom:1px solid var(--ln);font-size:13.5px;line-height:1.45}
 .rvi:last-child{border-bottom:0}
 .rvi .rvst{color:#f5a524;letter-spacing:1px;font-size:12px;margin-right:6px}
@@ -180,7 +180,7 @@
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
 .rvm{color:var(--mu);font-size:12.5px;padding:10px 0;margin:0}
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
-.rvf{padding:10px 0 12px;border-bottom:1px solid var(--ln);margin-bottom:2px}   /* 요약 줄 바로 아래 작성 폼, 아래 구분선 뒤로 목록 */
+.rvf{margin:10px 0 14px;padding:12px 12px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent-tx) 5%,var(--cd));border:1px solid color-mix(in srgb,var(--accent-tx) 14%,var(--ln))}   /* 요약 줄 아래 작성 폼: 연한 박스로 감싸 위·아래 경계를 만들고(구분선 없음), 목록과 여백 */
 .rvf fieldset{border:0;margin:0 0 6px;padding:0;display:flex;align-items:center;gap:2px}
 .rvf legend{float:left;font-size:12px;color:var(--mu);margin-right:8px;padding:0}
 .rvf .rvr{position:relative;cursor:pointer;font-size:24px;line-height:1;color:var(--ln);padding:2px}
@@ -193,7 +193,7 @@
 .rvf .rvgo{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:0 14px;background:var(--accent);color:#fff;cursor:pointer}
 .rvf .rvgo:disabled{opacity:.4;cursor:default}
 .rvf .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:4px;min-height:15px}
+.rvf .rvfoot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mu);margin-top:6px;min-height:15px}   /* 안내·등록 완료 문구: 폼 박스 안쪽 맨 아래 */
 .rvf .rvfoot .bad{color:#d14343}
 .rvb{font-style:normal;font-weight:600;color:var(--mu);white-space:nowrap}
 .rvb b{display:inline;font-size:inherit;line-height:inherit;color:#f5a524;font-weight:700}   /* .lm b{display:block} 등 카드 b 규칙이 배지 안까지 오지 않게 */
