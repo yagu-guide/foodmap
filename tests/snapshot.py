@@ -56,6 +56,11 @@ def build_site(ref, dest):
         path = os.path.join(dest, rel)
         doc = open(path, encoding='utf-8').read()
         js = open(os.path.join(HERE, harness), encoding='utf-8').read()
+        # 한줄 후기(common/reviews.js) 격리: 네트워크 결과가 기준에 섞이지 않게 페이지 스크립트보다 먼저 끈다
+        h = doc.find('</head>')
+        if h < 0:
+            sys.exit(f'{rel}: </head> 를 찾지 못했습니다')
+        doc = doc[:h] + '<script>window.__NO_REVIEWS=1</script>' + doc[h:]
         i = doc.rfind('</body>')
         if i < 0:
             sys.exit(f'{rel}: </body> 를 찾지 못했습니다')

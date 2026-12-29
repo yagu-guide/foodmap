@@ -79,7 +79,7 @@ function goSeat(n){const o=SEATS.get(n);if(!o)return;const sf=flOf(n),zf=flOf(ZN
 pickZone(o.z,diff?{n,sf,zf,z:o.z}:null);const p=$('zp');if(p&&typeof p.scrollIntoView==='function')p.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
 toast(`🎫 ${n} → ${ZN[o.z]} 구역이에요${diff?' (다른 층)':''}`)}
 function syncLock(){document.body.style.overflow=($('pop').innerHTML||$('sheet').innerHTML)?'hidden':''}
-function closePop(){$('pop').innerHTML='';syncLock()}
+function closePop(){$('pop').innerHTML='';syncLock();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
 function closeSheet(){$('sheet').innerHTML='';syncLock()}
 function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-label="좌석 찾기"><div class="sht"><b>🎫 좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;
 PARK.seats.forEach(([g,a])=>{h+=`<div class="sgl">${g}</div><div class="sgrid">${a.map(([n,z])=>`<button class="sbtn" data-s="${n}"><span>${n}</span><small>${ZN[z]}</small></button>`).join('')}</div>`});
@@ -200,6 +200,7 @@ $('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div 
 <div class="pf"><button id="nv">네이버 블로그 후기 검색</button></div></div></div>`;
 /* 늘 보이는 스크롤바(데스크톱 마우스 환경)면 그 폭만큼 오른쪽 여백을 줄여 아이콘 박스 오른쪽 끝을 왼쪽 여백(20px)과 맞추고, 소제목 바가 스크롤바에 붙지 않게 표시(.sb) */
 {const pb=document.querySelector('#pop .pb'),sw=pb.offsetWidth-pb.clientWidth;if(sw>0){pb.style.paddingRight=Math.max(20-sw,8)+'px';pb.classList.add('sb')}}
+window.onPopOpen&&window.onPopOpen(s.id,$('pop'));/* 훅: 한줄 후기(common/reviews.js) — 꺼져 있으면 팝업 HTML을 건드리지 않는다 */
 const close=closePop;
 $('ov').onclick=e=>{if(e.target.id==='ov')close()};$('px').onclick=close;
 $('pop').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{close();goMap(b.dataset.z)});
