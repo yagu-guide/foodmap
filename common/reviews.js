@@ -13,8 +13,8 @@
 (function () {
   'use strict';
   /* ── 설정: Supabase 프로젝트 값 (비어 있으면 기능 꺼짐) ── */
-  const SUPABASE_URL = '';
-  const SUPABASE_ANON_KEY = '';
+  const SUPABASE_URL = 'https://oetmjiprjqgrlrqhqflc.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_cfwWdExF8i9mOcx2JcMJdA_35QlyAyG';  // 공개용(publishable) 키 — 보안은 RLS가 맡는다
   /* window.FOODMAP_REVIEWS = {url, key} 가 있으면 그 값을 쓴다(로컬 시험용) */
   const CFG = window.FOODMAP_REVIEWS || { url: SUPABASE_URL, key: SUPABASE_ANON_KEY };
 
