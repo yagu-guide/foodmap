@@ -10,7 +10,7 @@
      · window.RV = {ready, badge, sort}  → app.js 가 목록 카드 배지·'별점순' 정렬에 쓴다(꺼져 있으면 ready() false, badge '')
      · 구장 집계를 받거나 바뀌면 window.onReviewStats() 를 불러 app.js 가 목록을 다시 그린다
 
-   표시 기준은 아래 REVIEW_BADGE_MIN_COUNT · REVIEW_LOW_COUNT_MODE 두 상수로만 정한다(카드 배지·별점순 공통. 팝업은 탭 '후기 (n)'에 건수만).
+   표시 기준은 아래 REVIEW_BADGE_MIN_COUNT · REVIEW_LOW_COUNT_MODE 두 상수로만 정한다(카드 배지·별점순·팝업 탭 라벨 공통).
      A안(지금): 1건 이상이면 '★ 4.0 (1)'      → MIN_COUNT 1, LOW_MODE 'hide'
      B안      : 3건 이상만 '★ 4.3 (12)', 1~2건은 '(후기 2)' → MIN_COUNT 3, LOW_MODE 'count'
    평균·건수는 review_stats 뷰(전체 기준)에서만 가져온다 — 최근 20개로 평균을 계산하지 않는다.
@@ -177,8 +177,7 @@
 .rvi .rvdel:disabled{opacity:.5;cursor:default}
 .rvm{color:var(--mu);font-size:12.5px;padding:2px 0;margin:0}   /* 폼 박스 아래 12px + 2px */
 .rvm button{margin-left:6px;font:inherit;font-size:12px;color:var(--accent-tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;cursor:pointer}
-.rvf{margin:10px -10px 12px;padding:9px;border-radius:10px;background:color-mix(in srgb,var(--accent-tx) 2%,var(--cd));border:1px solid color-mix(in srgb,var(--accent-tx) 6%,var(--ln))}   /* 바깥선은 요약 바와 같이 본문 밖 10px, 안쪽은 네 변 모두 10px(테두리 1px + 9px) → 내용은 본문 20px 선. 배경·테두리는 아주 옅게 */
-.pb.sb .rvf{margin-right:0}   /* 스크롤바가 보이면 소제목 바(.pb.sb .cat)처럼 오른쪽을 붙인다 */
+.rvf{margin:10px 0 12px;padding:11px;border-radius:10px;background:color-mix(in srgb,var(--accent-tx) 2%,var(--cd));border:1px solid color-mix(in srgb,var(--accent-tx) 6%,var(--ln))}   /* 본문 폭 그대로(음수 마진 없음). 안쪽 여백은 네 변 같게(padding 11px) → 라벨·입력창·안내 왼쪽 / 등록·글자수 오른쪽이 박스에서 같은 거리 */
 .rvf .rvstars{display:flex;align-items:center;gap:2px;height:28px;margin:0 0 10px}
 .rvf .rvlab{font-size:13px;font-weight:600;color:var(--tx);margin-right:8px}   /* float 없이 별 5개와 한 줄(flex 가운데 정렬) */
 .rvf .rvr{position:relative;cursor:pointer;font-size:24px;line-height:28px;height:28px;color:color-mix(in srgb,var(--mu) 45%,var(--cd));padding:0 2px}
@@ -253,7 +252,12 @@
   const valid = r => r && typeof r === 'object' && okRating(r.rating) && clean(r.content).length > 0;
 
   /* 팝업 안 집계 표시는 탭 '후기 (n)' 건수뿐(요약 줄 없음). 평균은 목록 카드 배지에서 보인다 */
-  function renderStats(ui, st) { ui.tabCount(st ? st.cnt : 0) }
+  /* 팝업 탭 라벨: '후기 ★4.3 (12)'(평균 표시 기준 이상) · '후기 (n)'. 기준은 statView 와 같은 상수를 따른다 */
+  function tabLabel(st) {
+    const v = statView(st);
+    return v && v.kind === 'avg' ? `후기 ★${st.avg.toFixed(1)} (${st.cnt})` : `후기 (${st ? st.cnt : 0})`;
+  }
+  function renderStats(ui, st) { ui.tabStat(st) }
   function message(ui, text, retry) {
     ui.list.textContent = '';
     const p = el('p', 'rvm', text);
@@ -407,8 +411,11 @@
     tabs.append(tMenu, tRv);
     const anchor = pop.querySelector('.ph .chint') || pop.querySelector('.ph .chips');
     if (anchor) anchor.after(tabs); else pop.querySelector('.ph') && pop.querySelector('.ph').append(tabs);
-    const ui = { id, root, list, tabCount: n => { tRv.textContent = `후기 (${n})` } };
-    if (statsReady) ui.tabCount((STATS.get(id) || { cnt: 0 }).cnt);
+    const ui = { id, root, list, tabStat: st => {
+      tRv.textContent = tabLabel(st);
+      const v = statView(st); tRv.setAttribute('aria-label', v ? '후기, ' + v.label : `후기 ${st ? st.cnt : 0}개`);
+    } };
+    if (statsReady) ui.tabStat(STATS.get(id) || null);
     root.append(form(ui), list);   // 작성 폼 → 후기 목록 (요약 줄 없음 — 건수는 탭 '후기 (n)')
     pb.append(root);
     load(ui);
