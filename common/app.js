@@ -159,17 +159,27 @@ L.append(g);
    아래 값은 역보정 전(pin-k 안쪽) 단위 — 지도 좌표로는 S 배 */
 const t=g.querySelector('.pin-t');let w=0;try{w=t.getComputedTextLength()}catch(e){}
 if(!w)w=(name.length+memo.length+3)*12.5;w+=18;
-const h=23,r=h/2,TW=6,TH=7,GAP=12,up=y-S*(GAP+TH+h)>=VB[1]+2,top=up?-GAP-TH-h:GAP+TH,bot=top+h;
-let dx=0;const lo=VB[0]+4-(x-S*w/2),hi=VB[0]+VB[2]-4-(x+S*w/2);if(lo>0)dx=lo/S;else if(hi<0)dx=hi/S;
-const x0=dx-w/2,x1=dx+w/2,tx=Math.min(x1-r-TW,Math.max(x0+r+TW,0));
-const d=up?`M${x0+r} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${tx+TW}L${tx} ${bot+TH}L${tx-TW} ${bot}H${x0+r}A${r} ${r} 0 0 1 ${x0+r} ${top}Z`
- :`M${x0+r} ${top}H${tx-TW}L${tx} ${top-TH}L${tx+TW} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${x0+r}A${r} ${r} 0 0 1 ${x0+r} ${top}Z`;
-const b=g.querySelector('.pin-lb');b.setAttribute('d',d);
+const h=23,r=h/2,TW=6,TH=7,GAP=12,fitUp=y-S*(GAP+TH+h)>=VB[1]+2,fitDn=y+S*(GAP+TH+h)<=VB[1]+VB[3]-2;
+const dLo=(VB[0]+4-x)/S+w/2,dHi=(VB[0]+VB[2]-4-x)/S-w/2,dTail=w/2-r-TW;   /* 지도 안에 들어오는 dx 범위, 꼬리가 캡슐 안에 남는 한계 */
+const clampDx=v=>Math.min(dTail,Math.max(-dTail,Math.min(dHi,Math.max(dLo,v))));
+let up=fitUp||!fitDn,dx=clampDx(0);
+const b=g.querySelector('.pin-lb');
+const draw=()=>{const top=up?-GAP-TH-h:GAP+TH,bot=top+h,x0=dx-w/2,x1=dx+w/2,tx=Math.min(x1-r-TW,Math.max(x0+r+TW,0));
+b.setAttribute('d',up?`M${x0+r} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${tx+TW}L${tx} ${bot+TH}L${tx-TW} ${bot}H${x0+r}A${r} ${r} 0 0 1 ${x0+r} ${top}Z`
+ :`M${x0+r} ${top}H${tx-TW}L${tx} ${top-TH}L${tx+TW} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${x0+r}A${r} ${r} 0 0 1 ${x0+r} ${top}Z`);
 t.setAttribute('x',dx);t.setAttribute('y',top+16);
-g.querySelector('.pin-l').style.transformOrigin=`${tx}px ${up?bot+TH:top-TH}px`;
+g.querySelector('.pin-l').style.transformOrigin=`${tx}px ${up?bot+TH:top-TH}px`};
+draw();
+/* 확대 버튼(.zc) 피하기: 라벨이 버튼에 걸리면 ① 왼쪽으로 비켜 서고 ② 그래도 걸리면 위·아래를 뒤집는다(들어갈 자리가 있을 때만).
+   둘 다 안 되면 처음 자리로 두고 버튼을 반투명하게(pinDimCheck). 점(정확한 좌표)은 절대 옮기지 않는다 */
+{const zc=document.querySelector('.zc'),zr=zc&&zc.getBoundingClientRect();
+if(zr&&zr.width){const hit=()=>ovl(b.getBoundingClientRect(),zr),u=(b.getScreenCTM()||{a:1}).a||1,dx0=dx,up0=up;
+if(hit()){dx=clampDx(dx-(b.getBoundingClientRect().right-zr.left+6)/u);draw()
+ if(hit()&&(up?fitDn:fitUp)){up=!up;dx=dx0;draw();if(hit()){up=up0;dx=dx0;draw()}}
+ else if(hit()){dx=dx0;draw()}}}}
 pinArgs=[l,name];pinSc=sc;
-if(pan)panToPin();   /* 확대 중이면 핀이 화면 밖에 찍히지 않게 핀 쪽으로 이동 */
 pinOn=true;pinSel=sel;pinKey=key;
+if(pan)panToPin();   /* 확대 중이면 핀이 화면 밖에 찍히지 않게 핀 쪽으로 이동(pinOn 이 켜진 뒤여야 동작) */
 pinDimCheck();
 return true}
 /* 확대 중일 때 핀이 지도 상자 가운데 오도록 이동(1배면 아무것도 안 함) */
@@ -187,8 +197,8 @@ document.querySelector('.mapbox').after(h)}
 /* 데스크톱(1024px 이상) 2단: 지도·범례·구역 칩을 한 묶음(.mapcol)으로 — 왼쪽에 고정(sticky), 나머지는 오른쪽에서 스크롤. 모바일은 스타일 없는 div 라 지금과 같음 */
 {const mb=document.querySelector('.mapbox'),mc=document.createElement('div');mc.className='mapcol';mb.before(mc);mc.append(mb,$('mh'),$('chips'))}
 function paintLegend(){const h=$('mh');if(!h)return;h.querySelector('.mh-sel').hidden=sel===null;h.querySelector('.mh-hit').hidden=!hitSet.size}
-const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
-function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x';if(pinOn){if(pinSc!==sc)redrawPin(true);else pinDimCheck()}}
+const mb=document.querySelector('.mapbox'),mw=$('mw');let pinRaf=0,sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
+function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x';if(pinOn){if(pinSc!==sc){if(!pinRaf)pinRaf=setTimeout(()=>{pinRaf=0;if(pinOn&&pinSc!==sc)redrawPin(true)},16)}else pinDimCheck()}}   /* 핀치 중 배율이 연달아 바뀌어도 핀은 16ms에 한 번만 다시 그림 */
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
 function selectZone(id){seatCtx=null;sel=sel===id?null:id;paintMap();zonePanel();paintChips()}
 /* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
@@ -210,8 +220,9 @@ mb.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();
 const tend=e=>{if(e.touches.length===1){t1={x:e.touches[0].clientX,y:e.touches[0].clientY,zx,zy};pd=0}else if(!e.touches.length){t1=null;pd=0}setTimeout(()=>{mv=false},80)};
 mb.addEventListener('touchend',tend,{passive:false});mb.addEventListener('touchcancel',tend,{passive:false});
 mb.addEventListener('mousedown',e=>{if(sc>1)m0={x:e.clientX,y:e.clientY,zx,zy}});
-addEventListener('mousemove',e=>{if(!m0)return;const dx=e.clientX-m0.x,dy=e.clientY-m0.y;if(Math.hypot(dx,dy)>5)mv=true;zx=m0.zx+dx;zy=m0.zy+dy;applyZ()});
-addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
+addEventListener('mousemove',e=>{if(!m0)return;if(!e.buttons){m0=null;setTimeout(()=>{mv=false},80);return}   /* 창 밖에서 버튼을 놓았거나 포커스를 잃어 mouseup 을 못 받은 경우: 끌기 끝 */
+const dx=e.clientX-m0.x,dy=e.clientY-m0.y;if(Math.hypot(dx,dy)>5)mv=true;zx=m0.zx+dx;zy=m0.zy+dy;applyZ()});
+addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});addEventListener('blur',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
 addEventListener('resize',applyZ);
 function paintMap(){if(pinOn&&pinSel!==sel)hidePin();paintLegend();$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);if(g.hasAttribute('aria-pressed'))g.setAttribute('aria-pressed',g.dataset.z===sel?'true':'false');g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
 
