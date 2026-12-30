@@ -266,3 +266,13 @@ html{scrollbar-gutter:stable}
 
 /* 가로로 넘기는 칩 줄: 끝에 닿아도 페이지·뒤로 가기 제스처로 번지지 않게 */
 .qc,.kw{overscroll-behavior-x:contain}
+
+/* 검색 결과 지도 라벨의 매장 수 '(n)' */
+.z text .cnt{font-weight:800}
+/* 검색 0건 안내 + 추천어 칩 */
+.empty .et{margin:0 0 4px;font-weight:700;color:var(--tx)}
+.empty .es{margin:0 0 10px;font-size:13px;line-height:1.5}
+.ekw{display:flex;flex-wrap:wrap;gap:6px}
+.ekw button{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .16s var(--ease-out)}
+.ekw button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.ekw button:active{transform:none}}

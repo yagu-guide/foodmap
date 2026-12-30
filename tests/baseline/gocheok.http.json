@@ -437,15 +437,15 @@
    ]
   },
   "\"6,000원\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘6,000원’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"떡볶이\">떡볶이</button><button type=\"button\" data-kw=\"치킨\">치킨</button><button type=\"button\" data-kw=\"핫도그\">핫도그</button><button type=\"button\" data-kw=\"닭강정\">닭강정</button><button type=\"button\" data-kw=\"피자\">피자</button></div></div>",
    "hit": []
   },
   "\"5000\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘5000’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"떡볶이\">떡볶이</button><button type=\"button\" data-kw=\"치킨\">치킨</button><button type=\"button\" data-kw=\"핫도그\">핫도그</button><button type=\"button\" data-kw=\"닭강정\">닭강정</button><button type=\"button\" data-kw=\"피자\">피자</button></div></div>",
    "hit": []
   },
   "\"원정 출입문\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘원정 출입문’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"떡볶이\">떡볶이</button><button type=\"button\" data-kw=\"치킨\">치킨</button><button type=\"button\" data-kw=\"핫도그\">핫도그</button><button type=\"button\" data-kw=\"닭강정\">닭강정</button><button type=\"button\" data-kw=\"피자\">피자</button></div></div>",
    "hit": []
   },
   "\"우측\"": {
@@ -456,7 +456,7 @@
    ]
   },
   "\"zzz없는검색어\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘zzz없는검색어’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"떡볶이\">떡볶이</button><button type=\"button\" data-kw=\"치킨\">치킨</button><button type=\"button\" data-kw=\"핫도그\">핫도그</button><button type=\"button\" data-kw=\"닭강정\">닭강정</button><button type=\"button\" data-kw=\"피자\">피자</button></div></div>",
    "hit": []
   },
   "\"\"": {

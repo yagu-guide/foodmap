@@ -9,27 +9,27 @@
 <title>구장별 먹거리 지도</title>
 <link rel="stylesheet" href="./common/base.css?v=20261230-5">
 <style>
-/* 구장 선택 화면 전용 (공통 토큰·기본 요소는 common/base.css) */
-.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.st{background:var(--cd);border:2px solid var(--ln);border-radius:14px;padding:14px 6px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--tx)}
-.st.off{background:#eceef1;color:#9aa1ac;border-color:#e3e6ea;filter:grayscale(1);opacity:.75}
-.st.on{border-color:var(--accent);box-shadow:0 4px 14px rgba(20,40,160,.22);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 22%,transparent)}
-.st.on .nm0{color:var(--accent)}
-.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#d9dde3;color:#6b7380}
-.st.on .tag{background:var(--accent);color:#fff}
-
-/* 다크 보정 */
-.st.on .nm0{color:var(--accent-tx)}.st.on{border-color:var(--accent-tx)}
-.st.off{background:var(--ofb);color:var(--oft);border-color:var(--ofl)}.st.off .tag{background:var(--otb);color:var(--ott)}
-/* 줄바꿈: 구장명은 단어 단위로만, 배지는 한 줄 */
-.nm0{word-break:keep-all;overflow-wrap:anywhere}
-.tag{white-space:nowrap}
-/* live 카드는 구장 테마색(--pc 라이트 / --pcd 다크 글자·테두리) */
-.st.on[style]{border-color:var(--pc);box-shadow:0 4px 14px color-mix(in srgb,var(--pc) 22%,transparent)}
-.st.on[style] .nm0{color:var(--pc)}
-.st.on[style] .tag{background:var(--pc);color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st.on[style]{border-color:var(--pcd)}:root:not([data-theme="light"]) .st.on[style] .nm0{color:var(--pcd)}}
-:root[data-theme="dark"] .st.on[style]{border-color:var(--pcd)}:root[data-theme="dark"] .st.on[style] .nm0{color:var(--pcd)}
+/* 구장 선택 화면 전용 (공통 토큰·기본 요소는 common/base.css)
+   위: 운영 중인 구장 = 큰 카드(팀 테마색 + 실제 매장·구역 수) / 아래: 준비 중 구장 = 작은 태그 목록 */
+#s1{display:flex;flex-direction:column}
+.lv{display:grid;grid-template-columns:1fr;gap:12px}
+.st{font-family:inherit;color:var(--tx);cursor:pointer;text-align:left}
+.st.on{--c:var(--pc);display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;min-height:132px;background:var(--cd);border:2px solid var(--c);border-radius:16px;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 18%,transparent)}
+.st.on .rg{font-size:12px;font-weight:600;color:var(--mu)}
+.st.on .nm0{font-size:20px;font-weight:800;line-height:1.25;color:var(--c);word-break:keep-all;overflow-wrap:anywhere}
+.st.on .fx{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mu)}
+.st.on .fx b{font-size:17px;font-weight:800;color:var(--tx)}
+.st.on .go{margin-left:auto;font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+.sh2{margin:26px 0 10px;font-size:13px;font-weight:700;color:var(--mu)}
+.sn{display:flex;flex-wrap:wrap;gap:8px}
+.st.off{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--ofb);color:var(--oft);border:1px solid var(--ofl)}
+.st.off .nm0{word-break:keep-all}
+/* 다크: 카드 테두리·이름·화살표는 밝은 팀색(인라인 --pc/--pcd 중 --pcd) */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st.on{--c:var(--pcd)}}
+:root[data-theme="dark"] .st.on{--c:var(--pcd)}
+/* 넓은 화면: 큰 카드 2장 나란히, 내용은 화면 세로 가운데쯤(아래 빈 공간이 한쪽에 몰리지 않게) */
+@media(min-width:600px){.lv{grid-template-columns:1fr 1fr}.st.on{min-height:150px;padding:22px 22px 18px}.st.on .nm0{font-size:22px}}
+@media(min-width:1024px){#s1{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);justify-content:center}}
 </style></head><body><div class="wrap">
 
 <section id="s1">
@@ -43,22 +43,27 @@
 <script src="./common/base.js?v=20261230-1"></script>
 <script>
 /* 구장 목록 — id는 폴더 이름이자 경로 규칙(./{id}/)의 기준.
-   status: 'live'(매장 등록·이동 가능) | 'soon'(준비 중). badge: live 구장의 태그 문구(한 줄로 짧게).
-   color/colorDark: live 카드 테두리·이름·배지 색 = 그 구장 테마 accent / accentDark(각 {id}/data.js 의 theme 과 같게) */
+   status: 'live'(매장 등록·이동 가능) | 'soon'(준비 중).
+   live 카드 정보: region(지역·홈 팀), stores(매장 수 = {id}/data.js 의 RAW 개수), zones(구역 수 = PARK.zones 개수), updated(PARK.text.updated, 없으면 생략)
+   ※ 루트는 구장 data.js 를 불러오지 않으므로 매장을 추가·삭제하면 stores·zones 를 함께 고칠 것
+   color/colorDark: live 카드 테두리·이름 색 = 그 구장 테마 accent / accentDark(각 {id}/data.js 의 theme 과 같게) */
 const PARKS=[
  {id:'jamsil',  name:'잠실야구장',            status:'soon'},
- {id:'gocheok', name:'고척스카이돔',          status:'live', badge:'2026 등록', color:'#820024', colorDark:'#ff8fa3'},
+ {id:'gocheok', name:'고척스카이돔',          status:'live', region:'서울 · 키움 히어로즈', stores:25, zones:5, updated:'2026-12-30', color:'#820024', colorDark:'#ff8fa3'},
  {id:'incheon', name:'인천 SSG랜더스필드',    status:'soon'},
  {id:'suwon',   name:'수원 KT위즈파크',       status:'soon'},
  {id:'daejeon', name:'대전 한화생명 볼파크',  status:'soon'},
- {id:'daegu',   name:'대구 삼성라이온즈파크', status:'live', badge:'2026 등록', color:'#1428A0', colorDark:'#7aa2ff'},
+ {id:'daegu',   name:'대구 삼성라이온즈파크', status:'live', region:'대구 · 삼성 라이온즈', stores:30, zones:13, color:'#1428A0', colorDark:'#7aa2ff'},
  {id:'gwangju', name:'광주 KIA챔피언스필드',  status:'soon'},
  {id:'changwon',name:'창원 NC파크',           status:'soon'},
  {id:'sajik',   name:'부산 사직야구장',       status:'soon'}];
-const SOON_BADGE='준비 중';
 const isLive=p=>p.status==='live';
 const parkHref=p=>location.protocol==='file:'?`./${p.id}/index.html`:`./${p.id}/`;
-function renderG9(){$('g9').innerHTML=PARKS.map(p=>{const on=isLive(p);return `<button class="st ${on?'on':'off'}" data-id="${p.id}"${on&&p.color?` style="--pc:${p.color};--pcd:${p.colorDark||p.color}"`:''}><span class="nm0">${p.name}</span><span class="tag">${on?(p.badge||''):SOON_BADGE}</span></button>`}).join('')}
+function liveCard(p){return `<button class="st on" data-id="${p.id}" style="--pc:${p.color};--pcd:${p.colorDark||p.color}"><span class="rg">${p.region||''}</span><span class="nm0">${p.name}</span>`
++`<span class="fx"><span>매장 <b>${p.stores}</b>곳</span><span>구역 <b>${p.zones}</b>개</span>${p.updated?`<span>${p.updated} 기준</span>`:''}<span class="go" aria-hidden="true">지도 보기 →</span></span></button>`}
+function renderG9(){const live=PARKS.filter(isLive),soon=PARKS.filter(p=>!isLive(p));
+$('g9').innerHTML=`<div class="lv">${live.map(liveCard).join('')}</div>`
++(soon.length?`<p class="sh2">준비 중인 구장 ${soon.length}곳</p><div class="sn">${soon.map(p=>`<button class="st off" data-id="${p.id}" aria-label="${p.name} (준비 중)"><span class="nm0">${p.name}</span></button>`).join('')}</div>`:'')}
 renderG9();
 $('g9').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const p=PARKS.find(x=>x.id===b.dataset.id);if(p&&isLive(p))location.href=parkHref(p);else toast('아직 준비 중인 구장입니다')};
 </script></body></html>

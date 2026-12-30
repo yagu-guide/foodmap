@@ -420,7 +420,7 @@
    ]
   },
   "\"6,000원\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘6,000원’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"막창\">막창</button><button type=\"button\" data-kw=\"만두\">만두</button><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"빙수\">빙수</button><button type=\"button\" data-kw=\"땅콩빵\">땅콩빵</button><button type=\"button\" data-kw=\"무침회\">무침회</button></div></div>",
    "hit": []
   },
   "\"원\"": {
@@ -438,11 +438,11 @@
    ]
   },
   "\"바닐라 라떼\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘바닐라 라떼’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"막창\">막창</button><button type=\"button\" data-kw=\"만두\">만두</button><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"빙수\">빙수</button><button type=\"button\" data-kw=\"땅콩빵\">땅콩빵</button><button type=\"button\" data-kw=\"무침회\">무침회</button></div></div>",
    "hit": []
   },
   "\"zzz없는검색어\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\">일치하는 매장이 없어요.</div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (0)</h4><div class=\"empty\"><p class=\"et\">‘zzz없는검색어’ 검색 결과가 없어요.</p><p class=\"es\">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요. 이런 검색어는 어때요?</p><div class=\"ekw\" role=\"group\" aria-label=\"추천 검색어\"><button type=\"button\" data-kw=\"막창\">막창</button><button type=\"button\" data-kw=\"만두\">만두</button><button type=\"button\" data-kw=\"크림새우\">크림새우</button><button type=\"button\" data-kw=\"빙수\">빙수</button><button type=\"button\" data-kw=\"땅콩빵\">땅콩빵</button><button type=\"button\" data-kw=\"무침회\">무침회</button></div></div>",
    "hit": []
   },
   "\"\"": {

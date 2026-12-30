@@ -5,7 +5,7 @@ if(typeof toast!=='function')throw new Error('[app] common/base.js가 로드되�
 /* 구장 문구·메타·지도 전용 스타일을 문서에 적용 (마크업에는 빈 자리만 둔다) */
 (function applyPark(){const P=PARK,M=P.map,q=s=>document.querySelector(s);
 document.title=P.meta.title;q('meta[property="og:title"]').content=`${P.meta.title} · ${P.name}`;q('meta[property="og:description"]').content=P.meta.description;
-q('.pk').textContent=P.name;document.getElementById('q').placeholder=P.text.search;document.getElementById('foot').textContent=P.text.foot;
+q('.pk').textContent=P.name;document.getElementById('q').placeholder=P.text.search;document.getElementById('foot').textContent=(P.text.updated?`${P.text.updated} 갱신 · `:'')+P.text.foot;
 const svg=document.getElementById('map');svg.setAttribute('viewBox',M.viewBox);svg.setAttribute('aria-label',M.label);
 const css=[...M.zones,...M.badges].filter(z=>z[5]&&z[5].fs).map(z=>`.z[data-z=${z[0]}] text{font-size:${z[5].fs}px}`).join('');
 if(css){const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}})();
@@ -188,10 +188,20 @@ function sMatch(s,words){const ix=sIndex(s);let zs=null;
 for(const w of words){let z;if(ix.top.includes(w))z=ix.all;else{const set=new Set();ix.loc.forEach(([t,zz])=>{if(t.includes(w))set.add(zz)});ix.items.forEach(([t,c])=>{if(t.includes(w))c.forEach(zz=>set.add(zz))});z=[...set]}
 zs=zs?zs.filter(x=>z.includes(x)):z;if(!zs.length)return null}
 return zs}
-function search(){syncKw();const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);hitSet=new Set();
-if(!words.length){$('sres').innerHTML='';paintMap();return}
-const r=[];S.forEach(s=>{const z=sMatch(s,words);if(z){r.push(s);z.forEach(x=>hitSet.add(x))}});
-$('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):'<div class="empty">일치하는 매장이 없어요.</div>');paintMap()}
+/* 검색 결과 구역별 매장 수: 주황 강조 구역의 지도 라벨 끝에 ' (n)' — 검색을 지우면 원래 라벨로 */
+let hitN=new Map();
+function paintCounts(){$('map').querySelectorAll('.z').forEach(g=>{g.querySelectorAll('tspan.cnt').forEach(t=>t.remove());const n=hitN.get(g.dataset.z),ts=g.querySelectorAll('text');
+if(n&&ts.length){const t=document.createElementNS('http://www.w3.org/2000/svg','tspan');t.setAttribute('class','cnt');t.textContent=` (${n})`;ts[ts.length-1].append(t)}})}
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function search(){syncKw();const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);hitSet=new Set();hitN=new Map();
+if(!words.length){$('sres').innerHTML='';paintMap();paintCounts();return}
+const r=[];S.forEach(s=>{const z=sMatch(s,words);if(z){r.push(s);z.forEach(x=>{hitSet.add(x);hitN.set(x,(hitN.get(x)||0)+1)})}});
+$('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):emptyHtml());paintMap();paintCounts()}
+/* 검색 0건: 무엇을 해 보면 되는지 + 추천어 칩(누르면 바로 그 검색어로) */
+function emptyHtml(){const q=$('q').value.trim(),kw=(PARK.kw||[]).filter(k=>k!==q);
+return `<div class="empty"><p class="et">‘${escH(q)}’ 검색 결과가 없어요.</p><p class="es">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요.${kw.length?' 이런 검색어는 어때요?':''}</p>`+
+(kw.length?`<div class="ekw" role="group" aria-label="추천 검색어">${kw.map(k=>`<button type="button" data-kw="${escH(k)}">${escH(k)}</button>`).join('')}</div>`:'')+'</div>'}
+$('sres').addEventListener('click',e=>{const b=e.target.closest('.ekw button');if(!b)return;$('q').value=b.dataset.kw;search()});
 $('q').oninput=search;$('clr').onclick=()=>{$('q').value='';search();$('q').focus()};
 /* 추천 키워드 칩: PARK.kw 를 검색창 줄(.sr) 바로 아래 가로 칩으로. 누르면 그 키워드로 검색, 켜진 칩을 다시 누르면 검색어 해제.
    검색어가 칩 키워드와 정확히 같을 때만 그 칩이 켜진다(직접 입력해도 같이 켜짐) */

@@ -13,15 +13,19 @@
  "parks": [
   {
    "tagName": "BUTTON",
-   "className": "st off",
+   "className": "st on",
    "text": [
     {
-     "cls": "nm0",
-     "text": "잠실야구장"
+     "cls": "rg",
+     "text": "서울 · 키움 히어로즈"
     },
     {
-     "cls": "tag",
-     "text": "준비 중"
+     "cls": "nm0",
+     "text": "고척스카이돔"
+    },
+    {
+     "cls": "fx",
+     "text": "매장 25곳구역 5개2026-12-30 기준지도 보기 →"
     }
    ]
   },
@@ -30,12 +34,26 @@
    "className": "st on",
    "text": [
     {
-     "cls": "nm0",
-     "text": "고척스카이돔"
+     "cls": "rg",
+     "text": "대구 · 삼성 라이온즈"
     },
     {
-     "cls": "tag",
-     "text": "2026 등록"
+     "cls": "nm0",
+     "text": "대구 삼성라이온즈파크"
+    },
+    {
+     "cls": "fx",
+     "text": "매장 30곳구역 13개지도 보기 →"
+    }
+   ]
+  },
+  {
+   "tagName": "BUTTON",
+   "className": "st off",
+   "text": [
+    {
+     "cls": "nm0",
+     "text": "잠실야구장"
     }
    ]
   },
@@ -46,10 +64,6 @@
     {
      "cls": "nm0",
      "text": "인천 SSG랜더스필드"
-    },
-    {
-     "cls": "tag",
-     "text": "준비 중"
     }
    ]
   },
@@ -60,10 +74,6 @@
     {
      "cls": "nm0",
      "text": "수원 KT위즈파크"
-    },
-    {
-     "cls": "tag",
-     "text": "준비 중"
     }
    ]
   },
@@ -74,24 +84,6 @@
     {
      "cls": "nm0",
      "text": "대전 한화생명 볼파크"
-    },
-    {
-     "cls": "tag",
-     "text": "준비 중"
-    }
-   ]
-  },
-  {
-   "tagName": "BUTTON",
-   "className": "st on",
-   "text": [
-    {
-     "cls": "nm0",
-     "text": "대구 삼성라이온즈파크"
-    },
-    {
-     "cls": "tag",
-     "text": "2026 등록"
     }
    ]
   },
@@ -102,10 +94,6 @@
     {
      "cls": "nm0",
      "text": "광주 KIA챔피언스필드"
-    },
-    {
-     "cls": "tag",
-     "text": "준비 중"
     }
    ]
   },
@@ -116,10 +104,6 @@
     {
      "cls": "nm0",
      "text": "창원 NC파크"
-    },
-    {
-     "cls": "tag",
-     "text": "준비 중"
     }
    ]
   },
@@ -130,26 +114,29 @@
     {
      "cls": "nm0",
      "text": "부산 사직야구장"
-    },
-    {
-     "cls": "tag",
-     "text": "준비 중"
     }
    ]
   }
  ],
  "clicks": [
   {
-   "name": "잠실야구장",
-   "nav": [],
-   "toast": "아직 준비 중인 구장입니다"
-  },
-  {
    "name": "고척스카이돔",
    "nav": [
     "{ROOT}/gocheok/index.html"
    ],
    "toast": ""
+  },
+  {
+   "name": "대구 삼성라이온즈파크",
+   "nav": [
+    "{ROOT}/daegu/index.html"
+   ],
+   "toast": ""
+  },
+  {
+   "name": "잠실야구장",
+   "nav": [],
+   "toast": "아직 준비 중인 구장입니다"
   },
   {
    "name": "인천 SSG랜더스필드",
@@ -165,13 +152,6 @@
    "name": "대전 한화생명 볼파크",
    "nav": [],
    "toast": "아직 준비 중인 구장입니다"
-  },
-  {
-   "name": "대구 삼성라이온즈파크",
-   "nav": [
-    "{ROOT}/daegu/index.html"
-   ],
-   "toast": ""
   },
   {
    "name": "광주 KIA챔피언스필드",
