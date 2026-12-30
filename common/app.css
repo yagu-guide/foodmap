@@ -294,15 +294,15 @@ html{scrollbar-gutter:stable}
 #mw{position:relative}
 .zc{transition:opacity .2s var(--ease-out)}.zc.dimz{opacity:.35}.zc.dimz:hover,.zc.dimz:focus-within{opacity:1}
 #pinl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.pin-d{fill:#1b2330;stroke:#fff;stroke-width:2.2}
-.pin-r{fill:none;stroke:#1b2330;stroke-width:1.6;opacity:0}
-.pin-lb{fill:#fff}
+.pin-d{fill:var(--tx);stroke:var(--cd);stroke-width:2.2}   /* 라이트: 짙은 속·흰 테두리 / 다크: 흰 속·어두운 테두리(변수가 모드에 따라 뒤바뀜) */
+.pin-r{fill:none;stroke:var(--tx);stroke-width:1.6;opacity:0}
+.pin-lb{fill:var(--cd)}
 .pin-t{font-size:12.6px;letter-spacing:-.2px}
-.pin-n{fill:#1b2330;font-weight:700}
-.pin-s{fill:#5b6575;font-weight:500}
-/* 다크: 캡슐은 카드색 + 얇은 테두리, 점은 흰 속 + 어두운 테두리 */
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pin-lb{fill:var(--cd);stroke:var(--ln);stroke-width:1}:root:not([data-theme="light"]) .pin-n{fill:var(--tx)}:root:not([data-theme="light"]) .pin-s{fill:var(--mu)}:root:not([data-theme="light"]) .pin-d{fill:#fff;stroke:#12161d}:root:not([data-theme="light"]) .pin-r{stroke:#fff}}
-:root[data-theme="dark"] .pin-lb{fill:var(--cd);stroke:var(--ln);stroke-width:1}:root[data-theme="dark"] .pin-n{fill:var(--tx)}:root[data-theme="dark"] .pin-s{fill:var(--mu)}:root[data-theme="dark"] .pin-d{fill:#fff;stroke:#12161d}:root[data-theme="dark"] .pin-r{stroke:#fff}
+.pin-n{fill:var(--tx);font-weight:700}
+.pin-s{fill:var(--mu);font-weight:500}
+/* 다크: 캡슐에만 얇은 테두리(색은 위 변수로 자동 전환) */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pin-lb{stroke:var(--ln);stroke-width:1}}
+:root[data-theme="dark"] .pin-lb{stroke:var(--ln);stroke-width:1}
 /* 등장: 점이 톡 커지며 자리 잡고, 물결 한 번 → 라벨이 살짝 떠오름 */
 .pin-d{transform-box:fill-box;transform-origin:center;animation:pinIn .26s .18s var(--ease-out) both}
 .pin-l{animation:pinL .22s .28s var(--ease-out) both}
@@ -312,3 +312,12 @@ html{scrollbar-gutter:stable}
 @keyframes pinL{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @keyframes pinR{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(3)}}
 @media(prefers-reduced-motion:reduce){.pin-d,.pin-l{animation:none}.pin-r{display:none}.pin.out{transition:none}}
+
+/* 크기를 다시 맞춰 그린 핀(화면 회전 등)은 등장 애니메이션을 다시 하지 않음 */
+.pin.still .pin-d,.pin.still .pin-l{animation:none}.pin.still .pin-r{display:none}
+/* 지도 구역 키보드 포커스: 구역 테두리를 굵게(마우스 클릭에는 안 보임) */
+#map .z{outline:none}
+#map .z:focus-visible .sh{stroke:var(--tx);stroke-width:3.5}
+/* 누르는 영역: 팝업 위치 칩 높이 약 31px, 지도 확대 버튼 약 34px */
+.pop .chips button{padding:8px 11px;line-height:1.3}
+.zc{gap:5px}.zc button{min-width:36px;height:34px;font-size:15px}.zc .zl{height:34px;min-width:46px}
