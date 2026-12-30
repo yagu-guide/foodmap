@@ -384,7 +384,7 @@
    ]
   },
   "\"만두\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"jadam-chicken\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">자담치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"myungrang-hotdog\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🌭</span><span class=\"nm\">명랑핫도그</span><span class=\"kd\">핫도그</span><span class=\"ft\">2F 1루</span></button><button type=\"button\" class=\"card\" data-id=\"pyeonmilmil\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🥟</span><span class=\"nm\">편밀밀</span><span class=\"kd\">만두</span><span class=\"ft\">2F 1루</span></button></div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"jadam-chicken\" data-z=\"4F\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">자담치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"myungrang-hotdog\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🌭</span><span class=\"nm\">명랑핫도그</span><span class=\"kd\">핫도그</span><span class=\"ft\">2F 1루</span></button><button type=\"button\" class=\"card\" data-id=\"pyeonmilmil\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🥟</span><span class=\"nm\">편밀밀</span><span class=\"kd\">만두</span><span class=\"ft\">2F 1루</span></button></div>",
    "hit": [
     "2F_1B",
     "4F"
@@ -398,32 +398,32 @@
    ]
   },
   "\"3층 치킨\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"ttangttang-chicken\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍗</span><span class=\"nm\">땅땅치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bhc\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐓</span><span class=\"nm\">BHC</span><span class=\"kd\">치킨</span><span class=\"ft\">2F 1루 외 1곳</span></button><button type=\"button\" class=\"card\" data-id=\"bbq-myungrang\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">BBQ, 명랑핫도그</span><span class=\"kd\">치킨</span><span class=\"ft\">3F 외야</span></button></div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (3)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"ttangttang-chicken\" data-z=\"3F\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍗</span><span class=\"nm\">땅땅치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bhc\" data-z=\"3F\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐓</span><span class=\"nm\">BHC</span><span class=\"kd\">치킨</span><span class=\"ft\">2F 1루 외 1곳</span></button><button type=\"button\" class=\"card\" data-id=\"bbq-myungrang\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">BBQ, 명랑핫도그</span><span class=\"kd\">치킨</span><span class=\"ft\">3F 외야</span></button></div>",
    "hit": [
     "3F"
    ]
   },
   "\"2층 1루 치킨\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"ttangttang-chicken\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍗</span><span class=\"nm\">땅땅치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bhc\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐓</span><span class=\"nm\">BHC</span><span class=\"kd\">치킨</span><span class=\"ft\">2F 1루 외 1곳</span></button></div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"ttangttang-chicken\" data-z=\"2F_1B\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍗</span><span class=\"nm\">땅땅치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bhc\" data-z=\"2F_1B\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐓</span><span class=\"nm\">BHC</span><span class=\"kd\">치킨</span><span class=\"ft\">2F 1루 외 1곳</span></button></div>",
    "hit": [
     "2F_1B"
    ]
   },
   "\"4F\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (9)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"mexicana\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🥡</span><span class=\"nm\">멕시카나강정</span><span class=\"kd\">닭강정</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"jadam-chicken\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">자담치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bk-burger\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍔</span><span class=\"nm\">BK버거</span><span class=\"kd\">버거</span><span class=\"ft\">2F 1루 외 1곳</span></button><button type=\"button\" class=\"card\" data-id=\"shrimp-chef\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍤</span><span class=\"nm\">쉬림프쉐프</span><span class=\"kd\">새우</span><span class=\"ft\">2F 1루 외 1곳</span></button><button type=\"button\" class=\"card\" data-id=\"kachumama\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍱</span><span class=\"nm\">카츄마마</span><span class=\"kd\">식사</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"uirak\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🌶️</span><span class=\"nm\">우이락</span><span class=\"kd\">튀김</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"bbq-brussels\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍗</span><span class=\"nm\">BBQ, 브뤼셀프라이</span><span class=\"kd\">치킨</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"hero-tteokbokki\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🥘</span><span class=\"nm\">히어로떡볶이</span><span class=\"kd\">분식</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"tomntoms\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">☕</span><span class=\"nm\">탐앤탐스</span><span class=\"kd\">카페</span><span class=\"ft\">4F</span></button></div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (9)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"mexicana\" data-z=\"4F_OUT\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🥡</span><span class=\"nm\">멕시카나강정</span><span class=\"kd\">닭강정</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"jadam-chicken\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">자담치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bk-burger\" data-z=\"4F\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍔</span><span class=\"nm\">BK버거</span><span class=\"kd\">버거</span><span class=\"ft\">2F 1루 외 1곳</span></button><button type=\"button\" class=\"card\" data-id=\"shrimp-chef\" data-z=\"4F_OUT\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍤</span><span class=\"nm\">쉬림프쉐프</span><span class=\"kd\">새우</span><span class=\"ft\">2F 1루 외 1곳</span></button><button type=\"button\" class=\"card\" data-id=\"kachumama\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍱</span><span class=\"nm\">카츄마마</span><span class=\"kd\">식사</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"uirak\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🌶️</span><span class=\"nm\">우이락</span><span class=\"kd\">튀김</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"bbq-brussels\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍗</span><span class=\"nm\">BBQ, 브뤼셀프라이</span><span class=\"kd\">치킨</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"hero-tteokbokki\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🥘</span><span class=\"nm\">히어로떡볶이</span><span class=\"kd\">분식</span><span class=\"ft\">4F</span></button><button type=\"button\" class=\"card\" data-id=\"tomntoms\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">☕</span><span class=\"nm\">탐앤탐스</span><span class=\"kd\">카페</span><span class=\"ft\">4F</span></button></div>",
    "hit": [
     "4F",
     "4F_OUT"
    ]
   },
   "\"쥐포\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"olddeok\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍲</span><span class=\"nm\">올떡</span><span class=\"kd\">분식</span><span class=\"ft\">총 3곳</span></button></div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (1)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"olddeok\" data-z=\"3F\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍲</span><span class=\"nm\">올떡</span><span class=\"kd\">분식</span><span class=\"ft\">총 3곳</span></button></div>",
    "hit": [
     "3F"
    ]
   },
   "\"망고요거트\"": {
-   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"jadam-chicken\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">자담치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bk-burger\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍔</span><span class=\"nm\">BK버거</span><span class=\"kd\">버거</span><span class=\"ft\">2F 1루 외 1곳</span></button></div>",
+   "sres": "<h4 style=\"margin-top:4px\">검색 결과 (2)</h4><div class=\"cg\"><button type=\"button\" class=\"card\" data-id=\"jadam-chicken\" data-z=\"4F_OUT\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🐔</span><span class=\"nm\">자담치킨</span><span class=\"kd\">치킨</span><span class=\"ft\">총 3곳</span></button><button type=\"button\" class=\"card\" data-id=\"bk-burger\" data-z=\"4F\" aria-haspopup=\"dialog\"><span class=\"em\" aria-hidden=\"true\">🍔</span><span class=\"nm\">BK버거</span><span class=\"kd\">버거</span><span class=\"ft\">2F 1루 외 1곳</span></button></div>",
    "hit": [
     "4F",
     "4F_OUT"
@@ -476,7 +476,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 5~6번 통로 사이",
+     "toast": "명랑핫도그 · 5~6번 통로 사이",
      "closed": true
     }
    ],
@@ -491,7 +491,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 5~6번 통로 사이",
+     "toast": "꼬치닭 · 5~6번 통로 사이",
      "closed": true
     }
    ],
@@ -514,7 +514,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 4번 통로 맞은편",
+     "toast": "BHC · 4번 통로 맞은편",
      "closed": true
     }
    ],
@@ -529,7 +529,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 9번 통로 맞은편",
+     "toast": "올떡 · 9번 통로 맞은편",
      "closed": true
     },
     {
@@ -537,7 +537,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 4번 통로 맞은편",
+     "toast": "올떡 · 4번 통로 맞은편",
      "closed": true
     },
     {
@@ -545,7 +545,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 2~3번 통로 사이",
+     "toast": "올떡 · 2~3번 통로 사이",
      "closed": true
     }
    ],
@@ -560,7 +560,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 4번 통로 맞은편",
+     "toast": "편밀밀 · 4번 통로 맞은편",
      "closed": true
     }
    ],
@@ -575,7 +575,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 4번 통로 맞은편",
+     "toast": "BK버거 · 4번 통로 맞은편",
      "closed": true
     },
     {
@@ -583,7 +583,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 24~25번 통로 사이",
+     "toast": "BK버거 · 24~25번 통로 사이",
      "closed": true
     }
    ],
@@ -598,7 +598,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 3~4번 통로 사이",
+     "toast": "쉬림프쉐프 · 3~4번 통로 사이",
      "closed": true
     },
     {
@@ -606,7 +606,7 @@
      "sel": [
       "4F_OUT"
      ],
-     "toast": "📍 21~22번 통로 사이",
+     "toast": "쉬림프쉐프 · 21~22번 통로 사이",
      "closed": true
     }
    ],
@@ -621,7 +621,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 9~10번 통로 사이",
+     "toast": "매머드커피 · 9~10번 통로 사이",
      "closed": true
     },
     {
@@ -629,7 +629,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 3~4번 통로 사이",
+     "toast": "매머드커피 · 3~4번 통로 사이",
      "closed": true
     },
     {
@@ -637,7 +637,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 1~2번 통로 사이",
+     "toast": "매머드커피 · 1~2번 통로 사이",
      "closed": true
     }
    ],
@@ -652,7 +652,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 9~10번 통로 사이",
+     "toast": "땅땅치킨 · 9~10번 통로 사이",
      "closed": true
     },
     {
@@ -660,7 +660,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 3~4번 통로 사이",
+     "toast": "땅땅치킨 · 3~4번 통로 사이",
      "closed": true
     },
     {
@@ -668,7 +668,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 2~3번 통로 사이",
+     "toast": "땅땅치킨 · 2~3번 통로 사이",
      "closed": true
     }
    ],
@@ -683,7 +683,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 2번 통로 맞은편",
+     "toast": "PIZZA · 2번 통로 맞은편",
      "closed": true
     }
    ],
@@ -698,7 +698,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 11번 통로 맞은편",
+     "toast": "멕시카나강정 · 11번 통로 맞은편",
      "closed": true
     },
     {
@@ -706,7 +706,7 @@
      "sel": [
       "2F_1B"
      ],
-     "toast": "📍 2번 통로 맞은편",
+     "toast": "멕시카나강정 · 2번 통로 맞은편",
      "closed": true
     },
     {
@@ -714,7 +714,7 @@
      "sel": [
       "4F_OUT"
      ],
-     "toast": "📍 25~26번 통로 사이",
+     "toast": "멕시카나강정 · 25~26번 통로 사이",
      "closed": true
     }
    ],
@@ -729,7 +729,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 11번 통로 맞은편",
+     "toast": "스테프핫도그 · 11번 통로 맞은편",
      "closed": true
     }
    ],
@@ -744,7 +744,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 9~10번 통로 사이",
+     "toast": "초장집 · 9~10번 통로 사이",
      "closed": true
     }
    ],
@@ -759,7 +759,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 9~10번 통로 사이",
+     "toast": "마왕족발 · 9~10번 통로 사이",
      "closed": true
     }
    ],
@@ -782,7 +782,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 28~29번 통로 사이",
+     "toast": "자담치킨 · 28~29번 통로 사이",
      "closed": true
     },
     {
@@ -790,7 +790,7 @@
      "sel": [
       "4F_OUT"
      ],
-     "toast": "📍 25~26번 통로 사이",
+     "toast": "자담치킨 · 25~26번 통로 사이",
      "closed": true
     }
    ],
@@ -805,7 +805,7 @@
      "sel": [
       "2F_3B"
      ],
-     "toast": "📍 8번 통로 맞은편",
+     "toast": "스트릿츄러스 · 8번 통로 맞은편",
      "closed": true
     },
     {
@@ -813,7 +813,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 4번 통로 맞은편",
+     "toast": "스트릿츄러스 · 4번 통로 맞은편",
      "closed": true
     }
    ],
@@ -828,7 +828,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 1번 통로 맞은편",
+     "toast": "브뤼셀프라이 · 1번 통로 맞은편",
      "closed": true
     }
    ],
@@ -843,7 +843,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 1~2번 통로 사이",
+     "toast": "피자/스테프핫도그 · 1~2번 통로 사이",
      "closed": true
     }
    ],
@@ -858,7 +858,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 2~3번 통로 사이",
+     "toast": "PHILLY DOME · 2~3번 통로 사이",
      "closed": true
     }
    ],
@@ -873,7 +873,7 @@
      "sel": [
       "3F"
      ],
-     "toast": "📍 4번 통로 맞은편",
+     "toast": "BBQ, 명랑핫도그 · 4번 통로 맞은편",
      "closed": true
     }
    ],
@@ -888,7 +888,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 28~29번 통로 사이",
+     "toast": "카츄마마 · 28~29번 통로 사이",
      "closed": true
     }
    ],
@@ -903,7 +903,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 28~29번 통로 사이",
+     "toast": "우이락 · 28~29번 통로 사이",
      "closed": true
     }
    ],
@@ -918,7 +918,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 26~27번 통로 사이",
+     "toast": "BBQ, 브뤼셀프라이 · 26~27번 통로 사이",
      "closed": true
     }
    ],
@@ -933,7 +933,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 24~25번 통로 사이",
+     "toast": "히어로떡볶이 · 24~25번 통로 사이",
      "closed": true
     }
    ],
@@ -948,7 +948,7 @@
      "sel": [
       "4F"
      ],
-     "toast": "📍 24~25번 통로 사이",
+     "toast": "탐앤탐스 · 24~25번 통로 사이",
      "closed": true
     }
    ],

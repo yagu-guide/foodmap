@@ -34,7 +34,7 @@ const sumTxt=s=>{const n=s.l.length;const ins=s.l.filter(l=>!isOutL(l)),f0=ins.l
 const rvB=s=>window.RV?window.RV.badge(s.id):'',
 /* 카드·목록 행: 배지가 없거나 아직 집계 전이면 같은 높이의 빈 줄을 둬서, 집계가 늦게 와도 카드·아래 목록이 밀리지 않게 */
 rvSlot=s=>rvB(s)||(window.RV&&window.RV.on&&window.RV.on()?'<i class="rvb rvb-wait" aria-hidden="true">&nbsp;</i>':''),rvOn=()=>!!(window.RV&&window.RV.ready());
-const card=(s,f)=>`<button type="button" class="card" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="nm">${s.n.replace('·','·<wbr>')}</span><span class="kd">${s.k}</span>${rvSlot(s)}${f?`<span class="ft">${f}</span>`:''}</button>`;
+const card=(s,f,z)=>`<button type="button" class="card" data-id="${s.id}"${z?` data-z="${z}"`:''} aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="nm">${s.n.replace('·','·<wbr>')}</span><span class="kd">${s.k}</span>${rvSlot(s)}${f?`<span class="ft">${f}</span>`:''}</button>`;
 const grid=a=>`<div class="cg">${a.join('')}</div>`;
 
 /* ===== v2.0 트렌드 (trend.json 자동 연동 · 실패 시 SAMPLE_TREND 폴백) ===== */
@@ -76,7 +76,7 @@ const flTxt=a=>a.join('·')+'층';
 let seatCtx=null;/* 좌석 찾기로 고른 구역일 때만 {n:좌석명, sf:좌석 층, zf:구역 층, z} (층이 다를 때만 채움) */
 function pickZone(z,ctx=null){seatCtx=ctx;sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
 function toMap(){const m=document.querySelector('.mapbox');if(m&&typeof m.scrollIntoView==='function')m.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'})}
-function goMap(z,l,name){pickZone(z);focusOn($('zp'));toMap();const pin=!!(l&&name&&showPin(l,name));toast(pin?`📍 ${l.split(':')[1]}`:`🗺️ ${ZN[z]} 위치로 이동했어요`)}
+function goMap(z,l,name){pickZone(z);focusOn($('zp'));toMap();const pin=!!(l&&name&&showPin(l,name));if(!pin)hidePin();toast(pin?`${name} · ${l.split(':')[1]}`:`🗺️ ${ZN[z]} 위치로 이동했어요`,pin?3000:0)}
 /* 좌석 찾기: 구역을 고른 뒤 매장 패널로 부드럽게 내려간다. 좌석 층과 구역 층이 둘 다 이름에 있고 겹치지 않으면
    동선 판단 없이 '다른 층'이라는 사실만 알린다 */
 function goSeat(n){const o=SEATS.get(n);if(!o)return;const sf=flOf(n),zf=flOf(ZN[o.z]);const diff=sf.length&&zf.length&&!zf.some(f=>sf.includes(f));
@@ -94,7 +94,8 @@ function backFrom(){const f=popFrom;popFrom=null;if(f)focusOn(f.c.isConnected?f.
 function leaveFx(host){const n=host.firstElementChild;if(!n)return;const src=[n,...n.querySelectorAll('*')],c=n.cloneNode(true),dst=[c,...c.querySelectorAll('*')];
 dst.forEach(e=>e.removeAttribute('id'));c.classList.add('out');c.setAttribute('aria-hidden','true');c.inert=true;host.after(c);
 src.forEach((e,i)=>{if(e.scrollTop&&dst[i])dst[i].scrollTop=e.scrollTop});let gone=false;const rm=()=>{if(!gone){gone=true;c.remove()}};c.addEventListener('animationend',e=>{if(e.target!==c)rm()});setTimeout(rm,400)}
-function closePop(){leaveFx($('pop'));$('pop').innerHTML='';syncLock();backFrom();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
+function closePop(){if(!$('pop').innerHTML)return;leaveFx($('pop'));$('pop').innerHTML='';syncLock();backFrom();window.onPopClose&&window.onPopClose();
+if(pinFresh){pinFresh=false;redrawPin(false)}}   /* 팝업 뒤에서 새로 찍힌 핀은 팝업이 걷힐 때 등장 애니메이션을 다시 보여 준다 *//* 훅: common/reviews.js(없으면 무시) */
 function closeSheet(){const on=!!$('sheet').innerHTML;leaveFx($('sheet'));$('sheet').innerHTML='';syncLock();if(on)focusOn($('my'))}
 /* 티켓 아이콘: 헤더 '좌석 찾기' 버튼과 같은 라인 SVG(컬러 이모지 대신) */
 const TK='<svg class="tk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>';
@@ -129,7 +130,7 @@ $('map').innerHTML=mapSvg(PARK.map);
    · 조건: 구장 지도에 통로 좌표(PARK.map.aisles)가 있고 위치 메모에 'N번 통로'가 있을 때만 — 없으면(대구, 메모 없는 매장) 아무것도 안 함
    · 지우는 때: 핀을 띄울 때와 구역 선택이 달라지면(다른 구역 선택·선택 해제, paintMap). 팝업을 닫는 것만으로는 지우지 않는다
    다크 모드에서 지도 전체에 걸리는 어둡게 필터를 피하려고 지도와 같은 좌표계의 투명한 층(#pinl)을 #mw 안에 겹친다(확대·이동도 함께 따라감) */
-const AIS=PARK.map.aisles||null,SVGNS='http://www.w3.org/2000/svg';let pinOn=false,pinSel=null,pinKey='',pinArgs=null;
+const AIS=PARK.map.aisles||null,SVGNS='http://www.w3.org/2000/svg';let pinOn=false,pinSel=null,pinKey='',pinArgs=null,pinSc=1,pinFresh=false;
 const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function polyAt(P,t){const sg=P.slice(1).map((b,i)=>Math.hypot(b[0]-P[i][0],b[1]-P[i][1]));let d=t*sg.reduce((a,b)=>a+b,0);
 for(let i=0;i<sg.length;i++){if(d<=sg[i]){const r=sg[i]?d/sg[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*r,P[i][1]+(P[i+1][1]-P[i][1])*r]}d-=sg[i]}return P[P.length-1]}
@@ -140,7 +141,7 @@ return polyAt(a.path.split(' ').map(q=>q.split(',').map(Number)),((k1+k2)/2-f+.5
 function pinDim(on){const zc=document.querySelector('.zc');if(zc)zc.classList.toggle('dimz',!!on)}
 const ovl=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
 function hidePin(now){pinOn=false;pinKey='';pinDim(false);const L=$('pinl');if(!L)return;L.querySelectorAll('.pin').forEach(g=>{if(now||reduced()){g.remove();return}g.classList.add('out');setTimeout(()=>g.remove(),180)})}
-function showPin(l,name){const pt=aislePt(l);if(!pt)return false;
+function showPin(l,name,pan=true){const pt=aislePt(l);if(!pt){hidePin();return false}   /* 그릴 수 없으면 이전 매장 핀도 지운다(다른 매장 핀이 남아 엉뚱한 곳을 가리키지 않게) */
 const key=name+'|'+l;if(pinOn&&pinKey===key){pinSel=sel;return true}   /* 같은 핀이면 다시 그리지 않음(팝업 → 칩 연속 동작에서 깜빡임 방지) */
 hidePin(true);
 let L=$('pinl');if(!L){L=document.createElementNS(SVGNS,'svg');L.id='pinl';L.setAttribute('viewBox',PARK.map.viewBox);L.setAttribute('aria-hidden','true');
@@ -148,7 +149,7 @@ L.innerHTML='<defs><filter id="pinsh" x="-30%" y="-60%" width="160%" height="240
 const VB=PARK.map.viewBox.split(' ').map(Number),[x,y]=pt,memo=l.split(':')[1].replace(/ 사이$/,'');
 /* 화면 배율 역보정: 지도가 좁은 화면에서 줄어들어도(390px ≈ 0.61배) 핀 글자는 실제 화면에서 약 11.5px 이상.
    지도 확대(배율 버튼)와는 무관하게 #mw 의 실제 폭(변형 전)으로 잰다. 넓은 화면(배율 ≥ 0.91)에서는 그대로 1배 */
-const kk=($('mw').offsetWidth||VB[2])/VB[2],S=Math.max(1,11.5/12.6/kk);
+const kk=($('mw').offsetWidth||VB[2])/VB[2],S=Math.max(1,11.5/12.6/kk)/(sc||1);   /* 지도 확대(sc)만큼 줄여 화면 크기 유지 */
 const g=document.createElementNS(SVGNS,'g');g.setAttribute('class','pin');g.setAttribute('transform',`translate(${x} ${y})`);
 g.innerHTML=`<g class="pin-k" transform="scale(${+S.toFixed(3)})"><g class="pin-l"><path class="pin-lb" filter="url(#pinsh)"/><text class="pin-t" text-anchor="middle"><tspan class="pin-n">${escH(name)}</tspan><tspan class="pin-s"> · ${escH(memo)}</tspan></text></g>`+
 `<circle class="pin-r" r="5.5"/><circle class="pin-d" r="5.5"/></g>`;
@@ -166,11 +167,17 @@ const d=up?`M${x0+r} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${tx+TW}L${tx
 const b=g.querySelector('.pin-lb');b.setAttribute('d',d);
 t.setAttribute('x',dx);t.setAttribute('y',top+16);
 g.querySelector('.pin-l').style.transformOrigin=`${tx}px ${up?bot+TH:top-TH}px`;
-pinArgs=[l,name];
+pinArgs=[l,name];pinSc=sc;
+if(pan)panToPin();   /* 확대 중이면 핀이 화면 밖에 찍히지 않게 핀 쪽으로 이동 */
 pinOn=true;pinSel=sel;pinKey=key;
-const zc=document.querySelector('.zc');if(zc){const r=zc.getBoundingClientRect();pinDim([g.querySelector('.pin-d'),b].some(e=>ovl(e.getBoundingClientRect(),r)))}
+pinDimCheck();
 return true}
-{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!pinOn||!pinArgs)return;const ps=pinSel;pinKey='';showPin(...pinArgs);pinSel=ps;$('pinl')&&$('pinl').querySelectorAll('.pin').forEach(g=>g.classList.add('still'))},150)})}
+/* 확대 중일 때 핀이 지도 상자 가운데 오도록 이동(1배면 아무것도 안 함) */
+function panToPin(){if(!pinOn||!pinArgs||sc<=1)return;const pt=aislePt(pinArgs[0]);if(!pt)return;const VB=PARK.map.viewBox.split(' ').map(Number),m=$('mw'),W=m.offsetWidth,H=m.offsetHeight,kk=W/VB[2];zx=-((pt[0]-VB[0])*kk-W/2)*sc;zy=-((pt[1]-VB[1])*kk-H/2)*sc;applyZ()}
+function pinDimCheck(){const zc=document.querySelector('.zc'),g=$('pinl')&&$('pinl').querySelector('.pin:not(.out)');if(!zc||!g){pinDim(false);return}const r=zc.getBoundingClientRect();pinDim([g.querySelector('.pin-d'),g.querySelector('.pin-lb')].some(e=>e&&ovl(e.getBoundingClientRect(),r)))}
+/* 같은 핀을 새 배율로 다시 그림(화면 크기·지도 확대 변경). still = 등장 애니메이션 생략 */
+function redrawPin(still){if(!pinOn||!pinArgs)return;const ps=pinSel;pinKey='';showPin(pinArgs[0],pinArgs[1],false);pinSel=ps;if(still&&$('pinl'))$('pinl').querySelectorAll('.pin').forEach(g=>g.classList.add('still'))}
+{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>redrawPin(true),150)})}
 let sel=null,hitSet=new Set(),mode='fl';
 /* 지도 범례(지도 바로 아래): 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역), 없으면 줄 자체가 사라짐.
    사용 안내는 지도 아래 구역 안내 박스(#zp) 한 곳으로 통합. 지도 아래에 두어 범례가 생겨도 지도가 밀리지 않는다 */
@@ -181,7 +188,7 @@ document.querySelector('.mapbox').after(h)}
 {const mb=document.querySelector('.mapbox'),mc=document.createElement('div');mc.className='mapcol';mb.before(mc);mc.append(mb,$('mh'),$('chips'))}
 function paintLegend(){const h=$('mh');if(!h)return;h.querySelector('.mh-sel').hidden=sel===null;h.querySelector('.mh-hit').hidden=!hitSet.size}
 const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
-function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
+function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x';if(pinOn){if(pinSc!==sc)redrawPin(true);else pinDimCheck()}}
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
 function selectZone(id){seatCtx=null;sel=sel===id?null:id;paintMap();zonePanel();paintChips()}
 /* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
@@ -196,7 +203,7 @@ mb.addEventListener('click',e=>{const tap=!mv&&!(pdn&&Math.hypot(e.clientX-pdn.x
 const g=e.target.closest('.z');if(g){selectZone(g.dataset.z);return}
 if(e.target.closest('.zc,button,a,input,select,textarea,label'))return;
 if(sel!==null)selectZone(sel)});
-document.querySelectorAll('.zc button').forEach(b=>{b.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.k;if(k==='+')setS(sc+.5);else if(k==='-')setS(sc-.5);else{sc=1;zx=0;zy=0;applyZ()}})});
+document.querySelectorAll('.zc button').forEach(b=>{b.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});b.addEventListener('mousedown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.k;if(k==='+')setS(sc+.5);else if(k==='-')setS(sc-.5);else{sc=1;zx=0;zy=0;applyZ()}if(k!=='r')panToPin()})});   /* 핀이 떠 있으면 확대 버튼은 핀 쪽으로 확대 */
 const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 mb.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=dist(e.touches);ps=sc;t1=null}else if(e.touches.length===1)t1={x:e.touches[0].clientX,y:e.touches[0].clientY,zx,zy}},{passive:false});
 mb.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();mv=true;if(pd)setS(ps*dist(e.touches)/pd)}else if(e.touches.length===1&&sc>1&&t1){e.preventDefault();const dx=e.touches[0].clientX-t1.x,dy=e.touches[0].clientY-t1.y;if(Math.hypot(dx,dy)>6)mv=true;zx=t1.zx+dx;zy=t1.zy+dy;applyZ()}},{passive:false});
@@ -246,8 +253,8 @@ if(n&&ts.length){const t=document.createElementNS('http://www.w3.org/2000/svg','
 const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function search(){syncKw();const words=$('q').value.split(/\s+/).map(norm).filter(Boolean);hitSet=new Set();hitN=new Map();
 if(!words.length){$('sres').innerHTML='';paintMap();paintCounts();return}
-const r=[];S.forEach(s=>{const z=sMatch(s,words);if(z){r.push(s);z.forEach(x=>{hitSet.add(x);hitN.set(x,(hitN.get(x)||0)+1)})}});
-$('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s)))):emptyHtml());paintMap();paintCounts()}
+const r=[],rz=new Map();S.forEach(s=>{const z=sMatch(s,words);if(z){r.push(s);if(z.length===1&&s.l.length>1)rz.set(s,z[0]);z.forEach(x=>{hitSet.add(x);hitN.set(x,(hitN.get(x)||0)+1)})}});
+$('sres').innerHTML=`<h4 style="margin-top:4px">검색 결과 (${r.length})</h4>`+(r.length?grid(r.map(s=>card(s,sumTxt(s),rz.get(s)))):emptyHtml());paintMap();paintCounts()}
 /* 검색 0건: 무엇을 해 보면 되는지 + 추천어 칩(누르면 바로 그 검색어로) */
 function emptyHtml(){const q=$('q').value.trim(),kw=(PARK.kw||[]).filter(k=>k!==q);
 return `<div class="empty"><p class="et">‘${escH(q)}’ 검색 결과가 없어요.</p><p class="es">메뉴 이름을 짧게 줄여 보거나(예: ‘새우’, ‘치킨’) 매장 이름으로 찾아보세요.${kw.length?' 이런 검색어는 어때요?':''}</p>`+
@@ -301,7 +308,7 @@ function zoneFirst(m,z){const h='#'+(ZN[z]||'');if(!z||!m.length||m[0][0]!=='#'|
 const g=[];m.forEach(x=>{if(x[0]==='#')g.push([x]);else g[g.length-1].push(x)});const i=g.findIndex(a=>a[0]===h);
 return{m:[g[i],...g.filter((_,k)=>k!==i)].flat(),cur:h}}
 function openPop(id,z){const s=byId(id);if(!s)return;let body='';const zf=zoneFirst(s.m,z);
-{const pl=z?s.l.find(l=>zid(l)===z):s.l.length===1?s.l[0]:null;if(pl)showPin(pl,s.n)}   /* 팝업 뒤 지도에 바로 핀(조건은 위 '매장 핀' 설명) */
+{const pl=z?s.l.find(l=>zid(l)===z):s.l.length===1?s.l[0]:null,was=pinKey;if(!(pl&&showPin(pl,s.n)))hidePin();else if(pinKey!==was)pinFresh=true}   /* 팝업 뒤 지도에 바로 핀(조건은 위 '매장 핀' 설명) */
 zf.m.forEach(x=>{if(x[0]==='#'){body+=x===zf.cur?`<div class="cat cur">${x.slice(1)}<i>현재 구역</i></div>`:`<div class="cat">${x.slice(1)}</div>`;return}
 const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
 body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
