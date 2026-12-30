@@ -170,13 +170,13 @@ b.setAttribute('d',up?`M${x0+r} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${
 t.setAttribute('x',dx);t.setAttribute('y',top+16);
 g.querySelector('.pin-l').style.transformOrigin=`${tx}px ${up?bot+TH:top-TH}px`};
 draw();
-/* 확대 버튼(.zc) 피하기: 라벨이 버튼에 걸리면 ① 왼쪽으로 비켜 서고 ② 그래도 걸리면 위·아래를 뒤집는다(들어갈 자리가 있을 때만).
-   둘 다 안 되면 처음 자리로 두고 버튼을 반투명하게(pinDimCheck). 점(정확한 좌표)은 절대 옮기지 않는다 */
+/* 확대 버튼(.zc) 피하기: 라벨이 버튼에 걸리면 ① 점 아래로 뒤집기(아래에 자리가 있을 때) ② 원래 위·아래 그대로 왼쪽으로 비켜 서기
+   ③ 반대쪽으로 뒤집기 ④ 뒤집고 왼쪽으로 비켜 서기 — 처음으로 안 걸리는 자리에서 멈춘다.
+   모두 안 되면 처음 자리로 두고 버튼을 반투명하게(pinDimCheck). 점(정확한 좌표)은 절대 옮기지 않는다 */
 {const zc=document.querySelector('.zc'),zr=zc&&zc.getBoundingClientRect();
 if(zr&&zr.width){const hit=()=>ovl(b.getBoundingClientRect(),zr),u=(b.getScreenCTM()||{a:1}).a||1,dx0=dx,up0=up;
-if(hit()){dx=clampDx(dx-(b.getBoundingClientRect().right-zr.left+6)/u);draw()
- if(hit()&&(up?fitDn:fitUp)){up=!up;dx=dx0;draw();if(hit()){up=up0;dx=dx0;draw()}}
- else if(hit()){dx=dx0;draw()}}}}
+const tryAt=(u2,shift)=>{if(u2?!fitUp:!fitDn)return false;up=u2;dx=dx0;draw();if(shift&&hit()){dx=clampDx(dx0-(b.getBoundingClientRect().right-zr.left+6)/u);draw()}return !hit()};
+if(hit()&&!(up0&&tryAt(false,false))&&!tryAt(up0,true)&&!tryAt(!up0,false)&&!tryAt(!up0,true)){up=up0;dx=dx0;draw()}}}
 pinArgs=[l,name];pinSc=sc;
 pinOn=true;pinSel=sel;pinKey=key;
 if(pan)panToPin();   /* 확대 중이면 핀이 화면 밖에 찍히지 않게 핀 쪽으로 이동(pinOn 이 켜진 뒤여야 동작) */
