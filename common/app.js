@@ -220,11 +220,13 @@ const at=s=>s<0?ext(P[0],P[1],-s):s>T?ext(P[P.length-1],P[P.length-2],s-T):polyA
 const ptOf=b=>{const[x,y]=at(b.s);if(!b.off)return[x,y];const[a1,a2]=at(b.s-2),[c1,c2]=at(b.s+2),l=Math.hypot(c1-a1,c2-a2)||1;return[x-(c2-a2)/l*b.off,y+(c1-a1)/l*b.off]};
 L.innerHTML='';const g=document.createElementNS(SVGNS,'g');L.append(g);
 const nodes=B.map(b=>{b.off=0;const e=document.createElementNS(SVGNS,'g');e.setAttribute('class','num');e.innerHTML=`<circle r="${R}"/><text text-anchor="middle" y="4.3">${b.n}</text>`;g.append(e);return e});
-const put=()=>B.forEach((b,i)=>{const[x,y]=ptOf(b);b.x=x;b.y=y;nodes[i].setAttribute('transform',`translate(${x} ${y}) scale(${+S.toFixed(3)})`)});put();
+const put=()=>B.forEach(b=>{const[x,y]=ptOf(b);b.x=x;b.y=y});put();   /* 좌표만 계산 — 화면에 쓰는 건 맨 끝에 한 번 */
 /* 장애물 피하기(화면 좌표로 판정): ① 묶음째 선을 따라 조금 밀기(최대 통로 반 칸) ② 안 되면 걸린 뱃지만 선 옆으로 비키기 */
 const obs=[];   /* 장애물은 확대 버튼만 — 선택 구역의 이름 글자는 번호가 있는 동안 숨긴다(CSS .mapbox.nums) */
 const zc=document.querySelector('.zc');if(zc){const r=zc.getBoundingClientRect();if(r.width)obs.push(r)}
-const hitB=b=>{const r=nodes[B.indexOf(b)].querySelector('circle').getBoundingClientRect();return obs.some(o=>ovl(r,o))};
+/* 지도 단위 → 화면 좌표: 번호 층의 화면 사각형을 한 번만 읽어 계산(viewBox 가운데 맞춤·확대 변형 포함) */
+const LR=obs.length?L.getBoundingClientRect():null,us=LR?Math.min(LR.width/VB[2],LR.height/VB[3]):1,ox=LR?LR.left+(LR.width-VB[2]*us)/2:0,oy=LR?LR.top+(LR.height-VB[3]*us)/2:0,rp=Rm*us;
+const hitB=b=>{if(!LR)return false;const cx=ox+(b.x-VB[0])*us,cy=oy+(b.y-VB[1])*us,r={left:cx-rp,right:cx+rp,top:cy-rp,bottom:cy+rp};return obs.some(o=>ovl(r,o))};
 const bad=c=>c.some(hitB);
 const aisW=T/(AIS[sel].n[1]-AIS[sel].n[0]+1);
 C.forEach((c,ci)=>{if(!bad(c))return;const base=c.map(b=>b.s),lo=ci?C[ci-1][C[ci-1].length-1].s+D:Rm,hi=ci+1<C.length?C[ci+1][0].s-D:T-Rm;
@@ -233,9 +235,10 @@ C.forEach((c,ci)=>{if(!bad(c))return;const base=c.map(b=>b.s),lo=ci?C[ci-1][C[ci
 const clear=b=>B.every(o=>o===b||Math.hypot(o.x-b.x,o.y-b.y)>=2*Rm+.6*S)&&(()=>{const[x,y]=[b.x,b.y];return x-Rm>=VB[0]&&x+Rm<=VB[0]+VB[2]&&y-Rm>=VB[1]&&y+Rm<=VB[1]+VB[3]})();
 /* ② 묶음째 선 옆으로(같은 거리라 줄이 유지됨) → ③ 그래도 걸린 뱃지만 따로 */
 C.forEach(c=>{if(!bad(c))return;for(let k=1;k*S<=3.2*Rm;k++){for(const sgn of[1,-1]){c.forEach(b=>b.off=sgn*k*S);put();if(!bad(c)&&c.every(clear))return}}c.forEach(b=>b.off=0);put()});
-B.forEach(b=>{if(!hitB(b))return;const o0=b.off;for(let k=1;k*S<=3.2*Rm;k++){for(const sgn of[1,-1]){b.off=o0+sgn*k*S;put();if(!hitB(b)&&clear(b))return}}b.off=o0;put()})}
+B.forEach(b=>{if(!hitB(b))return;const o0=b.off;for(let k=1;k*S<=3.2*Rm;k++){for(const sgn of[1,-1]){b.off=o0+sgn*k*S;put();if(!hitB(b)&&clear(b))return}}b.off=o0;put()});
+B.forEach((b,i)=>nodes[i].setAttribute('transform',`translate(${b.x} ${b.y}) scale(${+S.toFixed(3)})`))}
 {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{redrawPin(true);if($('numl'))drawNums()},150)})}
-$('zp')&&$('zp').addEventListener('click',e=>{const b=e.target.closest('.aisort');if(!b)return;aisSort=!aisSort;zonePanel();const nb=$('zp').querySelector('.aisort');nb&&nb.focus()});
+$('zp')&&$('zp').addEventListener('click',e=>{const b=e.target.closest('.aisort');if(!b)return;aisSort=!aisSort;zonePanel();toast(aisSort?'통로순으로 정렬했어요':'기본 순서로 돌렸어요');const nb=$('zp').querySelector('.aisort');nb&&nb.focus()});
 let sel=null,hitSet=new Set(),mode='fl';
 /* 지도 범례(지도 바로 아래): 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역), 없으면 줄 자체가 사라짐.
    사용 안내는 지도 아래 구역 안내 박스(#zp) 한 곳으로 통합. 지도 아래에 두어 범례가 생겨도 지도가 밀리지 않는다 */
@@ -284,7 +287,7 @@ if(seatCtx&&seatCtx.z===sel)h+=`<p class="zseat" title="${seatCtx.n}">${TK}선�
 if(Z.empty)h+=`<div class="zinfo" style="border-left-color:#ff7a00">${Z.empty}</div>`;
 else if(Z.near){const top=zst(sel);h+=`<h4>${Z.name} 매장 (${top.length})</h4>`+grid(top.map(s=>card(s)))}
 else{const nl=zoneNums(sel);
- if(nl){h=h.replace(`<h4>${Z.name}</h4>`,`<div class="zph"><h4>${Z.name}</h4><button type="button" class="aisort" aria-pressed="${aisSort}">통로순 정렬</button></div>`);
+ if(nl){h=h.replace(`<h4>${Z.name}</h4>`,`<div class="zph"><h4>${Z.name}</h4><button type="button" class="aisort" aria-pressed="${aisSort}">${aisSort?'<svg class="ck" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.4 6.3 4.9 8.7 9.6 3.5"/></svg>':''}통로순 정렬</button></div>`);
   h+=grid(nl.map(o=>card(o.s).replace('aria-haspopup="dialog">',`aria-haspopup="dialog">${o.n?`<span class="cnum" aria-hidden="true">${o.n}</span>`:''}`).replace(/<\/button>$/,`${o.memo?`<span class="ft ais">${escH(o.memo)}</span>`:''}</button>`)))}
  else h+=grid(zst(sel).map(s=>card(s)))}
 (Z.near||[]).forEach(g=>{const it=g.stores?g.stores.map(([id,z])=>[byId(id),z]).filter(([s])=>s):g.zones.flatMap(z=>zst(z).map(s=>[s,z]));

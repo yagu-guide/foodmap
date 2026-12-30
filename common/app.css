@@ -331,12 +331,13 @@ html{scrollbar-gutter:stable}
 @keyframes numIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#numl .num{animation:none}#numl{transition:none}}
 /* 카드 번호(좌측 상단) — 지도 뱃지와 같은 모양 */
-.card .cnum{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--cd);border:1.5px solid var(--accent-tx);color:var(--accent-tx);font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;box-sizing:border-box}
-.card .ft.ais{color:var(--mu);font-weight:500;font-size:11px}
+.card .cnum{position:absolute;top:6px;left:6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;display:grid;place-items:center;background:var(--cd);border:1.5px solid var(--accent-tx);color:var(--accent-tx);font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.card .ft.ais{color:var(--mu);font-weight:500;font-size:11px;line-height:1.3;white-space:normal;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}   /* 글자를 키워도 잘리지 않게 최대 2줄 */
 /* 구역 제목 + 통로순 정렬 토글 */
 .zph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 10px}
 #zp .zph h4{min-width:0;margin:0}   /* 제목 여백(24/10)을 줄 전체로 옮겨 토글을 제목 글줄 가운데에 맞춤 */
-.aisort{flex:none;font:inherit;font-size:12px;font-weight:600;min-height:30px;padding:5px 11px;border-radius:99px;border:1px solid var(--ln);background:var(--cd);color:var(--mu);cursor:pointer;transition:background-color .15s var(--ease-out),color .15s var(--ease-out),border-color .15s var(--ease-out)}
-.aisort[aria-pressed="true"]{background:var(--chip-bg);color:var(--accent-tx);border-color:var(--accent-tx)}
+.aisort{flex:none;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:600;min-height:30px;padding:5px 11px;border-radius:99px;border:1px solid var(--mu);background:var(--cd);color:var(--mu);cursor:pointer;transition:background-color .15s var(--ease-out),color .15s var(--ease-out),border-color .15s var(--ease-out)}
+.aisort[aria-pressed="true"]{background:var(--chip-bg);color:var(--accent-tx);border-color:var(--accent-tx);padding-left:9px}
+.aisort .ck{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .aisort:focus-visible{outline:2px solid var(--accent-tx);outline-offset:2px}
 
