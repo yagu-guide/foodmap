@@ -123,6 +123,8 @@ let sel=null,hitSet=new Set(),mode='fl';
 {const h=document.createElement('div');h.id='mh';h.className='mh';
 h.innerHTML='<span class="mh-l"><i class="mh-sel" hidden>선택</i><i class="mh-hit" hidden>검색 결과</i></span>';
 document.querySelector('.mapbox').after(h)}
+/* 데스크톱(1024px 이상) 2단: 지도·범례·구역 칩을 한 묶음(.mapcol)으로 — 왼쪽에 고정(sticky), 나머지는 오른쪽에서 스크롤. 모바일은 스타일 없는 div 라 지금과 같음 */
+{const mb=document.querySelector('.mapbox'),mc=document.createElement('div');mc.className='mapcol';mb.before(mc);mc.append(mb,$('mh'),$('chips'))}
 function paintLegend(){const h=$('mh');if(!h)return;h.querySelector('.mh-sel').hidden=sel===null;h.querySelector('.mh-hit').hidden=!hitSet.size}
 const mb=document.querySelector('.mapbox'),mw=$('mw');let sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
 function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x'}
