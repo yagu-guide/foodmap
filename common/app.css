@@ -7,7 +7,7 @@
 h4{margin:16px 0 8px;font-size:15px}
 .cg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:600px){.cg{grid-template-columns:repeat(3,1fr)}}@media(max-width:340px){.cg{grid-template-columns:repeat(2,1fr)}}
 .card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
-.card:hover{border-color:var(--accent-tx)}
+@media(hover:hover) and (pointer:fine){.card:hover{border-color:var(--accent-tx)}}
 .em{width:48px;height:48px;margin:0 auto 6px;background:var(--emb);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px}
 .nm{font-weight:700;font-size:13px;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 .kd{color:var(--mu);font-size:12px}.ft{margin-top:auto;padding-top:4px;font-size:10.5px;color:var(--accent);font-weight:600;white-space:nowrap}
@@ -19,7 +19,7 @@ h4{margin:16px 0 8px;font-size:15px}
 svg{display:block;width:100%;height:auto}
 .z{cursor:pointer}.z .sh{fill:#e3e6ea;stroke:#fff;stroke-width:2;transition:fill .15s ease,stroke .15s ease}
 .z.p .sh{fill:#e4d9f6}.z.w .sh{fill:#D4DCE8}.z.gr .sh{fill:#d3efd6}.z.m .sh{fill:#cdeee3}
-.z:hover .sh{filter:brightness(.9)}
+@media(hover:hover) and (pointer:fine){.z:hover .sh{filter:brightness(.9)}}.z:active .sh{filter:brightness(.9)}
 .z.hit .sh{fill:#ff7a00}.z.sel .sh{fill:var(--map-sel)}.z.sel.hit .sh{stroke:#ff7a00;stroke-width:4}
 .z text{fill:#2e3744;font-size:11px;font-weight:700;text-anchor:middle;pointer-events:none}
 .z.hit text{fill:#000}.z.sel text{fill:#fff}   /* 주황 위 글자는 검정(흰 글자는 대비 2.6:1, 다크 모드는 지도 전체를 어둡게 해서 검정이어야 4.5:1을 넘음). 선택+검색 결과면 선택 색 위라 흰 글자 */
@@ -33,7 +33,7 @@ hr{border:0;border-top:1px solid var(--ln);margin:24px 0 8px}
 .sorts button.a{background:var(--accent);color:#fff;border-color:var(--accent)}
 .empty{color:var(--mu);padding:10px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.pop{background:var(--cd);border-radius:16px;width:100%;max-width:420px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden}
+.pop{background:var(--cd);border-radius:16px;width:100%;max-width:420px;max-height:84vh;max-height:84dvh;display:flex;flex-direction:column;overflow:hidden}
 .ph{padding:14px 16px 10px;border-bottom:1px solid var(--ln);position:relative}
 .ph .x{position:absolute;right:10px;top:10px;border:0;background:var(--bg);color:var(--tx);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px}
 .ph h3{margin:0 34px 2px 0;font-size:18px}.ph .t{color:var(--mu);font-size:12px;margin-bottom:8px}
@@ -169,7 +169,7 @@ html{scrollbar-gutter:stable}
 .lm span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--mu);word-break:keep-all;overflow-wrap:anywhere}
 .lk{flex:none;font-size:11.5px;font-weight:600;line-height:1;color:var(--mu);background:var(--emb);border-radius:99px;padding:5px 9px;white-space:nowrap}
 .la{flex:none;font-style:normal;font-size:20px;line-height:1;color:var(--mu);opacity:.55;margin-left:-4px}
-@media(hover:hover){.lg .card.lrow:hover{background:color-mix(in srgb,var(--tx) 4%,transparent)}}
+@media(hover:hover) and (pointer:fine){.lg .card.lrow:hover{background:color-mix(in srgb,var(--tx) 4%,transparent)}}
 .lg .card.lrow:active{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 @media(max-width:340px){.lg .card.lrow{gap:10px;padding:12px 10px 12px 12px}.lrow+.lrow::before{left:62px;right:10px}.lk{padding:4px 7px}}
 @media(max-width:380px){.sorts{gap:6px}.sorts button{padding:8px 11px}}
@@ -189,7 +189,7 @@ html{scrollbar-gutter:stable}
 .sr{position:relative}
 .sr input{padding-right:42px}
 .sr button{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mu);font-size:14px;line-height:1}
-.sr button:hover{background:var(--emb);color:var(--tx)}
+@media(hover:hover) and (pointer:fine){.sr button:hover{background:var(--emb);color:var(--tx)}}.sr button:active{background:var(--emb);color:var(--tx)}
 .sr input:placeholder-shown+button{display:none}   /* 검색어가 있을 때만 입력칸 안 오른쪽에 × */
 
 /* ===== 팝업 정렬·여백 정돈 (다층 매장 팝업 기준) =====
@@ -217,7 +217,7 @@ html{scrollbar-gutter:stable}
 .cat.cur i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--cd);color:var(--accent-tx);margin-left:auto}
 
 /* ===== UI 다듬기 (2026-12-29) ===== */
-.pf button:hover{background:var(--emb)}
+@media(hover:hover) and (pointer:fine){.pf button:hover{background:var(--emb)}}.pf button:active{background:var(--emb)}
 .pop .chips{row-gap:8px}   /* 위치 칩이 두 줄 이상일 때 오터치 줄이기 */
 /* 줌: [+][−][배율] — 배율 버튼을 누르면 1배로 */
 .zc .zl{cursor:pointer;font-family:inherit;min-width:40px;justify-content:center}
@@ -263,3 +263,6 @@ html{scrollbar-gutter:stable}
 
 /* 구역 칩·정렬·추천어 버튼: 선택 색이 툭 바뀌지 않게 짧게 색 전환(누름 축소와 함께) */
 .qc button,.sorts button,.kw button{transition:transform .16s var(--ease-out),background-color .15s ease,color .15s ease,border-color .15s ease}
+
+/* 가로로 넘기는 칩 줄: 끝에 닿아도 페이지·뒤로 가기 제스처로 번지지 않게 */
+.qc,.kw{overscroll-behavior-x:contain}

@@ -3,6 +3,8 @@
  "meta": [
   "<meta charset=\"utf-8\">",
   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">",
+  "<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#f4f6fa\">",
+  "<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#12161d\">",
   "<meta property=\"og:title\" content=\"⚾ 구장별 먹거리 지도\">",
   "<meta property=\"og:description\" content=\"KBO 야구장 직관 먹거리 지도 · 좌석별 구역과 인기 급상승 메뉴를 한눈에\">",
   "<meta property=\"og:type\" content=\"website\">"

@@ -256,6 +256,8 @@ try{w=window.open('https://search.naver.com/search.naver?ssc=tab.blog.all&query=
 if(w){try{w.opener=null}catch(_){}}
 else{try{navigator.clipboard.writeText(q)}catch(_){}toast('새 창이 막혀 검색어를 복사했어요. 네이버에 붙여넣어 보세요: '+q)}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();closeSheet()}});
+/* 휴대폰 키보드의 '검색' 키: 결과는 입력하는 대로 이미 나오므로 키보드만 내려 결과를 가리지 않게 */
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)$('q').blur()});
 $('chips').innerHTML=PARK.chipOrder.map(z=>`<button data-z="${z}">${ZN[z]}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;chipTap=true;try{selectZone(b.dataset.z)}finally{chipTap=false}};
 zonePanel();renderAll();paintMap();loadTrend();

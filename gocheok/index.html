@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161d">
 <meta property="og:title" content="구장별 먹거리 지도 · 고척스카이돔">
 <meta property="og:description" content="티켓 좌석으로 구역 찾고, 메뉴판과 인기 급상승 먹거리까지 한눈에">
 <meta property="og:type" content="website">
 <title>구장별 먹거리 지도</title>
-<link rel="stylesheet" href="../common/base.css?v=20261230-gc53">
-<link rel="stylesheet" href="../common/app.css?v=20261230-gc53">
+<link rel="stylesheet" href="../common/base.css?v=20261230-gc54">
+<link rel="stylesheet" href="../common/app.css?v=20261230-gc54">
 </head><body><div class="wrap">
 
 <section id="s2">
 <div class="hd"><button class="back" id="back" aria-label="다른 구장 고르기">← 구장</button><b class="pk"></b><button class="my" id="my" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-right:5px"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>좌석 찾기</button></div>
-<div class="sr"><input id="q" placeholder="" autocomplete="off"><button id="clr" aria-label="지우기">✕</button></div>
+<div class="sr"><input id="q" placeholder="" autocomplete="off" enterkeyhint="search"><button id="clr" aria-label="지우기">✕</button></div>
 <div id="sres"></div>
 <div class="mapbox"><div id="mw"><svg id="map" role="img"></svg></div><div class="zc"><button data-k="+" aria-label="확대">+</button><button data-k="-" aria-label="축소">−</button><button id="zl" class="zl" data-k="r" aria-label="배율 초기화(1배)">1.0x</button></div></div>
 <div class="qc" id="chips"></div>
@@ -27,8 +29,8 @@
 
 <!-- 일반 <script src>로 순서대로 불러온다 (file:// 에서도 동작: type="module"·fetch 사용 안 함).
      파일을 고치면 아래 ?v= 값을 함께 올려 브라우저 캐시를 갱신할 것 -->
-<script src="../common/base.js?v=20261230-gc53"></script>
-<script src="./data.js?v=20261230-gc53"></script>
-<script src="../common/app.js?v=20261230-gc53"></script>
-<script src="../common/reviews.js?v=20261230-gc53"></script><!-- 한줄 후기: 설정이 비어 있으면 꺼짐 -->
+<script src="../common/base.js?v=20261230-gc54"></script>
+<script src="./data.js?v=20261230-gc54"></script>
+<script src="../common/app.js?v=20261230-gc54"></script>
+<script src="../common/reviews.js?v=20261230-gc54"></script><!-- 한줄 후기: 설정이 비어 있으면 꺼짐 -->
 </body></html>

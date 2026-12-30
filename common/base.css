@@ -24,3 +24,14 @@ h1{font-size:20px;margin:8px 0 4px}.sub{color:var(--mu);margin:0 0 16px}
 /* 움직임 줄이기: 위치·크기 변화는 빼고 투명도만 */
 @media(prefers-reduced-motion:reduce){.toast,.toast.on{transform:translate(-50%,0)}
 .back:active,.my:active,.totop:active,.x:active,.card:not(.lrow):active,.qc button:active,.sorts button:active,.chips button:active,.kw button:active,.zc button:active,.sbtn:active,.st:active{transform:none}}
+
+/* ── 휴대폰에서 앱처럼 (mobile-native) ──
+   · 탭할 때 회색·파란 번쩍임 제거: 모든 버튼·카드에 자체 눌림 표시(:active)가 있어서 대신함
+   · 가로로 돌려도 iOS가 글자를 멋대로 키우지 않게
+   · 다크 모드에서 스크롤바·기본 입력 요소도 어둡게 */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+/* 탭 반응 지연(더블탭 확대 대기) 없애기 — 화면 확대 자체는 막지 않음 */
+a,button,label,[role="button"],.card,.st{touch-action:manipulation}
+/* 조작 요소는 길게 눌러도 글자 선택·복사 메뉴가 뜨지 않게. 매장 정보·메뉴·가격 같은 본문과 검색창은 그대로 선택 가능 */
+button,[role="button"],.card,.st,.qc,.sorts,.kw,.zc,.mh,#map{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
