@@ -32,7 +32,7 @@ const sh=l=>{const o=zoneOf(l);return o.short||o.name};const isOutL=l=>!!zoneOf(
 const sumTxt=s=>{const n=s.l.length;const ins=s.l.filter(l=>!isOutL(l)),f0=ins.length?ins[0]:s.l[0];return n==1?sh(s.l[0]):n==2?sh(f0)+' 외 1곳':`총 ${n}곳`};
 /* 한줄 후기 별점 배지(common/reviews.js) — 꺼져 있거나 집계가 없으면 '' → 카드 HTML이 기존과 같다 */
 const rvB=s=>window.RV?window.RV.badge(s.id):'',rvOn=()=>!!(window.RV&&window.RV.ready());
-const card=(s,f)=>`<div class="card" data-id="${s.id}"><div class="em">${s.e}</div><div class="nm">${s.n.replace('·','·<wbr>')}</div><div class="kd">${s.k}</div>${rvB(s)}${f?`<div class="ft">${f}</div>`:''}</div>`;
+const card=(s,f)=>`<button type="button" class="card" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="nm">${s.n.replace('·','·<wbr>')}</span><span class="kd">${s.k}</span>${rvB(s)}${f?`<span class="ft">${f}</span>`:''}</button>`;
 const grid=a=>`<div class="cg">${a.join('')}</div>`;
 
 /* ===== v2.0 트렌드 (trend.json 자동 연동 · 실패 시 SAMPLE_TREND 폴백) ===== */
@@ -74,21 +74,28 @@ const flTxt=a=>a.join('·')+'층';
 let seatCtx=null;/* 좌석 찾기로 고른 구역일 때만 {n:좌석명, sf:좌석 층, zf:구역 층, z} (층이 다를 때만 채움) */
 function pickZone(z,ctx=null){seatCtx=ctx;sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
 function toMap(){const m=document.querySelector('.mapbox');if(m&&typeof m.scrollIntoView==='function')m.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'})}
-function goMap(z){pickZone(z);toMap();toast(`🗺️ ${ZN[z]} 위치로 이동했어요`)}
+function goMap(z){pickZone(z);focusOn($('zp'));toMap();toast(`🗺️ ${ZN[z]} 위치로 이동했어요`)}
 /* 좌석 찾기: 구역을 고른 뒤 매장 패널로 부드럽게 내려간다. 좌석 층과 구역 층이 둘 다 이름에 있고 겹치지 않으면
    동선 판단 없이 '다른 층'이라는 사실만 알린다 */
 function goSeat(n){const o=SEATS.get(n);if(!o)return;const sf=flOf(n),zf=flOf(ZN[o.z]);const diff=sf.length&&zf.length&&!zf.some(f=>sf.includes(f));
-pickZone(o.z,diff?{n,sf,zf,z:o.z}:null);const p=$('zp');if(p&&typeof p.scrollIntoView==='function')p.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
+pickZone(o.z,diff?{n,sf,zf,z:o.z}:null);focusOn($('zp'));const p=$('zp');if(p&&typeof p.scrollIntoView==='function')p.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
 toast(`${n} → ${ZN[o.z]} 구역이에요${diff?' (다른 층)':''}`)}
-function syncLock(){document.body.style.overflow=($('pop').innerHTML||$('sheet').innerHTML)?'hidden':''}
-function closePop(){$('pop').innerHTML='';syncLock();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
-function closeSheet(){$('sheet').innerHTML='';syncLock()}
+/* 팝업·시트가 열려 있는 동안: 뒤 화면 스크롤을 잠그고, 키보드·화면 낭독기도 뒤 화면으로 나가지 않게 inert 로 막는다 */
+function syncLock(){const on=!!($('pop').innerHTML||$('sheet').innerHTML);document.body.style.overflow=on?'hidden':'';document.querySelector('.wrap').inert=on;$('totop').inert=on}
+/* 포커스: 열 때 창 안으로, 닫을 때 눌렀던 곳으로. 여는 동안 목록이 다시 그려졌으면(후기 집계 갱신) 같은 자리의 같은 매장 카드를 찾는다 */
+const focusOn=e=>{if(e)e.focus({preventScroll:true})};
+const sameCards=(box,id)=>[...document.querySelectorAll(`#${box} .card`)].filter(c=>c.dataset.id===id);
+let popFrom=null;
+function markFrom(c){const b=c&&c.closest('#zp,#sres,#all');popFrom=b?{c,box:b.id,id:c.dataset.id,i:sameCards(b.id,c.dataset.id).indexOf(c)}:null}
+function backFrom(){const f=popFrom;popFrom=null;if(f)focusOn(f.c.isConnected?f.c:sameCards(f.box,f.id)[f.i])}
+function closePop(){$('pop').innerHTML='';syncLock();backFrom();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
+function closeSheet(){const on=!!$('sheet').innerHTML;$('sheet').innerHTML='';syncLock();if(on)focusOn($('my'))}
 /* 티켓 아이콘: 헤더 '좌석 찾기' 버튼과 같은 라인 SVG(컬러 이모지 대신) */
 const TK='<svg class="tk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>';
-function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-label="좌석 찾기"><div class="sht"><b>${TK}좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;
+function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-modal="true" aria-label="좌석 찾기" tabindex="-1"><div class="sht"><b>${TK}좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;
 PARK.seats.forEach(([g,a])=>{h+=`<div class="sgl">${g}</div><div class="sgrid">${a.map(([n,z])=>`<button class="sbtn" data-s="${n}"><span>${n.replace(/ \(([^)]*)\)/g,' <span class="nw">($1)</span>')}</span><small>${ZN[z]}</small></button>`).join('')}</div>`});
 h+=`</div></div></div>`;
-$('sheet').innerHTML=h;document.body.style.overflow='hidden';
+$('sheet').innerHTML=h;syncLock();focusOn(document.querySelector('.sheet'));
 $('sov').onclick=e=>{if(e.target.id==='sov'){closeSheet();return}const b=e.target.closest('.sbtn');if(b){closeSheet();goSeat(b.dataset.s)}};
 $('sx').onclick=closeSheet}
 $('my').onclick=openSheet;
@@ -144,7 +151,9 @@ addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
 addEventListener('resize',applyZ);
 function paintMap(){paintLegend();$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
 
-function zonePanel(){const el=$('zp');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 <span class="tkw">‘'+TK+'좌석 찾기’</span>로 티켓 좌석명을 골라 보세요.</div>';return}
+/* 패널은 위치 칩·좌석 찾기로 구역을 옮긴 뒤 포커스를 받는다 → 구역 이름을 읽어 준다 */
+$('zp').tabIndex=-1;$('zp').setAttribute('role','region');
+function zonePanel(){const el=$('zp');el.setAttribute('aria-label',sel?ZN[sel]:'구역 안내');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 <span class="tkw">‘'+TK+'좌석 찾기’</span>로 티켓 좌석명을 골라 보세요.</div>';return}
 const Z=PARK.zones[sel],zz=Z.info||[];let h=`<h4>${Z.name}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
 if(seatCtx&&seatCtx.z===sel)h+=`<p class="zseat" title="${seatCtx.n}">${TK}선택한 좌석은 ${flTxt(seatCtx.sf)}, 이 매장 구역은 ${flTxt(seatCtx.zf)}이에요</p>`;
 /* 예외 구역: empty = 입점 매장 없음 안내 / near = 자기 매장 아래에 인근 매장 묶음 */
@@ -192,7 +201,7 @@ function syncKw(){const v=$('q').value.trim();document.querySelectorAll('#kw but
 
 /* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.
    lrow(매장, 위치 요약, 종류 뱃지 표시 여부): 아이콘 · 이름/대표 메뉴 · 종류 뱃지 · ›   (.card 라 누르면 상세 팝업) */
-const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<div class="card lrow" data-id="${s.id}"><div class="em">${s.e}</div><div class="lm"><b>${s.n}${rvB(s)}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</div>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></div>`};
+const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<button type="button" class="card lrow" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="lm"><b>${s.n}${rvB(s)}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</span>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></button>`};
 const list=a=>`<div class="lg">${a.join('')}</div>`;
 const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별'],['rv','별점순']];/* 별점순: 구장 후기 집계를 받았을 때만(reviews.js) */
 /* 급상승순은 실데이터(trend.json: 샘플 아님 + 점수 있음)가 있을 때만 보인다.
@@ -214,7 +223,7 @@ window.onReviewStats=()=>{refreshTrend();if($('q').value.trim())search()};
 
 /* 상세 팝업 */
 /* 구역 패널(#zp) 카드에서 열면 지금 고른 구역을 넘긴다(지도 구역 선택·구역 칩·좌석 찾기 모두 이 패널을 거친다) */
-document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openPop(c.dataset.id,c.closest('#zp')?sel:null)});
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){markFrom(c);openPop(c.dataset.id,c.closest('#zp')?sel:null)}});
 /* 현재 구역 우선: 소제목이 그 구역 이름과 같은 묶음을 맨 위로 올리고 '현재 구역' 표시. 다른 층 묶음은 원래 순서로 아래에.
    구역 정보가 없거나, 소제목 앞에 공통 메뉴가 있거나, 그 구역 소제목이 없으면(대구 '시그니처 푸드' 등) 원래 순서 그대로 */
 function zoneFirst(m,z){const h='#'+(ZN[z]||'');if(!z||!m.length||m[0][0]!=='#'||!m.includes(h))return{m,cur:null};
@@ -226,11 +235,12 @@ const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
 body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
 const thin=s.thin;
 document.body.style.overflow='hidden';
-$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3>${s.e} ${s.n}</h3><div class="t">${s.t}${s.uv?` ${uvTag(s)}`:''}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
+$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" tabindex="-1"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3 id="popT">${s.e} ${s.n}</h3><div class="t">${s.t}${s.uv?` ${uvTag(s)}`:''}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
 <div class="pb">${body}<div class="note">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.${thin?'<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.':''}</div></div>
 <div class="pf"><button id="nv">네이버 블로그 후기 검색</button></div></div></div>`;
 /* 늘 보이는 스크롤바(데스크톱 마우스 환경)면 그 폭만큼 오른쪽 여백을 줄여 아이콘 박스 오른쪽 끝을 왼쪽 여백(20px)과 맞추고, 소제목 바가 스크롤바에 붙지 않게 표시(.sb) */
 {const pb=document.querySelector('#pop .pb'),sw=pb.offsetWidth-pb.clientWidth;if(sw>0){pb.style.paddingRight=Math.max(20-sw,8)+'px';pb.classList.add('sb')}}
+syncLock();focusOn(document.querySelector('#pop .pop'));
 window.onPopOpen&&window.onPopOpen(s.id,$('pop'));/* 훅: 한줄 후기(common/reviews.js) — 꺼져 있으면 팝업 HTML을 건드리지 않는다 */
 const close=closePop;
 $('ov').onclick=e=>{if(e.target.id==='ov')close()};$('px').onclick=close;
