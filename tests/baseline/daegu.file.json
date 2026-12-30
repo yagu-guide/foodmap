@@ -457,7 +457,7 @@
  },
  "popups": {
   "CU": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🏪 CU</h3><div class=\"t\">편의점</div><div class=\"chips\"><button data-z=\"e1\">1F 외부(외야) ↗</button><button data-z=\"e3\">1F 외부(3루) ↗</button><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b1\">3F 1루 ↗</button><button data-z=\"s3\">5F SKY 3루 (외야 측) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>라팍 전용 챔피언스 닭강정 플래터</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>핫도그팩</b></div><div class=\"me\">🌭</div></div><div class=\"mr\"><div class=\"ml\"><b>음료·과자·간편식</b></div><div class=\"me\">🥤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🏪 CU</h3><div class=\"t\">편의점</div><div class=\"chips\"><button data-z=\"e1\" data-l=\"e1\">1F 외부(외야) ↗</button><button data-z=\"e3\" data-l=\"e3\">1F 외부(3루) ↗</button><button data-z=\"f\" data-l=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b1\" data-l=\"b1\">3F 1루 ↗</button><button data-z=\"s3\" data-l=\"s3:외야 측\">5F SKY 3루 (외야 측) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>라팍 전용 챔피언스 닭강정 플래터</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>핫도그팩</b></div><div class=\"me\">🌭</div></div><div class=\"mr\"><div class=\"ml\"><b>음료·과자·간편식</b></div><div class=\"me\">🥤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -504,7 +504,7 @@
    "closedByX": true
   },
   "하우스 오브 라이온즈": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🦁 하우스 오브 라이온즈</h3><div class=\"t\">팬펍</div><div class=\"chips\"><button data-z=\"e1\">1F 외부(외야) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb sb\" style=\"padding-right: 9px;\"><div class=\"cat\">시그니처 푸드</div><div class=\"mr\"><div class=\"ml\"><b>왕조재건 V9 플래터</b><i class=\"rep\">대표</i><p>스모크 연출 퍼포먼스</p></div><div class=\"me\">🍽️</div></div><div class=\"mr\"><div class=\"ml\"><b>라이온즈 핫 블루치즈버거</b><i class=\"rep\">대표</i></div><div class=\"me\">🍔</div></div><div class=\"mr\"><div class=\"ml\"><b>강민호 ‘Nice catch’ 미트 샌드위치</b><p>부라타 치즈 야구공 비주얼</p></div><div class=\"me\">🥪</div></div><div class=\"mr\"><div class=\"ml\"><b>원태인 PICK! 막창타코</b><p>대구 막창·타코 조합</p></div><div class=\"me\">🌮</div></div><div class=\"cat\">음료·주류</div><div class=\"mr\"><div class=\"ml\"><b>Blue Wave Mocktail</b></div><div class=\"me\">🍹</div></div><div class=\"mr\"><div class=\"ml\"><b>버터스카치 크림 ‘자욱’ 스타우트</b></div><div class=\"me\">🍺</div></div><div class=\"mr\"><div class=\"ml\"><b>하.오.라 칵테일</b></div><div class=\"me\">🍸</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🦁 하우스 오브 라이온즈</h3><div class=\"t\">팬펍</div><div class=\"chips\"><button data-z=\"e1\" data-l=\"e1\">1F 외부(외야) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb sb\" style=\"padding-right: 9px;\"><div class=\"cat\">시그니처 푸드</div><div class=\"mr\"><div class=\"ml\"><b>왕조재건 V9 플래터</b><i class=\"rep\">대표</i><p>스모크 연출 퍼포먼스</p></div><div class=\"me\">🍽️</div></div><div class=\"mr\"><div class=\"ml\"><b>라이온즈 핫 블루치즈버거</b><i class=\"rep\">대표</i></div><div class=\"me\">🍔</div></div><div class=\"mr\"><div class=\"ml\"><b>강민호 ‘Nice catch’ 미트 샌드위치</b><p>부라타 치즈 야구공 비주얼</p></div><div class=\"me\">🥪</div></div><div class=\"mr\"><div class=\"ml\"><b>원태인 PICK! 막창타코</b><p>대구 막창·타코 조합</p></div><div class=\"me\">🌮</div></div><div class=\"cat\">음료·주류</div><div class=\"mr\"><div class=\"ml\"><b>Blue Wave Mocktail</b></div><div class=\"me\">🍹</div></div><div class=\"mr\"><div class=\"ml\"><b>버터스카치 크림 ‘자욱’ 스타우트</b></div><div class=\"me\">🍺</div></div><div class=\"mr\"><div class=\"ml\"><b>하.오.라 칵테일</b></div><div class=\"me\">🍸</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -519,7 +519,7 @@
    "closedByX": true
   },
   "맘스터치": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍔 맘스터치</h3><div class=\"t\">버거·치킨</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>햄버거</b><i class=\"rep\">대표</i></div><div class=\"me\">🍔</div></div><div class=\"mr\"><div class=\"ml\"><b>치킨</b></div><div class=\"me\">🍗</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍔 맘스터치</h3><div class=\"t\">버거·치킨</div><div class=\"chips\"><button data-z=\"e2\" data-l=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>햄버거</b><i class=\"rep\">대표</i></div><div class=\"me\">🍔</div></div><div class=\"mr\"><div class=\"ml\"><b>치킨</b></div><div class=\"me\">🍗</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -534,7 +534,7 @@
    "closedByX": true
   },
   "버터우드": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">☕ 버터우드</h3><div class=\"t\">카페·베이커리</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"cat\">음료</div><div class=\"mr\"><div class=\"ml\"><b>라이온즈 블루 소다</b><i class=\"rep\">대표</i><p>라팍 시그니처 블루 음료</p></div><div class=\"me\">🥤</div></div><div class=\"mr\"><div class=\"ml\"><b>커피·음료</b></div><div class=\"me\">☕</div></div><div class=\"cat\">베이커리</div><div class=\"mr\"><div class=\"ml\"><b>베이커리(빵)</b></div><div class=\"me\">🥐</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">☕ 버터우드</h3><div class=\"t\">카페·베이커리</div><div class=\"chips\"><button data-z=\"e2\" data-l=\"e2\">2F 외부(중앙) ↗</button><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"cat\">음료</div><div class=\"mr\"><div class=\"ml\"><b>라이온즈 블루 소다</b><i class=\"rep\">대표</i><p>라팍 시그니처 블루 음료</p></div><div class=\"me\">🥤</div></div><div class=\"mr\"><div class=\"ml\"><b>커피·음료</b></div><div class=\"me\">☕</div></div><div class=\"cat\">베이커리</div><div class=\"mr\"><div class=\"ml\"><b>베이커리(빵)</b></div><div class=\"me\">🥐</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -557,7 +557,7 @@
    "closedByX": true
   },
   "샤오마라": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🌶️ 샤오마라</h3><div class=\"t\">중식·마라</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>컵마라탕</b><i class=\"rep\">대표</i><p>이동하며 먹기 편한 컵 형태</p></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>마라꼬치</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>마라탕·마라꼬치 간편 세트</b></div><div class=\"me\">🥘</div></div><div class=\"mr\"><div class=\"ml\"><b>빙홍차 슬러시</b><p>여름 시즌 음료</p></div><div class=\"me\">🧊</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🌶️ 샤오마라</h3><div class=\"t\">중식·마라</div><div class=\"chips\"><button data-z=\"e2\" data-l=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>컵마라탕</b><i class=\"rep\">대표</i><p>이동하며 먹기 편한 컵 형태</p></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>마라꼬치</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>마라탕·마라꼬치 간편 세트</b></div><div class=\"me\">🥘</div></div><div class=\"mr\"><div class=\"ml\"><b>빙홍차 슬러시</b><p>여름 시즌 음료</p></div><div class=\"me\">🧊</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -572,7 +572,7 @@
    "closedByX": true
   },
   "브뤼셀프라이": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍟 브뤼셀프라이</h3><div class=\"t\">간식·튀김</div><div class=\"chips\"><button data-z=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>벨기에식 감자튀김</b><i class=\"rep\">대표</i><p>다양한 소스·토핑</p></div><div class=\"me\">🍟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍟 브뤼셀프라이</h3><div class=\"t\">간식·튀김</div><div class=\"chips\"><button data-z=\"e2\" data-l=\"e2\">2F 외부(중앙) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>벨기에식 감자튀김</b><i class=\"rep\">대표</i><p>다양한 소스·토핑</p></div><div class=\"me\">🍟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -587,7 +587,7 @@
    "closedByX": true
   },
   "파파존스피자": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍕 파파존스피자</h3><div class=\"t\">피자</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>존스 페이버릿 피자</b><i class=\"rep\">대표</i></div><div class=\"me\">🍕</div></div><div class=\"mr\"><div class=\"ml\"><b>피자</b></div><div class=\"me\">🍕</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍕 파파존스피자</h3><div class=\"t\">피자</div><div class=\"chips\"><button data-z=\"f\" data-l=\"f\">2F 푸드스트리트 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>존스 페이버릿 피자</b><i class=\"rep\">대표</i></div><div class=\"me\">🍕</div></div><div class=\"mr\"><div class=\"ml\"><b>피자</b></div><div class=\"me\">🍕</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -602,7 +602,7 @@
    "closedByX": true
   },
   "역전우동": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍜 역전우동</h3><div class=\"t\">면·식사</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>우동</b><i class=\"rep\">대표</i></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>덮밥</b></div><div class=\"me\">🍚</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍜 역전우동</h3><div class=\"t\">면·식사</div><div class=\"chips\"><button data-z=\"f\" data-l=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>우동</b><i class=\"rep\">대표</i></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>덮밥</b></div><div class=\"me\">🍚</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -625,7 +625,7 @@
    "closedByX": true
   },
   "북촌손만두": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥟 북촌손만두</h3><div class=\"t\">만두·분식</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>만두</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥟 북촌손만두</h3><div class=\"t\">만두·분식</div><div class=\"chips\"><button data-z=\"f\" data-l=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>만두</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -648,7 +648,7 @@
    "closedByX": true
   },
   "해피치즈스마일": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🧀 해피치즈스마일</h3><div class=\"t\">분식</div><div class=\"chips\"><button data-z=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>당면 떡볶이</b><i class=\"rep\">대표</i><p>바삭한 당면 튀김 토핑</p></div><div class=\"me\">🌶️</div></div><div class=\"mr\"><div class=\"ml\"><b>돈가스 플레이트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍱</div></div><div class=\"mr\"><div class=\"ml\"><b>기본 떡볶이·모둠 튀김 세트</b></div><div class=\"me\">🍤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🧀 해피치즈스마일</h3><div class=\"t\">분식</div><div class=\"chips\"><button data-z=\"f\" data-l=\"f\">2F 푸드스트리트 ↗</button><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>당면 떡볶이</b><i class=\"rep\">대표</i><p>바삭한 당면 튀김 토핑</p></div><div class=\"me\">🌶️</div></div><div class=\"mr\"><div class=\"ml\"><b>돈가스 플레이트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍱</div></div><div class=\"mr\"><div class=\"ml\"><b>기본 떡볶이·모둠 튀김 세트</b></div><div class=\"me\">🍤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -671,7 +671,7 @@
    "closedByX": true
   },
   "연막창": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥩 연막창</h3><div class=\"t\">고기·안주</div><div class=\"chips\"><button data-z=\"o\">2F 외야 (출입구 인근) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>구운 막창 컵</b><i class=\"rep\">대표</i><p>들고 먹기 편한 컵 형태</p></div><div class=\"me\">🥩</div></div><div class=\"mr\"><div class=\"ml\"><b>막창 &amp; 짜장밥 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍛</div></div><div class=\"mr\"><div class=\"ml\"><b>여름세트</b></div><div class=\"me\">🍱</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥩 연막창</h3><div class=\"t\">고기·안주</div><div class=\"chips\"><button data-z=\"o\" data-l=\"o:출입구 인근\">2F 외야 (출입구 인근) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>구운 막창 컵</b><i class=\"rep\">대표</i><p>들고 먹기 편한 컵 형태</p></div><div class=\"me\">🥩</div></div><div class=\"mr\"><div class=\"ml\"><b>막창 &amp; 짜장밥 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍛</div></div><div class=\"mr\"><div class=\"ml\"><b>여름세트</b></div><div class=\"me\">🍱</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -686,7 +686,7 @@
    "closedByX": true
   },
   "맥주부스": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍺 맥주부스</h3><div class=\"t\">주류</div><div class=\"chips\"><button data-z=\"o\">2F 외야 ↗</button><button data-z=\"g\">3F 잔디·캠핑 ↗</button><button data-z=\"sw\">4F 스윗박스 (스윗박스 전용) ↗</button><button data-z=\"s1\">5F SKY 1루 ↗</button><button data-z=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>생맥주</b><i class=\"rep\">대표</i></div><div class=\"me\">🍺</div></div><div class=\"mr\"><div class=\"ml\"><b>음료</b></div><div class=\"me\">🥤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍺 맥주부스</h3><div class=\"t\">주류</div><div class=\"chips\"><button data-z=\"o\" data-l=\"o\">2F 외야 ↗</button><button data-z=\"g\" data-l=\"g\">3F 잔디·캠핑 ↗</button><button data-z=\"sw\" data-l=\"sw:스윗박스 전용\">4F 스윗박스 (스윗박스 전용) ↗</button><button data-z=\"s1\" data-l=\"s1\">5F SKY 1루 ↗</button><button data-z=\"s3\" data-l=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>생맥주</b><i class=\"rep\">대표</i></div><div class=\"me\">🍺</div></div><div class=\"mr\"><div class=\"ml\"><b>음료</b></div><div class=\"me\">🥤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -733,7 +733,7 @@
    "closedByX": true
   },
   "만재네": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥓 만재네</h3><div class=\"t\">고기·식사</div><div class=\"chips\"><button data-z=\"o\">2F 외야 (좌측 코너) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>구운 삼겹살 &amp; 미나리</b><i class=\"rep\">대표</i></div><div class=\"me\">🥓</div></div><div class=\"mr\"><div class=\"ml\"><b>미나리 삼겹살 살코기 비빔밥</b><i class=\"rep\">대표</i></div><div class=\"me\">🍚</div></div><div class=\"mr\"><div class=\"ml\"><b>김치말이국수</b></div><div class=\"me\">🍜</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥓 만재네</h3><div class=\"t\">고기·식사</div><div class=\"chips\"><button data-z=\"o\" data-l=\"o:좌측 코너\">2F 외야 (좌측 코너) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>구운 삼겹살 &amp; 미나리</b><i class=\"rep\">대표</i></div><div class=\"me\">🥓</div></div><div class=\"mr\"><div class=\"ml\"><b>미나리 삼겹살 살코기 비빔밥</b><i class=\"rep\">대표</i></div><div class=\"me\">🍚</div></div><div class=\"mr\"><div class=\"ml\"><b>김치말이국수</b></div><div class=\"me\">🍜</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -748,7 +748,7 @@
    "closedByX": true
   },
   "하바네로": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🌮 하바네로</h3><div class=\"t\">멕시칸</div><div class=\"chips\"><button data-z=\"g\">3F 잔디·캠핑 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>나초</b><i class=\"rep\">대표</i></div><div class=\"me\">🧀</div></div><div class=\"mr\"><div class=\"ml\"><b>타코</b></div><div class=\"me\">🌮</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🌮 하바네로</h3><div class=\"t\">멕시칸</div><div class=\"chips\"><button data-z=\"g\" data-l=\"g\">3F 잔디·캠핑 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>나초</b><i class=\"rep\">대표</i></div><div class=\"me\">🧀</div></div><div class=\"mr\"><div class=\"ml\"><b>타코</b></div><div class=\"me\">🌮</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -763,7 +763,7 @@
    "closedByX": true
   },
   "노랑통닭": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍗 노랑통닭</h3><div class=\"t\">치킨</div><div class=\"chips\"><button data-z=\"b1\">3F 1루 ↗</button><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>후라이드·양념 치킨</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍗 노랑통닭</h3><div class=\"t\">치킨</div><div class=\"chips\"><button data-z=\"b1\" data-l=\"b1\">3F 1루 ↗</button><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>후라이드·양념 치킨</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -786,7 +786,7 @@
    "closedByX": true
   },
   "호남원조식당 무침회": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🐙 호남원조식당 무침회</h3><div class=\"t\">한식·안주</div><div class=\"chips\"><button data-z=\"b1\">3F 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>호남식 해산물 무침회</b><i class=\"rep\">대표</i></div><div class=\"me\">🥗</div></div><div class=\"mr\"><div class=\"ml\"><b>무침회 &amp; 납작만두 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🐙 호남원조식당 무침회</h3><div class=\"t\">한식·안주</div><div class=\"chips\"><button data-z=\"b1\" data-l=\"b1\">3F 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>호남식 해산물 무침회</b><i class=\"rep\">대표</i></div><div class=\"me\">🥗</div></div><div class=\"mr\"><div class=\"ml\"><b>무침회 &amp; 납작만두 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -801,7 +801,7 @@
    "closedByX": true
   },
   "소프텔리에": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍦 소프텔리에</h3><div class=\"t\">디저트·카페</div><div class=\"chips\"><button data-z=\"b1\">3F 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>디저트·음료</b><p>세부 메뉴 현장 확인 필요</p></div><div class=\"me\">🍰</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍦 소프텔리에</h3><div class=\"t\">디저트·카페</div><div class=\"chips\"><button data-z=\"b1\" data-l=\"b1\">3F 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>디저트·음료</b><p>세부 메뉴 현장 확인 필요</p></div><div class=\"me\">🍰</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -816,7 +816,7 @@
    "closedByX": true
   },
   "전설꼬치": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍢 전설꼬치</h3><div class=\"t\">꼬치·간식</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>닭꼬치</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>어묵꼬치</b></div><div class=\"me\">🍢</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍢 전설꼬치</h3><div class=\"t\">꼬치·간식</div><div class=\"chips\"><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>닭꼬치</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>어묵꼬치</b></div><div class=\"me\">🍢</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -831,7 +831,7 @@
    "closedByX": true
   },
   "알통떡강정": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍗 알통떡강정</h3><div class=\"t\">닭강정</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>알통 삼총사 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>떡강정·닭강정</b></div><div class=\"me\">🍡</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍗 알통떡강정</h3><div class=\"t\">닭강정</div><div class=\"chips\"><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>알통 삼총사 세트</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>떡강정·닭강정</b></div><div class=\"me\">🍡</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -846,7 +846,7 @@
    "closedByX": true
   },
   "장여사나뭇잎만두·서문빙수": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥟 장여사나뭇잎만두·서문빙수</h3><div class=\"t\">만두·디저트</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>나뭇잎만두</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"mr\"><div class=\"ml\"><b>매콤 양념어묵</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>빙수</b></div><div class=\"me\">🍧</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥟 장여사나뭇잎만두·서문빙수</h3><div class=\"t\">만두·디저트</div><div class=\"chips\"><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>나뭇잎만두</b><i class=\"rep\">대표</i></div><div class=\"me\">🥟</div></div><div class=\"mr\"><div class=\"ml\"><b>매콤 양념어묵</b><i class=\"rep\">대표</i></div><div class=\"me\">🍢</div></div><div class=\"mr\"><div class=\"ml\"><b>빙수</b></div><div class=\"me\">🍧</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -861,7 +861,7 @@
    "closedByX": true
   },
   "대신땅콩빵": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥜 대신땅콩빵</h3><div class=\"t\">간식</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>땅콩빵</b><i class=\"rep\">대표</i></div><div class=\"me\">🥜</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥜 대신땅콩빵</h3><div class=\"t\">간식</div><div class=\"chips\"><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>땅콩빵</b><i class=\"rep\">대표</i></div><div class=\"me\">🥜</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -876,7 +876,7 @@
    "closedByX": true
   },
   "이쁜여우 핫도그": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🌭 이쁜여우 핫도그</h3><div class=\"t\">간식</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>폭탄 치즈 핫도그</b><i class=\"rep\">대표</i></div><div class=\"me\">🧀</div></div><div class=\"mr\"><div class=\"ml\"><b>핫도그</b></div><div class=\"me\">🌭</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🌭 이쁜여우 핫도그</h3><div class=\"t\">간식</div><div class=\"chips\"><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>폭탄 치즈 핫도그</b><i class=\"rep\">대표</i></div><div class=\"me\">🧀</div></div><div class=\"mr\"><div class=\"ml\"><b>핫도그</b></div><div class=\"me\">🌭</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -891,7 +891,7 @@
    "closedByX": true
   },
   "라온’s 스위트파크": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍭 라온’s 스위트파크</h3><div class=\"t\">간식·디저트</div><div class=\"chips\"><button data-z=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>간식·디저트</b><p>세부 메뉴 현장 확인 필요</p></div><div class=\"me\">🍭</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍭 라온’s 스위트파크</h3><div class=\"t\">간식·디저트</div><div class=\"chips\"><button data-z=\"b3\" data-l=\"b3\">3F 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>간식·디저트</b><p>세부 메뉴 현장 확인 필요</p></div><div class=\"me\">🍭</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -906,7 +906,7 @@
    "closedByX": true
   },
   "블루문": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍻 블루문</h3><div class=\"t\">주류</div><div class=\"chips\"><button data-z=\"sw\">4F 스윗박스 (스윗박스 전용) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>블루문 생맥주</b><i class=\"rep\">대표</i></div><div class=\"me\">🍺</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍻 블루문</h3><div class=\"t\">주류</div><div class=\"chips\"><button data-z=\"sw\" data-l=\"sw:스윗박스 전용\">4F 스윗박스 (스윗박스 전용) ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>블루문 생맥주</b><i class=\"rep\">대표</i></div><div class=\"me\">🍺</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -921,7 +921,7 @@
    "closedByX": true
   },
   "서문시장 몬나니떡볶이": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍢 서문시장 몬나니떡볶이</h3><div class=\"t\">분식</div><div class=\"chips\"><button data-z=\"s1\">5F SKY 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>매콤달콤 떡볶이</b><i class=\"rep\">대표</i></div><div class=\"me\">🌶️</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍢 서문시장 몬나니떡볶이</h3><div class=\"t\">분식</div><div class=\"chips\"><button data-z=\"s1\" data-l=\"s1\">5F SKY 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>매콤달콤 떡볶이</b><i class=\"rep\">대표</i></div><div class=\"me\">🌶️</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -936,7 +936,7 @@
    "closedByX": true
   },
   "요아정": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍨 요아정</h3><div class=\"t\">디저트</div><div class=\"chips\"><button data-z=\"s1\">5F SKY 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>요거트 아이스크림</b><i class=\"rep\">대표</i></div><div class=\"me\">🍦</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍨 요아정</h3><div class=\"t\">디저트</div><div class=\"chips\"><button data-z=\"s1\" data-l=\"s1\">5F SKY 1루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>요거트 아이스크림</b><i class=\"rep\">대표</i></div><div class=\"me\">🍦</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -951,7 +951,7 @@
    "closedByX": true
   },
   "보배반점": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥢 보배반점</h3><div class=\"t\">중식</div><div class=\"chips\"><button data-z=\"sc\">5F SKY 중앙 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>차돌짬뽕</b><i class=\"rep\">대표</i></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>탕수육</b></div><div class=\"me\">🍤</div></div><div class=\"mr\"><div class=\"ml\"><b>짜장면</b></div><div class=\"me\">🍝</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🥢 보배반점</h3><div class=\"t\">중식</div><div class=\"chips\"><button data-z=\"sc\" data-l=\"sc\">5F SKY 중앙 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>차돌짬뽕</b><i class=\"rep\">대표</i></div><div class=\"me\">🍜</div></div><div class=\"mr\"><div class=\"ml\"><b>탕수육</b></div><div class=\"me\">🍤</div></div><div class=\"mr\"><div class=\"ml\"><b>짜장면</b></div><div class=\"me\">🍝</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -966,7 +966,7 @@
    "closedByX": true
   },
   "설빙": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍧 설빙</h3><div class=\"t\">디저트</div><div class=\"chips\"><button data-z=\"sc\">5F SKY 중앙 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>빙수</b><i class=\"rep\">대표</i></div><div class=\"me\">🍧</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍧 설빙</h3><div class=\"t\">디저트</div><div class=\"chips\"><button data-z=\"sc\" data-l=\"sc\">5F SKY 중앙 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>빙수</b><i class=\"rep\">대표</i></div><div class=\"me\">🍧</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -981,7 +981,7 @@
    "closedByX": true
   },
   "STATION": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍤 STATION</h3><div class=\"t\">튀김·안주</div><div class=\"chips\"><button data-z=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>크림새우</b><i class=\"rep\">대표</i></div><div class=\"me\">🍤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍤 STATION</h3><div class=\"t\">튀김·안주</div><div class=\"chips\"><button data-z=\"s3\" data-l=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>크림새우</b><i class=\"rep\">대표</i></div><div class=\"me\">🍤</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {
@@ -996,7 +996,7 @@
    "closedByX": true
   },
   "잭슨후라이드치킨": {
-   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍗 잭슨후라이드치킨</h3><div class=\"t\">치킨</div><div class=\"chips\"><button data-z=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>치킨</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>감자튀김</b></div><div class=\"me\">🍟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
+   "html": "<div class=\"ov\" id=\"ov\"><div class=\"pop\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"popT\" tabindex=\"-1\"><div class=\"ph\"><button class=\"x\" id=\"px\" aria-label=\"닫기\">✕</button><h3 id=\"popT\">🍗 잭슨후라이드치킨</h3><div class=\"t\">치킨</div><div class=\"chips\"><button data-z=\"s3\" data-l=\"s3\">5F SKY 3루 ↗</button></div><p class=\"chint\">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>\n<div class=\"pb\"><div class=\"mr\"><div class=\"ml\"><b>치킨</b><i class=\"rep\">대표</i></div><div class=\"me\">🍗</div></div><div class=\"mr\"><div class=\"ml\"><b>감자튀김</b></div><div class=\"me\">🍟</div></div><div class=\"note\">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.</div></div>\n<div class=\"pf\"><button id=\"nv\">네이버 블로그 후기 검색</button></div></div></div>",
    "bodyLock": "hidden",
    "chips": [
     {

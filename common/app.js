@@ -76,7 +76,7 @@ const flTxt=a=>a.join('·')+'층';
 let seatCtx=null;/* 좌석 찾기로 고른 구역일 때만 {n:좌석명, sf:좌석 층, zf:구역 층, z} (층이 다를 때만 채움) */
 function pickZone(z,ctx=null){seatCtx=ctx;sc=1;zx=0;zy=0;applyZ();sel=z;paintMap();zonePanel();paintChips()}
 function toMap(){const m=document.querySelector('.mapbox');if(m&&typeof m.scrollIntoView==='function')m.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'})}
-function goMap(z){pickZone(z);focusOn($('zp'));toMap();toast(`🗺️ ${ZN[z]} 위치로 이동했어요`)}
+function goMap(z,l,name){pickZone(z);focusOn($('zp'));toMap();const pin=!!(l&&name&&showPin(l,name));toast(pin?`📍 ${l.split(':')[1]}`:`🗺️ ${ZN[z]} 위치로 이동했어요`)}
 /* 좌석 찾기: 구역을 고른 뒤 매장 패널로 부드럽게 내려간다. 좌석 층과 구역 층이 둘 다 이름에 있고 겹치지 않으면
    동선 판단 없이 '다른 층'이라는 사실만 알린다 */
 function goSeat(n){const o=SEATS.get(n);if(!o)return;const sf=flOf(n),zf=flOf(ZN[o.z]);const diff=sf.length&&zf.length&&!zf.some(f=>sf.includes(f));
@@ -123,6 +123,47 @@ return `<defs><clipPath id="gc"><polygon points="${M.field}"/></clipPath></defs>
 <polygon class="dash" points="${M.dash.points}" fill="none" stroke="#1428A0" stroke-width="1.6" stroke-dasharray="4 3" pointer-events="none"/>`:'')
 +'\n'+M.gates.map(([x,y,t,st])=>`<text class="gt" x="${x}" y="${y}"${st?` style="${st}"`:''}>${t}</text>`).join('')}
 $('map').innerHTML=mapSvg(PARK.map);
+/* 매장 핀: 통로 자리에 작은 점 + '매장명 · 통로' 캡슐 라벨.
+   · 띄우는 때: 매장 팝업을 열 때(openPop — 넘어온 구역, 없으면 매장이 한 구역뿐일 때 그 구역) · 팝업의 위치 칩을 누를 때(goMap)
+   · 조건: 구장 지도에 통로 좌표(PARK.map.aisles)가 있고 위치 메모에 'N번 통로'가 있을 때만 — 없으면(대구, 메모 없는 매장) 아무것도 안 함
+   · 지우는 때: 핀을 띄울 때와 구역 선택이 달라지면(다른 구역 선택·선택 해제, paintMap). 팝업을 닫는 것만으로는 지우지 않는다
+   다크 모드에서 지도 전체에 걸리는 어둡게 필터를 피하려고 지도와 같은 좌표계의 투명한 층(#pinl)을 #mw 안에 겹친다(확대·이동도 함께 따라감) */
+const AIS=PARK.map.aisles||null,SVGNS='http://www.w3.org/2000/svg';let pinOn=false,pinSel=null,pinKey='';
+const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function polyAt(P,t){const sg=P.slice(1).map((b,i)=>Math.hypot(b[0]-P[i][0],b[1]-P[i][1]));let d=t*sg.reduce((a,b)=>a+b,0);
+for(let i=0;i<sg.length;i++){if(d<=sg[i]){const r=sg[i]?d/sg[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*r,P[i][1]+(P[i+1][1]-P[i][1])*r]}d-=sg[i]}return P[P.length-1]}
+function aislePt(l){if(!AIS||!l)return null;const[z,m]=l.split(':'),a=AIS[z],r=m&&m.match(/(\d+)(?:\s*~\s*(\d+))?번 통로/);if(!a||!r)return null;
+const[f,e]=a.n,k1=+r[1],k2=r[2]?+r[2]:k1;if(k1<f||k2>e)return null;
+return polyAt(a.path.split(' ').map(q=>q.split(',').map(Number)),((k1+k2)/2-f+.5)/(e-f+1))}
+/* 핀·라벨이 확대 버튼(.zc)과 겹치면 버튼을 반투명하게(누르기는 그대로) — 지도 귀퉁이 핀이 가려지지 않게 */
+function pinDim(on){const zc=document.querySelector('.zc');if(zc)zc.classList.toggle('dimz',!!on)}
+const ovl=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+function hidePin(now){pinOn=false;pinKey='';pinDim(false);const L=$('pinl');if(!L)return;L.querySelectorAll('.pin').forEach(g=>{if(now||reduced()){g.remove();return}g.classList.add('out');setTimeout(()=>g.remove(),180)})}
+function showPin(l,name){const pt=aislePt(l);if(!pt)return false;
+const key=name+'|'+l;if(pinOn&&pinKey===key){pinSel=sel;return true}   /* 같은 핀이면 다시 그리지 않음(팝업 → 칩 연속 동작에서 깜빡임 방지) */
+hidePin(true);
+let L=$('pinl');if(!L){L=document.createElementNS(SVGNS,'svg');L.id='pinl';L.setAttribute('viewBox',PARK.map.viewBox);L.setAttribute('aria-hidden','true');
+L.innerHTML='<defs><filter id="pinsh" x="-30%" y="-60%" width="160%" height="240%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity=".12"/></filter></defs>';$('mw').append(L)}
+const VB=PARK.map.viewBox.split(' ').map(Number),[x,y]=pt,memo=l.split(':')[1].replace(/ 사이$/,'');
+const g=document.createElementNS(SVGNS,'g');g.setAttribute('class','pin');g.setAttribute('transform',`translate(${x} ${y})`);
+g.innerHTML=`<g class="pin-l"><path class="pin-lb" filter="url(#pinsh)"/><text class="pin-t" text-anchor="middle"><tspan class="pin-n">${escH(name)}</tspan><tspan class="pin-s"> · ${escH(memo)}</tspan></text></g>`+
+`<circle class="pin-r" r="5.5"/><circle class="pin-d" r="5.5"/>`;
+L.append(g);
+/* 라벨: 캡슐 + 아래 가운데 삼각 꼬리(꼬리 끝과 점 사이 화면 3~4px 틈, 점 = 정확한 좌표). 위쪽 여유가 없으면 캡슐을 점 아래로 뒤집는다.
+   캡슐 폭은 실제 글자 길이, 지도 밖으로 나가면 캡슐만 좌우로 당기고 꼬리는 좌표(가운데 0)를 계속 가리킨다 */
+const t=g.querySelector('.pin-t');let w=0;try{w=t.getComputedTextLength()}catch(e){}
+if(!w)w=(name.length+memo.length+3)*12.5;w+=18;
+const h=23,r=h/2,TW=6,TH=7,GAP=12,up=y-GAP-TH-h>=VB[1]+2,top=up?-GAP-TH-h:GAP+TH,bot=top+h;
+let dx=0;const lo=VB[0]+4-(x-w/2),hi=VB[0]+VB[2]-4-(x+w/2);if(lo>0)dx=lo;else if(hi<0)dx=hi;
+const x0=dx-w/2,x1=dx+w/2,tx=Math.min(x1-r-TW,Math.max(x0+r+TW,0));
+const d=up?`M${x0+r} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${tx+TW}L${tx} ${bot+TH}L${tx-TW} ${bot}H${x0+r}A${r} ${r} 0 0 1 ${x0+r} ${top}Z`
+ :`M${x0+r} ${top}H${tx-TW}L${tx} ${top-TH}L${tx+TW} ${top}H${x1-r}A${r} ${r} 0 0 1 ${x1-r} ${bot}H${x0+r}A${r} ${r} 0 0 1 ${x0+r} ${top}Z`;
+const b=g.querySelector('.pin-lb');b.setAttribute('d',d);
+t.setAttribute('x',dx);t.setAttribute('y',top+16);
+g.querySelector('.pin-l').style.transformOrigin=`${tx}px ${up?bot+TH:top-TH}px`;
+pinOn=true;pinSel=sel;pinKey=key;
+const zc=document.querySelector('.zc');if(zc){const r=zc.getBoundingClientRect();pinDim([g.querySelector('.pin-d'),b].some(e=>ovl(e.getBoundingClientRect(),r)))}
+return true}
 let sel=null,hitSet=new Set(),mode='fl';
 /* 지도 범례(지도 바로 아래): 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역), 없으면 줄 자체가 사라짐.
    사용 안내는 지도 아래 구역 안내 박스(#zp) 한 곳으로 통합. 지도 아래에 두어 범례가 생겨도 지도가 밀리지 않는다 */
@@ -157,7 +198,7 @@ mb.addEventListener('mousedown',e=>{if(sc>1)m0={x:e.clientX,y:e.clientY,zx,zy}})
 addEventListener('mousemove',e=>{if(!m0)return;const dx=e.clientX-m0.x,dy=e.clientY-m0.y;if(Math.hypot(dx,dy)>5)mv=true;zx=m0.zx+dx;zy=m0.zy+dy;applyZ()});
 addEventListener('mouseup',()=>{if(m0){m0=null;setTimeout(()=>{mv=false},80)}});
 addEventListener('resize',applyZ);
-function paintMap(){paintLegend();$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
+function paintMap(){if(pinOn&&pinSel!==sel)hidePin();paintLegend();$('map').querySelectorAll('.z').forEach(g=>{g.classList.toggle('sel',g.dataset.z===sel);g.classList.toggle('hit',hitSet.has(g.dataset.z))});$('map').classList.toggle('fsel',!!PARK.map.dash&&sel===PARK.map.dash.zone)}
 
 /* 패널은 위치 칩·좌석 찾기로 구역을 옮긴 뒤 포커스를 받는다 → 구역 이름을 읽어 준다 */
 $('zp').tabIndex=-1;$('zp').setAttribute('role','region');
@@ -252,12 +293,13 @@ function zoneFirst(m,z){const h='#'+(ZN[z]||'');if(!z||!m.length||m[0][0]!=='#'|
 const g=[];m.forEach(x=>{if(x[0]==='#')g.push([x]);else g[g.length-1].push(x)});const i=g.findIndex(a=>a[0]===h);
 return{m:[g[i],...g.filter((_,k)=>k!==i)].flat(),cur:h}}
 function openPop(id,z){const s=byId(id);if(!s)return;let body='';const zf=zoneFirst(s.m,z);
+{const pl=z?s.l.find(l=>zid(l)===z):s.l.length===1?s.l[0]:null;if(pl)showPin(pl,s.n)}   /* 팝업 뒤 지도에 바로 핀(조건은 위 '매장 핀' 설명) */
 zf.m.forEach(x=>{if(x[0]==='#'){body+=x===zf.cur?`<div class="cat cur">${x.slice(1)}<i>현재 구역</i></div>`:`<div class="cat">${x.slice(1)}</div>`;return}
 const r=x[0]==='!',[a,b,em]=x.replace(/^!/,'').split('|');
 body+=`<div class="mr"><div class="ml"><b>${a}</b>${r?'<i class="rep">대표</i>':''}${b?`<p>${b}</p>`:''}</div><div class="me">${em}</div></div>`});
 const thin=s.thin;
 document.body.style.overflow='hidden';
-$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" tabindex="-1"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3 id="popT">${s.e} ${s.n}</h3><div class="t">${s.t}${s.uv?` ${uvTag(s)}`:''}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
+$('pop').innerHTML=`<div class="ov" id="ov"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" tabindex="-1"><div class="ph"><button class="x" id="px" aria-label="닫기">✕</button><h3 id="popT">${s.e} ${s.n}</h3><div class="t">${s.t}${s.uv?` ${uvTag(s)}`:''}</div><div class="chips">${s.l.map(l=>`<button data-z="${l.split(':')[0]}" data-l="${l}">${locTxt(l)} ↗</button>`).join('')}</div><p class="chint">위치를 누르면 지도에서 바로 확인할 수 있어요.</p></div>
 <div class="pb">${body}<div class="note">※ 가격 및 세부 사이드·토핑 구성은 구장 현장 메뉴판 기준입니다.${thin?'<br>세부 메뉴는 아래 ‘네이버 블로그 후기 검색’으로 확인해 보세요.':''}</div></div>
 <div class="pf"><button id="nv">네이버 블로그 후기 검색</button></div></div></div>`;
 /* 늘 보이는 스크롤바(데스크톱 마우스 환경)면 그 폭만큼 오른쪽 여백을 줄여 아이콘 박스 오른쪽 끝을 왼쪽 여백(20px)과 맞추고, 소제목 바가 스크롤바에 붙지 않게 표시(.sb) */
@@ -266,7 +308,7 @@ syncLock();focusOn(document.querySelector('#pop .pop'));
 window.onPopOpen&&window.onPopOpen(s.id,$('pop'));/* 훅: 한줄 후기(common/reviews.js) — 꺼져 있으면 팝업 HTML을 건드리지 않는다 */
 const close=closePop;
 $('ov').onclick=e=>{if(e.target.id==='ov')close()};$('px').onclick=close;
-$('pop').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{close();goMap(b.dataset.z)});
+$('pop').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{close();goMap(b.dataset.z,b.dataset.l,s.n)});
 $('nv').onclick=()=>{const q=PARK.text.naverPrefix+' '+s.n;let w=null;
 try{w=window.open('https://search.naver.com/search.naver?ssc=tab.blog.all&query='+encodeURIComponent(q),'_blank')}catch(_){}
 if(w){try{w.opener=null}catch(_){}}
