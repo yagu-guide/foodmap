@@ -134,13 +134,16 @@ const AIS=PARK.map.aisles||null,SVGNS='http://www.w3.org/2000/svg';let pinOn=fal
 const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function polyAt(P,t){const sg=P.slice(1).map((b,i)=>Math.hypot(b[0]-P[i][0],b[1]-P[i][1]));let d=t*sg.reduce((a,b)=>a+b,0);
 for(let i=0;i<sg.length;i++){if(d<=sg[i]){const r=sg[i]?d/sg[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*r,P[i][1]+(P[i+1][1]-P[i][1])*r]}d-=sg[i]}return P[P.length-1]}
-function aislePt(l){if(!AIS||!l)return null;const[z,m]=l.split(':'),a=AIS[z],r=m&&m.match(/(\d+)(?:\s*~\s*(\d+))?번 통로/);if(!a||!r)return null;
+/* 위치 메모 → 그 구역 통로 선 위의 비율(0~1). 통로 번호가 범위를 벗어나거나 메모가 없으면 null */
+function aisT(l){if(!AIS||!l)return null;const[z,m]=l.split(':'),a=AIS[z],r=m&&m.match(/(\d+)(?:\s*~\s*(\d+))?번 통로/);if(!a||!r)return null;
 const[f,e]=a.n,k1=+r[1],k2=r[2]?+r[2]:k1;if(k1<f||k2>e)return null;
-return polyAt(a.path.split(' ').map(q=>q.split(',').map(Number)),((k1+k2)/2-f+.5)/(e-f+1))}
+return ((k1+k2)/2-f+.5)/(e-f+1)}
+const aisP=z=>AIS[z].path.split(' ').map(q=>q.split(',').map(Number));
+function aislePt(l){const t=aisT(l);return t===null?null:polyAt(aisP(l.split(':')[0]),t)}
 /* 핀·라벨이 확대 버튼(.zc)과 겹치면 버튼을 반투명하게(누르기는 그대로) — 지도 귀퉁이 핀이 가려지지 않게 */
 function pinDim(on){const zc=document.querySelector('.zc');if(zc)zc.classList.toggle('dimz',!!on)}
 const ovl=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
-function hidePin(now){pinOn=false;pinKey='';pinDim(false);const L=$('pinl');if(!L)return;L.querySelectorAll('.pin').forEach(g=>{if(now||reduced()){g.remove();return}g.classList.add('out');setTimeout(()=>g.remove(),180)})}
+function hidePin(now){pinOn=false;pinKey='';pinDim(false);numDim(false);const L=$('pinl');if(!L)return;L.querySelectorAll('.pin').forEach(g=>{if(now||reduced()){g.remove();return}g.classList.add('out');setTimeout(()=>g.remove(),180)})}
 function showPin(l,name,pan=true){const pt=aislePt(l);if(!pt){hidePin();return false}   /* 그릴 수 없으면 이전 매장 핀도 지운다(다른 매장 핀이 남아 엉뚱한 곳을 가리키지 않게) */
 const key=name+'|'+l;if(pinOn&&pinKey===key){pinSel=sel;return true}   /* 같은 핀이면 다시 그리지 않음(팝업 → 칩 연속 동작에서 깜빡임 방지) */
 hidePin(true);
@@ -178,7 +181,7 @@ if(zr&&zr.width){const hit=()=>ovl(b.getBoundingClientRect(),zr),u=(b.getScreenC
 const tryAt=(u2,shift)=>{if(u2?!fitUp:!fitDn)return false;up=u2;dx=dx0;draw();if(shift&&hit()){dx=clampDx(dx0-(b.getBoundingClientRect().right-zr.left+6)/u);draw()}return !hit()};
 if(hit()&&!(up0&&tryAt(false,false))&&!tryAt(up0,true)&&!tryAt(!up0,false)&&!tryAt(!up0,true)){up=up0;dx=dx0;draw()}}}
 pinArgs=[l,name];pinSc=sc;
-pinOn=true;pinSel=sel;pinKey=key;
+pinOn=true;pinSel=sel;pinKey=key;numDim(true);
 if(pan)panToPin();   /* 확대 중이면 핀이 화면 밖에 찍히지 않게 핀 쪽으로 이동(pinOn 이 켜진 뒤여야 동작) */
 pinDimCheck();
 return true}
@@ -187,7 +190,52 @@ function panToPin(){if(!pinOn||!pinArgs||sc<=1)return;const pt=aislePt(pinArgs[0
 function pinDimCheck(){const zc=document.querySelector('.zc'),g=$('pinl')&&$('pinl').querySelector('.pin:not(.out)');if(!zc||!g){pinDim(false);return}const r=zc.getBoundingClientRect();pinDim([g.querySelector('.pin-d'),g.querySelector('.pin-lb')].some(e=>e&&ovl(e.getBoundingClientRect(),r)))}
 /* 같은 핀을 새 배율로 다시 그림(화면 크기·지도 확대 변경). still = 등장 애니메이션 생략 */
 function redrawPin(still){if(!pinOn||!pinArgs)return;const ps=pinSel;pinKey='';showPin(pinArgs[0],pinArgs[1],false);pinSel=ps;if(still&&$('pinl'))$('pinl').querySelectorAll('.pin').forEach(g=>g.classList.add('still'))}
-{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>redrawPin(true),150)})}
+/* ── 구역 매장 번호(통로 좌표가 있는 구장 = 고척) ──
+   구역을 고르면 통로 메모가 읽히는 매장마다 카드 순서대로 1, 2, 3… — 지도(#numl)와 구역 패널 카드에 같은 번호.
+   통로순 정렬(aisSort)을 켜면 통로 번호 오름차순(메모 없는 매장은 뒤)으로 카드와 번호를 함께 다시 매긴다 */
+let aisSort=true;   /* 기본 = 통로순: 지도 숫자가 한쪽 끝에서 다른 쪽 끝으로 1, 2, 3… 이어짐 */
+const aisKey=l=>{const r=l&&(l.split(':')[1]||'').match(/(\d+)(?:\s*~\s*(\d+))?번 통로/);return r?(+r[1]+(r[2]?+r[2]:+r[1]))/2:Infinity};
+function zoneNums(z){let list=zst(z).map(s=>{const l=s.l.find(x=>zid(x)===z)||'';return{s,l,memo:l.split(':')[1]||'',n:null}});
+if(!AIS||!AIS[z])return null;
+if(aisSort)list=list.map((o,i)=>[o,i]).sort((a,b)=>aisKey(a[0].l)-aisKey(b[0].l)||a[1]-b[1]).map(a=>a[0]);
+let n=0;list.forEach(o=>{if(aisT(o.l)!==null)o.n=++n});return list}
+function numDim(on){const L=$('numl');if(L)L.classList.toggle('dim',!!on)}
+/* 뱃지 배치: 각 매장의 통로 위치(선 위 거리 s0)에서 시작해, 서로 겹치면 선을 따라 같은 간격으로 벌린다(묶음 단위로 가운데 정렬).
+   그다음 확대 버튼에 걸리는 묶음만 선을 따라 조금씩 밀어 피한다(최대 통로 반 칸). 같은 자리 매장은 번호 순서대로 선 진행 방향에 놓인다 */
+let numSc=1;
+function drawNums(){let L=$('numl');const list=sel&&AIS&&AIS[sel]?zoneNums(sel):null,it=list?list.filter(o=>o.n):[];
+document.querySelector('.mapbox').classList.toggle('nums',!!it.length);
+if(!it.length){if(L)L.remove();return}
+if(!L){L=document.createElementNS(SVGNS,'svg');L.id='numl';L.setAttribute('viewBox',PARK.map.viewBox);L.setAttribute('aria-hidden','true');$('mw').insertBefore(L,$('pinl'))}
+L.classList.toggle('dim',pinOn);numSc=sc;
+const VB=PARK.map.viewBox.split(' ').map(Number),kk=($('mw').offsetWidth||VB[2])/VB[2],S=Math.max(1,11.5/12.6/kk)/(sc||1),R=10,Rm=R*S,D=2*Rm+3*S;
+const P=aisP(sel),sg=P.slice(1).map((b,i)=>Math.hypot(b[0]-P[i][0],b[1]-P[i][1])),T=sg.reduce((a,b)=>a+b,0);
+const B=it.map(o=>({n:o.n,s0:aisT(o.l)*T})).sort((a,b)=>a.s0-b.s0||a.n-b.n);
+/* 겹침 풀기: 인접 묶음이 겹치면 합치고, 묶음은 원래 위치들의 평균을 가운데로 D 간격 */
+let C=B.map(b=>[b]);const lay=c=>{const m=c.reduce((a,b)=>a+b.s0,0)/c.length,len=(c.length-1)*D;let st=m-len/2;if(len>T-2*Rm)st=(T-len)/2;else st=Math.min(T-Rm-len,Math.max(Rm,st));c.forEach((b,i)=>b.s=st+i*D)};   /* 묶음이 선보다 길면 선 가운데에 두고 양 끝을 연장 */
+for(let go=true;go;){go=false;C.forEach(lay);for(let i=0;i+1<C.length;i++)if(C[i+1][0].s-C[i][C[i].length-1].s<D-.01){C.splice(i,2,C[i].concat(C[i+1]));go=true;break}}
+const ext=(a,b,d)=>{const l=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[a[0]+(a[0]-b[0])/l*d,a[1]+(a[1]-b[1])/l*d]};
+const at=s=>s<0?ext(P[0],P[1],-s):s>T?ext(P[P.length-1],P[P.length-2],s-T):polyAt(P,s/T);   /* 선 밖은 끝 구간 방향으로 연장 */
+/* 선 위 거리 s에서 off 만큼 선과 수직으로 비킨 점 */
+const ptOf=b=>{const[x,y]=at(b.s);if(!b.off)return[x,y];const[a1,a2]=at(b.s-2),[c1,c2]=at(b.s+2),l=Math.hypot(c1-a1,c2-a2)||1;return[x-(c2-a2)/l*b.off,y+(c1-a1)/l*b.off]};
+L.innerHTML='';const g=document.createElementNS(SVGNS,'g');L.append(g);
+const nodes=B.map(b=>{b.off=0;const e=document.createElementNS(SVGNS,'g');e.setAttribute('class','num');e.innerHTML=`<circle r="${R}"/><text text-anchor="middle" y="4.3">${b.n}</text>`;g.append(e);return e});
+const put=()=>B.forEach((b,i)=>{const[x,y]=ptOf(b);b.x=x;b.y=y;nodes[i].setAttribute('transform',`translate(${x} ${y}) scale(${+S.toFixed(3)})`)});put();
+/* 장애물 피하기(화면 좌표로 판정): ① 묶음째 선을 따라 조금 밀기(최대 통로 반 칸) ② 안 되면 걸린 뱃지만 선 옆으로 비키기 */
+const obs=[];   /* 장애물은 확대 버튼만 — 선택 구역의 이름 글자는 번호가 있는 동안 숨긴다(CSS .mapbox.nums) */
+const zc=document.querySelector('.zc');if(zc){const r=zc.getBoundingClientRect();if(r.width)obs.push(r)}
+const hitB=b=>{const r=nodes[B.indexOf(b)].querySelector('circle').getBoundingClientRect();return obs.some(o=>ovl(r,o))};
+const bad=c=>c.some(hitB);
+const aisW=T/(AIS[sel].n[1]-AIS[sel].n[0]+1);
+C.forEach((c,ci)=>{if(!bad(c))return;const base=c.map(b=>b.s),lo=ci?C[ci-1][C[ci-1].length-1].s+D:Rm,hi=ci+1<C.length?C[ci+1][0].s-D:T-Rm;
+ for(let k=1;k*2*S<=aisW/2;k++){for(const sgn of[1,-1]){const d=sgn*k*2*S;if(base[0]+d<lo||base[base.length-1]+d>hi)continue;c.forEach((b,i)=>b.s=base[i]+d);put();if(!bad(c))return}}
+ c.forEach((b,i)=>b.s=base[i]);put()});
+const clear=b=>B.every(o=>o===b||Math.hypot(o.x-b.x,o.y-b.y)>=2*Rm+.6*S)&&(()=>{const[x,y]=[b.x,b.y];return x-Rm>=VB[0]&&x+Rm<=VB[0]+VB[2]&&y-Rm>=VB[1]&&y+Rm<=VB[1]+VB[3]})();
+/* ② 묶음째 선 옆으로(같은 거리라 줄이 유지됨) → ③ 그래도 걸린 뱃지만 따로 */
+C.forEach(c=>{if(!bad(c))return;for(let k=1;k*S<=3.2*Rm;k++){for(const sgn of[1,-1]){c.forEach(b=>b.off=sgn*k*S);put();if(!bad(c)&&c.every(clear))return}}c.forEach(b=>b.off=0);put()});
+B.forEach(b=>{if(!hitB(b))return;const o0=b.off;for(let k=1;k*S<=3.2*Rm;k++){for(const sgn of[1,-1]){b.off=o0+sgn*k*S;put();if(!hitB(b)&&clear(b))return}}b.off=o0;put()})}
+{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{redrawPin(true);if($('numl'))drawNums()},150)})}
+$('zp')&&$('zp').addEventListener('click',e=>{const b=e.target.closest('.aisort');if(!b)return;aisSort=!aisSort;zonePanel();const nb=$('zp').querySelector('.aisort');nb&&nb.focus()});
 let sel=null,hitSet=new Set(),mode='fl';
 /* 지도 범례(지도 바로 아래): 해당 표시가 지도에 있을 때만(선택 구역 / 검색·추천 칩 결과 구역), 없으면 줄 자체가 사라짐.
    사용 안내는 지도 아래 구역 안내 박스(#zp) 한 곳으로 통합. 지도 아래에 두어 범례가 생겨도 지도가 밀리지 않는다 */
@@ -197,8 +245,9 @@ document.querySelector('.mapbox').after(h)}
 /* 데스크톱(1024px 이상) 2단: 지도·범례·구역 칩을 한 묶음(.mapcol)으로 — 왼쪽에 고정(sticky), 나머지는 오른쪽에서 스크롤. 모바일은 스타일 없는 div 라 지금과 같음 */
 {const mb=document.querySelector('.mapbox'),mc=document.createElement('div');mc.className='mapcol';mb.before(mc);mc.append(mb,$('mh'),$('chips'))}
 function paintLegend(){const h=$('mh');if(!h)return;h.querySelector('.mh-sel').hidden=sel===null;h.querySelector('.mh-hit').hidden=!hitSet.size}
-const mb=document.querySelector('.mapbox'),mw=$('mw');let pinRaf=0,sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
-function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x';if(pinOn){if(pinSc!==sc){if(!pinRaf)pinRaf=setTimeout(()=>{pinRaf=0;if(pinOn&&pinSc!==sc)redrawPin(true)},16)}else pinDimCheck()}}   /* 핀치 중 배율이 연달아 바뀌어도 핀은 16ms에 한 번만 다시 그림 */
+const mb=document.querySelector('.mapbox'),mw=$('mw');let pinRaf=0,numRaf=0,sc=1,zx=0,zy=0,mv=false,pd=0,ps=1,t1=null,m0=null;
+function applyZ(){const W=mw.offsetWidth,H=mw.offsetHeight,mx=(sc-1)*W/2,my=(sc-1)*H/2;zx=Math.min(mx,Math.max(-mx,zx));zy=Math.min(my,Math.max(-my,zy));if(sc<=1){zx=0;zy=0}mw.style.transform=`translate(${zx}px,${zy}px) scale(${sc})`;mb.classList.toggle('zoomed',sc>1);$('zl').textContent=sc.toFixed(1)+'x';if(pinOn){if(pinSc!==sc){if(!pinRaf)pinRaf=setTimeout(()=>{pinRaf=0;if(pinOn&&pinSc!==sc)redrawPin(true)},16)}else pinDimCheck()}
+if(numSc!==sc&&$('numl')&&!numRaf)numRaf=setTimeout(()=>{numRaf=0;if(numSc!==sc&&$('numl'))drawNums()},16)}   /* 핀치 중 배율이 연달아 바뀌어도 핀은 16ms에 한 번만 다시 그림 */
 function setS(v){sc=Math.round(Math.min(2.5,Math.max(1,v))*100)/100;applyZ()}
 function selectZone(id){seatCtx=null;sel=sel===id?null:id;paintMap();zonePanel();paintChips()}
 /* 칩을 직접 누르면 줄을 움직이지 않는다. 지도·좌석·팝업으로 구역이 바뀌어 칩이 화면 밖에 있을 때만 보일 만큼 옮긴다 */
@@ -228,16 +277,19 @@ function paintMap(){if(pinOn&&pinSel!==sel)hidePin();paintLegend();$('map').quer
 
 /* 패널은 위치 칩·좌석 찾기로 구역을 옮긴 뒤 포커스를 받는다 → 구역 이름을 읽어 준다 */
 $('zp').tabIndex=-1;$('zp').setAttribute('role','region');
-function zonePanel(){const el=$('zp');el.setAttribute('aria-label',sel?ZN[sel]:'구역 안내');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 <span class="tkw">‘'+TK+'좌석 찾기’</span>로 티켓 좌석명을 골라 보세요.</div>';return}
+function zonePanel(){const el=$('zp');el.setAttribute('aria-label',sel?ZN[sel]:'구역 안내');if(!sel){el.innerHTML='<div class="zinfo" style="border-left-color:var(--ln);color:var(--mu)">지도에서 구역을 누르거나 위 <span class="tkw">‘'+TK+'좌석 찾기’</span>로 티켓 좌석명을 골라 보세요.</div>';drawNums();return}
 const Z=PARK.zones[sel],zz=Z.info||[];let h=`<h4>${Z.name}</h4><div class="zinfo"><b>${zz[0]}</b>${zz[1]?`<div class="zs2">${zz[1]}</div>`:''}</div>`;
 if(seatCtx&&seatCtx.z===sel)h+=`<p class="zseat" title="${seatCtx.n}">${TK}선택한 좌석은 ${flTxt(seatCtx.sf)}, 이 매장 구역은 ${flTxt(seatCtx.zf)}이에요</p>`;
 /* 예외 구역: empty = 입점 매장 없음 안내 / near = 자기 매장 아래에 인근 매장 묶음 */
 if(Z.empty)h+=`<div class="zinfo" style="border-left-color:#ff7a00">${Z.empty}</div>`;
 else if(Z.near){const top=zst(sel);h+=`<h4>${Z.name} 매장 (${top.length})</h4>`+grid(top.map(s=>card(s)))}
-else h+=grid(zst(sel).map(s=>card(s)));
+else{const nl=zoneNums(sel);
+ if(nl){h=h.replace(`<h4>${Z.name}</h4>`,`<div class="zph"><h4>${Z.name}</h4><button type="button" class="aisort" aria-pressed="${aisSort}">통로순 정렬</button></div>`);
+  h+=grid(nl.map(o=>card(o.s).replace('aria-haspopup="dialog">',`aria-haspopup="dialog">${o.n?`<span class="cnum" aria-hidden="true">${o.n}</span>`:''}`).replace(/<\/button>$/,`${o.memo?`<span class="ft ais">${escH(o.memo)}</span>`:''}</button>`)))}
+ else h+=grid(zst(sel).map(s=>card(s)))}
 (Z.near||[]).forEach(g=>{const it=g.stores?g.stores.map(([id,z])=>[byId(id),z]).filter(([s])=>s):g.zones.flatMap(z=>zst(z).map(s=>[s,z]));
 h+=`<h4>${g.title}</h4>`+grid(it.map(([s,z])=>card(s,ZN[z])))});
-el.innerHTML=h}
+el.innerHTML=h;drawNums()}
 
 /* 검색 */
 /* 검색 — 띄어쓰기 무시 · 여러 단어는 모두 일치(AND) · 가격(6,000원·각 3,000원)은 매칭에서 제외.
