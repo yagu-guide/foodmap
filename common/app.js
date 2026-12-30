@@ -236,7 +236,7 @@ function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classLis
 const c=s=>lrow(s,sumTxt(s),1);const SL=S;let h='';
 if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${list(a.map(s=>lrow(s,'',1)))}`});
 else if(mode==='ko')h=list([...SL].sort((x,y)=>x.n.localeCompare(y.n,'ko')).map(c));
-else if(mode==='rv')h=list(window.RV.sort(SL).map(c));
+else if(mode==='rv')h=(SL.some(s=>window.RV.ranked(s.id))?'':'<p class="rvnote">아직 등록된 별점이 없어 기본 순서로 보여 줘요.</p>')+list(window.RV.sort(SL).map(c));
 else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=list([...a,...b].map(c))+trendNote()}
 else{const ks=[...new Set(SL.map(s=>s.k))].sort((x,y)=>x.localeCompare(y,'ko'));ks.forEach(k=>{const a=SL.filter(s=>s.k===k);h+=`<h4>${k} (${a.length})</h4>${list(a.map(s=>lrow(s,sumTxt(s),0)))}`})}
 $('all').innerHTML=h}

@@ -113,6 +113,7 @@
   window.RV = {
     on: () => !off() && navigator.onLine !== false,   // 집계가 올 수 있는 상태(카드 배지 자리 확보용)
     ready: () => statsReady && !off(),
+    ranked: id => statsReady && !off() && ranked(STATS.get(id)),   // 별점순 정렬 대상인지(0곳이면 app.js 가 안내 문구를 띄움)
     badge: id => (statsReady && !off()) ? badgeHTML(STATS.get(id)) : '',
     /* 별점순: 기준 이상 매장만 평균 내림차순 → 동점이면 건수 내림차순 → 나머지는 원래 순서 그대로 뒤에 */
     sort: list => {
