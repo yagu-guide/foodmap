@@ -20,7 +20,7 @@ if(css){const st=document.createElement('style');st.id='park-theme';st.textConte
 const ZN=Object.fromEntries(Object.entries(PARK.zones).map(([z,o])=>[z,o.name]));
 const zid=l=>l.split(':')[0];
 const zoneOf=l=>PARK.zones[zid(l)]||{};
-const S=RAW.map(([id,n,t,e,p,l,m,f={}])=>({id,n,t,e,p,l:l.split(','),m,k:t.split('·')[0],thin:!!f.thin,noTrend:!!f.noTrend,uv:!!f.unverified}));
+const S=RAW.map(([id,n,t,e,p,l,m,f={}])=>({id,n,t,e:e||'🍽️',p,l:l.split(','),m,k:t.split('·')[0],thin:!!f.thin,noTrend:!!f.noTrend,uv:!!f.unverified}));
 /* unverified:1 = 메뉴판 캡처가 없는 매장 → 목록·인기 탭·팝업에 짧은 표시 */
 const uvTag=s=>s.uv?'<i class="uv">메뉴판 미확인</i>':'';
 const SID=new Map(S.map(s=>[s.id,s]));
@@ -31,8 +31,10 @@ const locTxt=l=>{const[i,x]=l.split(':');return ZN[i]+(x?` (${x})`:'')};
 const sh=l=>{const o=zoneOf(l);return o.short||o.name};const isOutL=l=>!!zoneOf(l).outside;
 const sumTxt=s=>{const n=s.l.length;const ins=s.l.filter(l=>!isOutL(l)),f0=ins.length?ins[0]:s.l[0];return n==1?sh(s.l[0]):n==2?sh(f0)+' 외 1곳':`총 ${n}곳`};
 /* 한줄 후기 별점 배지(common/reviews.js) — 꺼져 있거나 집계가 없으면 '' → 카드 HTML이 기존과 같다 */
-const rvB=s=>window.RV?window.RV.badge(s.id):'',rvOn=()=>!!(window.RV&&window.RV.ready());
-const card=(s,f)=>`<button type="button" class="card" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="nm">${s.n.replace('·','·<wbr>')}</span><span class="kd">${s.k}</span>${rvB(s)}${f?`<span class="ft">${f}</span>`:''}</button>`;
+const rvB=s=>window.RV?window.RV.badge(s.id):'',
+/* 카드·목록 행: 배지가 없거나 아직 집계 전이면 같은 높이의 빈 줄을 둬서, 집계가 늦게 와도 카드·아래 목록이 밀리지 않게 */
+rvSlot=s=>rvB(s)||(window.RV&&window.RV.on&&window.RV.on()?'<i class="rvb rvb-wait" aria-hidden="true">&nbsp;</i>':''),rvOn=()=>!!(window.RV&&window.RV.ready());
+const card=(s,f)=>`<button type="button" class="card" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="nm">${s.n.replace('·','·<wbr>')}</span><span class="kd">${s.k}</span>${rvSlot(s)}${f?`<span class="ft">${f}</span>`:''}</button>`;
 const grid=a=>`<div class="cg">${a.join('')}</div>`;
 
 /* ===== v2.0 트렌드 (trend.json 자동 연동 · 실패 시 SAMPLE_TREND 폴백) ===== */
@@ -217,13 +219,17 @@ function syncKw(){const v=$('q').value.trim();document.querySelectorAll('#kw but
 
 /* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.
    lrow(매장, 위치 요약, 종류 뱃지 표시 여부): 아이콘 · 이름/대표 메뉴 · 종류 뱃지 · ›   (.card 라 누르면 상세 팝업) */
-const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<button type="button" class="card lrow" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="lm"><b>${s.n}${rvB(s)}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</span>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></button>`};
+const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<button type="button" class="card lrow" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="lm"><b>${s.n}${rvSlot(s)}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</span>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></button>`};
 const list=a=>`<div class="lg">${a.join('')}</div>`;
 const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별'],['rv','별점순']];/* 별점순: 구장 후기 집계를 받았을 때만(reviews.js) */
 /* 급상승순은 실데이터(trend.json: 샘플 아님 + 점수 있음)가 있을 때만 보인다.
    샘플(대구)·빈 점수(고척)면 버튼을 숨겨 임시 순위가 실제 순위처럼 보이지 않게 하고, 보던 중이면 층수순으로 돌린다 */
 const hasTrend=()=>!TR.isSample&&Object.keys(TR.scores||{}).length>0;
-function renderSorts(){if(mode==='hot'&&!hasTrend()||mode==='rv'&&!rvOn())mode='fl';$('sorts').innerHTML=SORTS.filter(([k])=>(k!=='hot'||hasTrend())&&(k!=='rv'||rvOn())).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}
+/* 늦게 생기는 버튼(🔥 급상승순·별점순)은 도착한 순서대로 맨 뒤에 붙여, 이미 보이는 버튼 자리를 밀지 않는다 */
+const LATE=[];
+function renderSorts(){if(mode==='hot'&&!hasTrend()||mode==='rv'&&!rvOn())mode='fl';const on=k=>k==='hot'?hasTrend():k==='rv'?rvOn():true;
+['hot','rv'].forEach(k=>{if(on(k)&&!LATE.includes(k))LATE.push(k)});const keys=[...SORTS.map(([k])=>k).filter(k=>k!=='hot'&&k!=='rv'),...LATE.filter(on)],T=Object.fromEntries(SORTS);
+$('sorts').innerHTML=keys.map(k=>`<button data-k="${k}">${T[k]}</button>`).join('')}
 renderSorts();
 $('sorts').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.k;renderAll()}};
 function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classList.toggle('a',b.dataset.k===mode));

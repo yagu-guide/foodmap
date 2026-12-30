@@ -77,11 +77,12 @@
     return { cnt, avg: isFinite(avg) && avg >= 1 && avg <= 5 ? avg : NaN };
   }
   const ranked = st => !!st && st.cnt >= REVIEW_BADGE_MIN_COUNT && isFinite(st.avg);
+  const n = v => Number(v).toLocaleString('ko-KR');   // 후기 수 천 단위 쉼표(1284 → 1,284)
   function statView(st) {                      // → {kind:'avg'|'count', text, label} 또는 null(숨김)
     if (!st) return null;
-    if (ranked(st)) return { kind: 'avg', star: '★ ' + st.avg.toFixed(1), text: ` (${st.cnt})`,
-      label: `평균 별점 5점 중 ${st.avg.toFixed(1)}점, 후기 ${st.cnt}개` };
-    if (REVIEW_LOW_COUNT_MODE === 'count') return { kind: 'count', star: '', text: `(후기 ${st.cnt})`, label: `후기 ${st.cnt}개` };
+    if (ranked(st)) return { kind: 'avg', star: '★ ' + st.avg.toFixed(1), text: ` (${n(st.cnt)})`,
+      label: `평균 별점 5점 중 ${st.avg.toFixed(1)}점, 후기 ${n(st.cnt)}개` };
+    if (REVIEW_LOW_COUNT_MODE === 'count') return { kind: 'count', star: '', text: `(후기 ${n(st.cnt)})`, label: `후기 ${n(st.cnt)}개` };
     return null;
   }
   /* 목록 카드 배지 HTML — 숫자만 들어가므로 이스케이프 대상 없음. 표시 모양을 바꿀 땐 이 함수만 고친다 */
@@ -110,6 +111,7 @@
     }, e => console.warn('[reviews] 구장 집계 실패 — 배지·별점순 숨김', e));
   }
   window.RV = {
+    on: () => !off() && navigator.onLine !== false,   // 집계가 올 수 있는 상태(카드 배지 자리 확보용)
     ready: () => statsReady && !off(),
     badge: id => (statsReady && !off()) ? badgeHTML(STATS.get(id)) : '',
     /* 별점순: 기준 이상 매장만 평균 내림차순 → 동점이면 건수 내림차순 → 나머지는 원래 순서 그대로 뒤에 */
@@ -197,7 +199,7 @@
 .rvb{font-style:normal;font-weight:600;color:var(--mu);white-space:nowrap}
 .rvb b{display:inline;font-size:inherit;line-height:inherit;color:var(--star);font-weight:700}   /* .lm b{display:block} 등 카드 b 규칙이 배지 안까지 오지 않게 */
 .lm b .rvb{font-size:12px;margin-left:6px;vertical-align:1px}
-.card>.rvb{display:block;font-size:11px;margin-top:2px}
+.card>.rvb{display:block;font-size:11px;margin-top:2px;height:14px;line-height:14px}   /* 높이 고정: 집계 전 빈 줄(.rvb-wait)과 실제 배지가 같은 높이라 도착해도 카드가 안 커짐 */
 .rvtabs{display:flex;gap:6px;margin-top:10px}
 .rvtabs button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 0;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--mu);cursor:pointer}
 .rvtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -258,7 +260,7 @@
   /* 팝업 탭 라벨: '후기 ★4.3 (12)'(평균 표시 기준 이상) · '후기 (n)'. 기준은 statView 와 같은 상수를 따른다 */
   function tabLabel(st) {
     const v = statView(st);
-    return v && v.kind === 'avg' ? `후기 ★${st.avg.toFixed(1)} (${st.cnt})` : `후기 (${st ? st.cnt : 0})`;
+    return v && v.kind === 'avg' ? `후기 ★${st.avg.toFixed(1)} (${n(st.cnt)})` : `후기 (${st ? n(st.cnt) : 0})`;
   }
   function renderStats(ui, st) { ui.tabStat(st) }
   function message(ui, text, retry) {
@@ -392,6 +394,9 @@
     pending.forEach(c => { try { c.abort() } catch (_) {} });
     pending.clear();
   };
+  /* 집계가 올 수 있으면 목록을 한 번 다시 그려 배지 빈 자리를 미리 만든다(app.js 가 이 파일보다 먼저 목록을 그렸으므로).
+     이 스크립트는 페이지 끝에서 바로 실행되므로 첫 화면을 그리기 전에 끝난다 */
+  if (window.RV.on()) notify();
   loadParkStats();
 
   window.onPopOpen = function (id, pop) {
@@ -416,7 +421,7 @@
     if (anchor) anchor.after(tabs); else pop.querySelector('.ph') && pop.querySelector('.ph').append(tabs);
     const ui = { id, root, list, tabStat: st => {
       tRv.textContent = tabLabel(st);
-      const v = statView(st); tRv.setAttribute('aria-label', v ? '후기, ' + v.label : `후기 ${st ? st.cnt : 0}개`);
+      const v = statView(st); tRv.setAttribute('aria-label', v ? '후기, ' + v.label : `후기 ${st ? n(st.cnt) : 0}개`);
     } };
     if (statsReady) ui.tabStat(STATS.get(id) || null);
     root.append(form(ui), list);   // 작성 폼 → 후기 목록 (요약 줄 없음 — 건수는 탭 '후기 (n)')
