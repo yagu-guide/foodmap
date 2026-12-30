@@ -219,7 +219,7 @@ function syncKw(){const v=$('q').value.trim();document.querySelectorAll('#kw but
 
 /* 전체 매장 — 가로형 줄 목록. 구역(또는 종류)별로 흰 박스 하나에 모은다.
    lrow(매장, 위치 요약, 종류 뱃지 표시 여부): 아이콘 · 이름/대표 메뉴 · 종류 뱃지 · ›   (.card 라 누르면 상세 팝업) */
-const lrow=(s,f,kd)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<button type="button" class="card lrow" data-id="${s.id}" aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="lm"><b>${s.n}${rvSlot(s)}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</span>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></button>`};
+const lrow=(s,f,kd,z)=>{const r=repMenu(s),sub=r&&f?`${r} · <em>${f}</em>`:r||(f?`<em>${f}</em>`:'');return `<button type="button" class="card lrow" data-id="${s.id}"${z?` data-z="${z}"`:''} aria-haspopup="dialog"><span class="em" aria-hidden="true">${s.e}</span><span class="lm"><b>${s.n}${rvSlot(s)}</b>${sub||s.uv?`<span>${uvTag(s)}${sub}</span>`:''}</span>${kd?`<span class="lk">${s.k}</span>`:''}<i class="la" aria-hidden="true">›</i></button>`};
 const list=a=>`<div class="lg">${a.join('')}</div>`;
 const SORTS=[['fl','층수순'],['hot','🔥 급상승순'],['ko','가나다순'],['kd','음식 종류별'],['rv','별점순']];/* 별점순: 구장 후기 집계를 받았을 때만(reviews.js) */
 /* 급상승순은 실데이터(trend.json: 샘플 아님 + 점수 있음)가 있을 때만 보인다.
@@ -234,7 +234,7 @@ renderSorts();
 $('sorts').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.k;renderAll()}};
 function renderAll(){$('sorts').querySelectorAll('button').forEach(b=>b.classList.toggle('a',b.dataset.k===mode));
 const c=s=>lrow(s,sumTxt(s),1);const SL=S;let h='';
-if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${list(a.map(s=>lrow(s,'',1)))}`});
+if(mode==='fl')PARK.floorOrder.forEach(z=>{const a=zst(z);if(!a.length)return;h+=`<h4>${ZN[z]} (${a.length})</h4>${list(a.map(s=>lrow(s,'',1,z)))}`});
 else if(mode==='ko')h=list([...SL].sort((x,y)=>x.n.localeCompare(y.n,'ko')).map(c));
 else if(mode==='rv')h=(SL.some(s=>window.RV.ranked(s.id))?'':'<p class="rvnote">아직 등록된 별점이 없어 기본 순서로 보여 줘요.</p>')+list(window.RV.sort(SL).map(c));
 else if(mode==='hot'){const a=SL.filter(s=>!isEx(s)).sort(byT),b=SL.filter(isEx).sort((x,y)=>x.n.localeCompare(y.n,'ko'));h=list([...a,...b].map(c))+trendNote()}
@@ -245,7 +245,7 @@ window.onReviewStats=()=>{refreshTrend();if($('q').value.trim())search()};
 
 /* 상세 팝업 */
 /* 구역 패널(#zp) 카드에서 열면 지금 고른 구역을 넘긴다(지도 구역 선택·구역 칩·좌석 찾기 모두 이 패널을 거친다) */
-document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){markFrom(c);openPop(c.dataset.id,c.closest('#zp')?sel:null)}});
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){markFrom(c);openPop(c.dataset.id,c.closest('#zp')?sel:(c.dataset.z||null))}});
 /* 현재 구역 우선: 소제목이 그 구역 이름과 같은 묶음을 맨 위로 올리고 '현재 구역' 표시. 다른 층 묶음은 원래 순서로 아래에.
    구역 정보가 없거나, 소제목 앞에 공통 메뉴가 있거나, 그 구역 소제목이 없으면(대구 '시그니처 푸드' 등) 원래 순서 그대로 */
 function zoneFirst(m,z){const h='#'+(ZN[z]||'');if(!z||!m.length||m[0][0]!=='#'||!m.includes(h))return{m,cur:null};
