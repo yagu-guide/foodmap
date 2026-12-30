@@ -88,8 +88,12 @@ const sameCards=(box,id)=>[...document.querySelectorAll(`#${box} .card`)].filter
 let popFrom=null;
 function markFrom(c){const b=c&&c.closest('#zp,#sres,#all');popFrom=b?{c,box:b.id,id:c.dataset.id,i:sameCards(b.id,c.dataset.id).indexOf(c)}:null}
 function backFrom(){const f=popFrom;popFrom=null;if(f)focusOn(f.c.isConnected?f.c:sameCards(f.box,f.id)[f.i])}
-function closePop(){$('pop').innerHTML='';syncLock();backFrom();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
-function closeSheet(){const on=!!$('sheet').innerHTML;$('sheet').innerHTML='';syncLock();if(on)focusOn($('my'))}
+/* 닫힘 애니메이션: 실제 내용은 지금처럼 즉시 비우고(포커스·잠금·검사 동작 그대로), 화면에는 클릭되지 않는 복사본을 잠깐 남겨 사라지게 한다 */
+function leaveFx(host){const n=host.firstElementChild;if(!n)return;const src=[n,...n.querySelectorAll('*')],c=n.cloneNode(true),dst=[c,...c.querySelectorAll('*')];
+dst.forEach(e=>e.removeAttribute('id'));c.classList.add('out');c.setAttribute('aria-hidden','true');c.inert=true;host.after(c);
+src.forEach((e,i)=>{if(e.scrollTop&&dst[i])dst[i].scrollTop=e.scrollTop});let gone=false;const rm=()=>{if(!gone){gone=true;c.remove()}};c.addEventListener('animationend',e=>{if(e.target!==c)rm()});setTimeout(rm,400)}
+function closePop(){leaveFx($('pop'));$('pop').innerHTML='';syncLock();backFrom();window.onPopClose&&window.onPopClose()}/* 훅: common/reviews.js(없으면 무시) */
+function closeSheet(){const on=!!$('sheet').innerHTML;leaveFx($('sheet'));$('sheet').innerHTML='';syncLock();if(on)focusOn($('my'))}
 /* 티켓 아이콘: 헤더 '좌석 찾기' 버튼과 같은 라인 SVG(컬러 이모지 대신) */
 const TK='<svg class="tk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>';
 function openSheet(){let h=`<div class="sov" id="sov"><div class="sheet" role="dialog" aria-modal="true" aria-label="좌석 찾기" tabindex="-1"><div class="sht"><b>${TK}좌석 찾기</b><button id="sx" aria-label="닫기">✕</button></div><div class="sbd"><p class="sg">티켓에 적힌 좌석명을 눌러 주세요.</p>`;

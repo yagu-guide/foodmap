@@ -17,7 +17,7 @@ h4{margin:16px 0 8px;font-size:15px}
 .qc{display:none;position:relative;gap:6px;overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch}.qc button{flex:none;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}.qc button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 @media(max-width:600px){.qc{display:flex}.mapbox{margin-left:-10px;margin-right:-10px;padding:0;border-radius:0;border-left:0;border-right:0}}
 svg{display:block;width:100%;height:auto}
-.z{cursor:pointer}.z .sh{fill:#e3e6ea;stroke:#fff;stroke-width:2;transition:fill .15s}
+.z{cursor:pointer}.z .sh{fill:#e3e6ea;stroke:#fff;stroke-width:2;transition:fill .15s ease,stroke .15s ease}
 .z.p .sh{fill:#e4d9f6}.z.w .sh{fill:#D4DCE8}.z.gr .sh{fill:#d3efd6}.z.m .sh{fill:#cdeee3}
 .z:hover .sh{filter:brightness(.9)}
 .z.hit .sh{fill:#ff7a00}.z.sel .sh{fill:var(--map-sel)}.z.sel.hit .sh{stroke:#ff7a00;stroke-width:4}
@@ -60,8 +60,8 @@ hr{border:0;border-top:1px solid var(--ln);margin:24px 0 8px}
 @media(max-width:340px){.hd{gap:6px}.pk{font-size:13px}.hd .back{padding:8px 9px}.my{padding:8px 9px}}
 .ft{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .sov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:60}
-.sheet{background:var(--cd);color:var(--tx);width:100%;max-width:720px;max-height:82vh;max-height:82dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);animation:su .18s ease-out}
-@keyframes su{from{transform:translateY(28px);opacity:.5}to{transform:none;opacity:1}}
+.sheet{background:var(--cd);color:var(--tx);width:100%;max-width:720px;max-height:82vh;max-height:82dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);animation:su .32s var(--ease-drawer)}
+@keyframes su{from{transform:translateY(100%)}}
 .sht{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}.sht b{font-size:17px}
 .sht button{border:0;background:var(--bg);color:var(--tx);width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer}
 .sbd{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px 14px}
@@ -140,11 +140,22 @@ hr{border-top:6px solid var(--ln);margin:40px -14px 28px}
 html{scrollbar-gutter:stable}
 .ov,.sov{overscroll-behavior:contain;touch-action:none}
 .pb,.sbd{overscroll-behavior:contain;touch-action:pan-y}
-.ov{animation:ovin .16s ease-out}
-.pop{animation:popin .18s ease-out}
+/* 매장 팝업: 가운데에서 살짝 커지며 등장(0.96→1, 220ms), 닫힐 땐 더 빠르게(150ms) 작아지며 사라짐
+   좌석 찾기 시트: 아래에서 자기 높이만큼 밀려 올라옴(드로어 곡선 320ms), 닫힐 땐 아래로 내려감(200ms)
+   .out = 닫힘용 복사본(app.js leaveFx) — 클릭·포커스 안 됨 */
+.ov,.sov{animation:ovin .2s var(--ease-out)}
+.pop{animation:popin .22s var(--ease-out)}
 @keyframes ovin{from{background:rgba(0,0,0,0)}}
-@keyframes popin{from{transform:translateY(8px) scale(.98);opacity:0}}
-@media(prefers-reduced-motion:reduce){.ov,.pop,.sheet{animation:none}}
+@keyframes ovout{to{background:rgba(0,0,0,0)}}
+@keyframes popin{from{transform:scale(.96);opacity:0}}
+@keyframes popout{to{transform:scale(.97);opacity:0}}
+@keyframes sd{to{transform:translateY(100%)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes fadeout{to{opacity:0}}
+.ov.out{animation:ovout .15s var(--ease-out) forwards;pointer-events:none}.ov.out .pop{animation:popout .15s var(--ease-out) forwards}
+.sov.out{animation:ovout .2s var(--ease-out) forwards;pointer-events:none}.sov.out .sheet{animation:sd .2s var(--ease-out) forwards}
+/* 움직임 줄이기: 이동·크기 변화 없이 투명도만 */
+@media(prefers-reduced-motion:reduce){.pop,.sheet{animation-name:fadein}.ov.out .pop,.sov.out .sheet{animation-name:fadeout}}
 
 /* v2.3 전체 매장: 가로형 줄 목록 (common/app.js lrow·list)
    묶음(.lg) = 둥근 흰 박스 하나, 줄(.lrow) 사이는 아이콘 오른쪽부터 시작하는 얇은 선 */
@@ -207,7 +218,7 @@ html{scrollbar-gutter:stable}
 
 /* ===== UI 다듬기 (2026-12-29) ===== */
 .pf button:hover{background:var(--emb)}
-#pop .chips{row-gap:8px}   /* 위치 칩이 두 줄 이상일 때 오터치 줄이기 */
+.pop .chips{row-gap:8px}   /* 위치 칩이 두 줄 이상일 때 오터치 줄이기 */
 /* 줌: [+][−][배율] — 배율 버튼을 누르면 1배로 */
 .zc .zl{cursor:pointer;font-family:inherit;min-width:40px;justify-content:center}
 /* 가로 스크롤 칩: 오른쪽에 더 있을 때만 끝을 옅게(끝까지 밀면 사라짐) */
@@ -249,3 +260,6 @@ html{scrollbar-gutter:stable}
 #s2>.mapcol .mapbox{margin-top:0}
 #s2>hr{margin-top:22px}
 }
+
+/* 구역 칩·정렬·추천어 버튼: 선택 색이 툭 바뀌지 않게 짧게 색 전환(누름 축소와 함께) */
+.qc button,.sorts button,.kw button{transition:transform .16s var(--ease-out),background-color .15s ease,color .15s ease,border-color .15s ease}
